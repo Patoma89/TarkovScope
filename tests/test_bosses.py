@@ -1,13 +1,23 @@
 """
 Pruebas Unitarias para el módulo de Bosses, Probabilidades eftboss.com/pve y Coordenadas de Spawns
 """
+import copy
 import unittest
 import os
 import sys
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from core.bosses_data import get_all_bosses, get_boss_by_id, get_boss_map_spawn_chance
+import core.bosses_data as bosses_mod
+from core.bosses_data import (
+    BOSSES_DATA,
+    get_all_bosses,
+    get_boss_by_id,
+    get_boss_map_spawn_chance,
+    get_live_boss_spawn_status,
+    sync_live_boss_spawns_from_eftboss,
+)
 
 
 class TestBosses(unittest.TestCase):
@@ -63,6 +73,72 @@ class TestBosses(unittest.TestCase):
         self.assertEqual(get_boss_map_spawn_chance(wedge, "Icebreaker", "pve"), "100%")
         self.assertNotIn("Labs", wedge["spawn_chance"])
         self.assertTrue(wedge["map_spawns"]["Icebreaker"])
+
+    def test_sync_live_boss_spawns_handles_zero_multimap_and_night_factory(self):
+        """Valida sync live: Kollontay en 0%, night-factory real y resumen multi-mapa."""
+        backup_bosses = copy.deepcopy(BOSSES_DATA)
+        backup_status = copy.deepcopy(bosses_mod._LIVE_SPAWN_STATUS)
+
+        pve_payload = {
+            "data": {
+                "maps": {
+                    "s": {"normalizedName": "streets-of-tarkov", "bosses": [{"mob": "bossBoar", "spawnChance": 0.75}]},
+                    "g": {"normalizedName": "ground-zero-21", "bosses": [{"mob": "sectantPriest", "spawnChance": 0.02}]},
+                    "f": {"normalizedName": "factory", "bosses": [{"mob": "bossTagilla", "spawnChance": 0.50}]},
+                    "nf": {"normalizedName": "night-factory", "bosses": [{"mob": "bossTagilla", "spawnChance": 0.75}, {"mob": "sectantPriest", "spawnChance": 0.12}]},
+                    "i": {"normalizedName": "interchange", "bosses": [{"mob": "bossTagilla", "spawnChance": 0.50}]},
+                    "c": {"normalizedName": "customs", "bosses": [{"mob": "bossKnight", "spawnChance": 0.25}, {"mob": "sectantPriest", "spawnChance": 0.30}]},
+                    "l": {"normalizedName": "lighthouse", "bosses": [{"mob": "bossKnight", "spawnChance": 0.30}]},
+                }
+            }
+        }
+        pvp_payload = {
+            "data": {
+                "maps": {
+                    "s": {"normalizedName": "streets-of-tarkov", "bosses": [{"mob": "bossBoar", "spawnChance": 0.60}]},
+                    "g": {"normalizedName": "ground-zero-21", "bosses": [{"mob": "sectantPriest", "spawnChance": 0.02}]},
+                    "f": {"normalizedName": "factory", "bosses": [{"mob": "bossTagilla", "spawnChance": 0.35}]},
+                    "nf": {"normalizedName": "night-factory", "bosses": [{"mob": "bossTagilla", "spawnChance": 0.60}, {"mob": "sectantPriest", "spawnChance": 0.08}]},
+                    "i": {"normalizedName": "interchange", "bosses": [{"mob": "bossTagilla", "spawnChance": 0.35}]},
+                    "c": {"normalizedName": "customs", "bosses": [{"mob": "bossKnight", "spawnChance": 0.20}, {"mob": "sectantPriest", "spawnChance": 0.20}]},
+                    "l": {"normalizedName": "lighthouse", "bosses": [{"mob": "bossKnight", "spawnChance": 0.20}]},
+                }
+            }
+        }
+
+        def fake_get(url, headers=None, timeout=12):
+            resp = MagicMock()
+            resp.status_code = 200
+            resp.json.return_value = pve_payload if "/pve/" in url else pvp_payload
+            return resp
+
+        try:
+            with patch("core.bosses_data.requests.get", side_effect=fake_get):
+                ok, _ = sync_live_boss_spawns_from_eftboss()
+            self.assertTrue(ok)
+            self.assertTrue(get_live_boss_spawn_status()["synced"])
+
+            kollontay = get_boss_by_id("kollontay")
+            self.assertEqual(kollontay["pve_chance"], "0%")
+            self.assertEqual(kollontay["pvp_chance"], "0%")
+            self.assertEqual(get_boss_map_spawn_chance(kollontay, "Streets of Tarkov", "pve"), "0%")
+            self.assertEqual(get_boss_map_spawn_chance(kollontay, "Ground Zero", "pvp"), "0%")
+
+            tagilla = get_boss_by_id("tagilla")
+            self.assertEqual(get_boss_map_spawn_chance(tagilla, "Factory", "pvp"), "35% (Día) / 60% (Noche)")
+            self.assertEqual(get_boss_map_spawn_chance(tagilla, "Interchange", "pvp"), "35%")
+            self.assertEqual(tagilla["pvp_chance"], "35% (Día) / 60% (Noche)")
+
+            cultists = get_boss_by_id("cultists")
+            self.assertEqual(get_boss_map_spawn_chance(cultists, "Factory", "pve"), "12% (Noche)")
+            self.assertEqual(get_boss_map_spawn_chance(cultists, "Factory", "pvp"), "8% (Noche)")
+
+            goons = get_boss_by_id("the_goons")
+            self.assertEqual(goons["pvp_chance"], "20%")
+        finally:
+            BOSSES_DATA[:] = backup_bosses
+            bosses_mod._LIVE_SPAWN_STATUS.clear()
+            bosses_mod._LIVE_SPAWN_STATUS.update(backup_status)
 
 
 if __name__ == "__main__":

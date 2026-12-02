@@ -7,7 +7,7 @@ import os
 import webbrowser
 from typing import Any, Callable, Dict, List, Optional
 
-from core.bosses_data import get_all_bosses
+from core.bosses_data import get_all_bosses, sync_live_boss_spawns_from_eftboss
 from core.config import (
     APP_NAME,
     APP_VERSION,
@@ -425,6 +425,10 @@ class TTCWebAPI(
         ok = service.sync_all()
         if ok:
             self._ds().refresh()
+        try:
+            sync_live_boss_spawns_from_eftboss()
+        except Exception:
+            pass
         return {
             "ok": bool(ok),
             "command_center": self.get_command_center_data(),

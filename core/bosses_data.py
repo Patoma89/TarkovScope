@@ -6,8 +6,22 @@ coordenadas calibradas visualmente (x, y) sobre cada plano 2D real de cache/maps
 Incluye Reshala, Killa, Tagilla, Shturman, Glukhar, Sanitar, Kaban, Kollontay,
 The Goons, Partisan, Zryachiy, Cultistas (Cultist Priest) y The Wedge (Black Division).
 """
+import re
 import requests
-from typing import List, Dict, Any, Tuple
+from datetime import datetime
+from typing import List, Dict, Any, Tuple, Set
+
+_LIVE_SPAWN_STATUS: Dict[str, Any] = {
+    "synced": False,
+    "source": "offline",
+    "updated_at": "",
+    "message": "Datos base offline activos",
+}
+
+
+def get_live_boss_spawn_status() -> Dict[str, Any]:
+    """Retorna el estado de la última sincronización en vivo de spawns de bosses."""
+    return dict(_LIVE_SPAWN_STATUS)
 
 BOSSES_DATA: List[Dict[str, Any]] = [
     {
@@ -669,6 +683,55 @@ def get_boss_map_spawn_chance(boss: Dict[str, Any], map_name: str, mode: str = "
     return boss.get("pve_chance" if mode.lower() == "pve" else "pvp_chance") or boss.get("spawn_chance", "")
 
 
+def _format_live_map_rate(
+    b_id: str,
+    m_name: str,
+    mode: str,
+    live_rates: Dict[str, Dict[str, Dict[str, int]]],
+    night_factory_rates: Dict[str, Dict[str, int]],
+) -> str:
+    if b_id == "tagilla" and m_name == "Factory":
+        day_v = live_rates.get("tagilla", {}).get("Factory", {}).get(mode, 0)
+        night_v = night_factory_rates.get("tagilla", {}).get(mode, day_v)
+        if day_v == night_v:
+            return f"{day_v}%"
+        return f"{day_v}% (Día) / {night_v}% (Noche)"
+    if b_id == "cultists":
+        if m_name == "Factory":
+            v = night_factory_rates.get("cultists", {}).get(mode, 0)
+        else:
+            v = live_rates.get("cultists", {}).get(m_name, {}).get(mode, 0)
+        return f"{v}% (Noche)" if v > 0 else "0%"
+    v = live_rates.get(b_id, {}).get(m_name, {}).get(mode, 0)
+    return f"{v}%"
+
+
+def _summarize_mode_chances(
+    b_id: str,
+    maps: List[str],
+    map_chances: Dict[str, Dict[str, str]],
+    mode: str,
+) -> str:
+    if len(maps) == 1:
+        return map_chances.get(maps[0], {}).get(mode, "")
+    if b_id == "tagilla" and "Factory" in map_chances:
+        return map_chances["Factory"].get(mode, "")
+    nums: List[int] = []
+    for m_name in maps:
+        raw = str(map_chances.get(m_name, {}).get(mode, ""))
+        nums.extend(int(n) for n in re.findall(r"\d+", raw))
+    if not nums:
+        return ""
+    if all(v == 0 for v in nums):
+        return "0%"
+    suffix = " (Noche)" if b_id == "cultists" else ""
+    positives = [v for v in nums if v > 0]
+    min_p, max_p = min(positives), max(positives)
+    if min_p == max_p:
+        return f"{min_p}%{suffix}"
+    return f"{min_p}% – {max_p}%{suffix}"
+
+
 def sync_live_boss_spawns_from_eftboss() -> Tuple[bool, str]:
     """
     Sincroniza en vivo las probabilidades de spawn de todos los bosses desde la API de eftboss.com
@@ -694,6 +757,7 @@ def sync_live_boss_spawns_from_eftboss() -> Tuple[bool, str]:
         "bossSanitar": "sanitar",
         "bossBoar": "kaban",
         "bossKolontay": "kollontay",
+        "bossKollontay": "kollontay",
         "bossKnight": "the_goons",
         "bossPartisan": "partisan",
         "bossZryachiy": "zryachiy",
@@ -718,6 +782,9 @@ def sync_live_boss_spawns_from_eftboss() -> Tuple[bool, str]:
 
     try:
         live_rates: Dict[str, Dict[str, Dict[str, int]]] = {}
+        night_factory_rates: Dict[str, Dict[str, int]] = {}
+        seen_maps: Dict[str, Set[str]] = {"pve": set(), "pvp": set()}
+
         for mode_key, api_mode in [("pve", "pve"), ("pvp", "regular")]:
             resp = requests.get(f"https://json.tarkov.dev/{api_mode}/maps", headers=headers, timeout=12)
             if resp.status_code != 200:
@@ -725,12 +792,24 @@ def sync_live_boss_spawns_from_eftboss() -> Tuple[bool, str]:
             maps_dict = resp.json().get("data", {}).get("maps", {})
             for m_obj in maps_dict.values():
                 norm_m = m_obj.get("normalizedName", "")
+                if norm_m == "night-factory":
+                    seen_maps[mode_key].add("Factory")
+                    for b_entry in m_obj.get("bosses", []):
+                        b_id = mob_to_id.get(b_entry.get("mob", ""))
+                        if not b_id:
+                            continue
+                        pct = int(round(float(b_entry.get("spawnChance", 0)) * 100))
+                        prev = night_factory_rates.setdefault(b_id, {}).get(mode_key, 0)
+                        if pct > prev:
+                            night_factory_rates[b_id][mode_key] = pct
+                    continue
+
                 app_map = norm_map_to_app_map.get(norm_m)
                 if not app_map:
                     continue
+                seen_maps[mode_key].add(app_map)
                 for b_entry in m_obj.get("bosses", []):
-                    mob = b_entry.get("mob", "")
-                    b_id = mob_to_id.get(mob)
+                    b_id = mob_to_id.get(b_entry.get("mob", ""))
                     if not b_id:
                         continue
                     pct = int(round(float(b_entry.get("spawnChance", 0)) * 100))
@@ -739,37 +818,48 @@ def sync_live_boss_spawns_from_eftboss() -> Tuple[bool, str]:
                     if pct > prev:
                         live_rates[b_id][app_map][mode_key] = pct
 
-        if not live_rates:
-            return False, "No se recibieron datos nuevos del servidor."
+        if not seen_maps["pve"] and not seen_maps["pvp"]:
+            msg = "No se recibieron datos nuevos del servidor."
+            _LIVE_SPAWN_STATUS.update({"synced": False, "source": "offline", "message": msg})
+            return False, msg
 
         updated_count = 0
         for boss in BOSSES_DATA:
             b_id = boss["id"]
-            if b_id not in live_rates:
-                continue
-            b_maps = live_rates[b_id]
+            boss_maps = boss.get("maps", [])
             map_chances = boss.setdefault("map_spawn_chances", {})
-            pve_vals = []
-            pvp_vals = []
-            for m_name in boss.get("maps", []):
-                if m_name in b_maps:
-                    pve_v = b_maps[m_name].get("pve")
-                    pvp_v = b_maps[m_name].get("pvp")
-                    if pve_v is not None and pvp_v is not None:
-                        if b_id == "tagilla" and m_name == "Factory":
-                            map_chances[m_name] = {"pve": f"{pve_v}% (Día) / 75% (Noche)", "pvp": f"{pvp_v}% (Día) / 75% (Noche)"}
-                        elif b_id == "cultists":
-                            map_chances[m_name] = {"pve": f"{pve_v}% (Noche)", "pvp": f"{pvp_v}% (Noche)"}
-                        else:
-                            map_chances[m_name] = {"pve": f"{pve_v}%", "pvp": f"{pvp_v}%"}
-                        pve_vals.append(f"{pve_v}%")
-                        pvp_vals.append(f"{pvp_v}%")
-                        updated_count += 1
-            if len(boss.get("maps", [])) == 1 and pve_vals and pvp_vals:
-                boss["pve_chance"] = pve_vals[0]
-                boss["pvp_chance"] = pvp_vals[0]
-                boss["spawn_chance"] = f"{pve_vals[0]} (PvE)  |  {pvp_vals[0]} (PvP)"
+            boss_updated = False
+            for m_name in boss_maps:
+                if m_name not in seen_maps["pve"] and m_name not in seen_maps["pvp"]:
+                    continue
+                prev_entry = dict(map_chances.get(m_name, {}))
+                if m_name in seen_maps["pve"]:
+                    prev_entry["pve"] = _format_live_map_rate(b_id, m_name, "pve", live_rates, night_factory_rates)
+                if m_name in seen_maps["pvp"]:
+                    prev_entry["pvp"] = _format_live_map_rate(b_id, m_name, "pvp", live_rates, night_factory_rates)
+                map_chances[m_name] = prev_entry
+                updated_count += 1
+                boss_updated = True
 
-        return True, f"Spawns sincronizados en vivo con eftboss.com ({updated_count} mapas actualizados)."
+            if boss_updated:
+                pve_sum = _summarize_mode_chances(b_id, boss_maps, map_chances, "pve")
+                pvp_sum = _summarize_mode_chances(b_id, boss_maps, map_chances, "pvp")
+                if pve_sum:
+                    boss["pve_chance"] = pve_sum
+                if pvp_sum:
+                    boss["pvp_chance"] = pvp_sum
+                if boss.get("pve_chance") and boss.get("pvp_chance"):
+                    boss["spawn_chance"] = f"{boss['pve_chance']} (PvE)  |  {boss['pvp_chance']} (PvP)"
+
+        msg = f"Spawns sincronizados en vivo con eftboss.com ({updated_count} mapas actualizados)."
+        _LIVE_SPAWN_STATUS.update({
+            "synced": True,
+            "source": "eftboss.com",
+            "updated_at": datetime.now().strftime("%H:%M"),
+            "message": msg,
+        })
+        return True, msg
     except Exception as exc:
-        return False, f"Modo offline activo ({exc})"
+        msg = f"Modo offline activo ({exc})"
+        _LIVE_SPAWN_STATUS.update({"synced": False, "source": "offline", "message": msg})
+        return False, msg

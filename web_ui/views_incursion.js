@@ -220,8 +220,22 @@ window.TTCViews.renderBossesView = async function (container) {
   let mode = "pve", subtab = "bosses";
   let selectedId = data.bosses[0]?.id || "reshala";
   let selectedMapIdx = 0;
+  let syncInFlight = false;
+
+  const fmtFollowers = (f) => {
+    if (!f) return "Solitario";
+    if (typeof f === "string") return f;
+    const cnt = Number(f.count || 0);
+    const base = f.name || (cnt > 0 ? `${cnt} guardias` : "Solitario");
+    return f.gear ? `${base} · ${f.gear}` : base;
+  };
 
   function render() {
+    const syncSt = data.sync_status || {};
+    const syncLabel = syncSt.synced
+      ? `🟢 Live (${syncSt.updated_at || "OK"}) · Sync`
+      : "⟳ Sync Live (eftboss.com)";
+
     container.innerHTML = `
       <div class="view-header">
         <h1 class="view-title">BOSSES <span>&amp; FACCIONES IA</span></h1>
@@ -234,7 +248,7 @@ window.TTCViews.renderBossesView = async function (container) {
             <button class="subtab-btn ${mode === "pve" ? "active" : ""}" id="bs-mode-pve">PvE</button>
             <button class="subtab-btn ${mode === "pvp" ? "active" : ""}" id="bs-mode-pvp">PvP</button>
           </div>
-          <button class="btn-ghost-sm" id="bs-sync-live">⟳ Sync eftboss.com</button>
+          <button class="btn-ghost-sm" id="bs-sync-live" style="${syncSt.synced ? "border-color:rgba(16,185,129,0.5);color:var(--accent-emerald)" : ""}" title="${escapeHtml(syncSt.message || "")}">${escapeHtml(syncLabel)}</button>
         </div>
       </div>
       <div id="bosses-body"></div>
@@ -245,11 +259,20 @@ window.TTCViews.renderBossesView = async function (container) {
     container.querySelector("#bs-mode-pve").addEventListener("click", () => { mode = "pve"; render(); });
     container.querySelector("#bs-mode-pvp").addEventListener("click", () => { mode = "pvp"; render(); });
     container.querySelector("#bs-sync-live").addEventListener("click", async (e) => {
+      if (syncInFlight) return;
+      syncInFlight = true;
       e.currentTarget.textContent = "⏳ Sincronizando...";
-      const res = await window.pywebview.api.sync_boss_spawns_live();
-      if (res && res.data) data = res.data;
-      showToast(res?.ok ? "✓ Probabilidades actualizadas desde eftboss.com" : "Usando datos offline oficiales");
-      render();
+      try {
+        const res = await window.pywebview.api.sync_boss_spawns_live();
+        if (res && res.data) data = res.data;
+        if (res?.ok && res.command_center && window.renderCommandCenter) {
+          window.renderCommandCenter(res.command_center);
+        }
+        showToast(res?.ok ? "✓ Probabilidades LIVE actualizadas desde eftboss.com" : "Usando datos offline oficiales");
+      } finally {
+        syncInFlight = false;
+        if (container.isConnected) render();
+      }
     });
 
     const body = container.querySelector("#bosses-body");
@@ -288,6 +311,10 @@ window.TTCViews.renderBossesView = async function (container) {
       Object.entries(rawMapSpawns).find(([k]) => k.toLowerCase() === activeMapName.toLowerCase())?.[1] ||
       [];
     const rate = mode === "pve" ? boss.pve_chance : boss.pvp_chance;
+    const mapRate = (boss.map_spawn_chances?.[activeMapName]?.[mode]) || rate;
+    const tacticsHtml = Array.isArray(boss.tactics)
+      ? `<ul style="margin:0 0 0 16px;line-height:1.55">${boss.tactics.map(t => `<li style="margin-bottom:4px">${escapeHtml(t)}</li>`).join("")}</ul>`
+      : escapeHtml(boss.tactics || "");
     const hpParts = Object.entries(boss.hp_breakdown || {}).map(([k, v]) => `<div class="stat-tile"><div class="stat-tile-lbl">${escapeHtml(k)}</div><div class="stat-tile-val">${v}</div></div>`).join("");
 
     body.innerHTML = `
@@ -308,8 +335,8 @@ window.TTCViews.renderBossesView = async function (container) {
             <img src="${escapeHtml(boss.avatar_url)}" style="width:86px;height:86px;border-radius:14px;object-fit:cover;border:2px solid var(--accent-gold)" />
             <div style="flex:1">
               <h2 style="font-family:var(--font-display);font-size:24px;color:var(--accent-gold)">${escapeHtml(boss.name)}</h2>
-              <div style="color:var(--text-muted);font-size:12.5px;margin-top:3px">Mapas: ${escapeHtml(bossMaps.join(" · "))} · Spawn (${mode.toUpperCase()}): <strong style="color:var(--accent-emerald)">${escapeHtml(rate)}</strong></div>
-              <div style="color:var(--text-soft);font-size:12px;margin-top:4px">Escoltas: ${escapeHtml(boss.followers || "Ninguna")}</div>
+              <div style="color:var(--text-muted);font-size:12.5px;margin-top:3px">Mapas: ${escapeHtml(bossMaps.join(" · "))} · Spawn en ${escapeHtml(activeMapName)} (${mode.toUpperCase()}): <strong style="color:var(--accent-emerald)">${escapeHtml(mapRate)}</strong></div>
+              <div style="color:var(--text-soft);font-size:12px;margin-top:4px">Escoltas: ${escapeHtml(fmtFollowers(boss.followers))}</div>
             </div>
             <div class="stat-tile" style="text-align:center;min-width:110px">
               <div class="stat-tile-lbl">Salud Total</div>
@@ -329,7 +356,7 @@ window.TTCViews.renderBossesView = async function (container) {
             </div>
             <div class="info-box">
               <div class="panel-title" style="margin-bottom:8px;color:var(--accent-emerald)">🧠 Tácticas de Combate</div>
-              <div style="font-size:12.5px;color:var(--text-soft);line-height:1.55">${escapeHtml(boss.tactics || "")}</div>
+              <div style="font-size:12.5px;color:var(--text-soft);line-height:1.55">${tacticsHtml}</div>
             </div>
           </div>
 
@@ -338,7 +365,10 @@ window.TTCViews.renderBossesView = async function (container) {
               <div class="panel-title">📍 Zonas de Spawn en ${escapeHtml(activeMapName)} (${spawnsHere.length} zonas)</div>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
                 <div class="subtabs-bar">
-                  ${bossMaps.map((mn, i) => `<button class="subtab-btn ${i === selectedMapIdx ? "active" : ""}" data-bmap="${i}">${escapeHtml(mn)}</button>`).join("")}
+                  ${bossMaps.map((mn, i) => {
+                    const mCh = boss.map_spawn_chances?.[mn]?.[mode];
+                    return `<button class="subtab-btn ${i === selectedMapIdx ? "active" : ""}" data-bmap="${i}">${escapeHtml(mn)}${mCh ? ` (${escapeHtml(mCh)})` : ""}</button>`;
+                  }).join("")}
                 </div>
                 <button class="btn-ghost-sm" id="bs-zoom-map">🔍 Ampliar Mapa</button>
               </div>
@@ -383,6 +413,17 @@ window.TTCViews.renderBossesView = async function (container) {
   }
 
   render();
+
+  if (!data.sync_status?.synced && !syncInFlight) {
+    syncInFlight = true;
+    window.pywebview.api.sync_boss_spawns_live().then(res => {
+      if (res && res.data) data = res.data;
+      if (res?.ok && res.command_center && window.renderCommandCenter) {
+        window.renderCommandCenter(res.command_center);
+      }
+      if (container.isConnected && container.querySelector("#bosses-body")) render();
+    }).catch(() => {}).finally(() => { syncInFlight = false; });
+  }
 };
 
 /* ================= 3. LLAVES & INTEL (TODAS LAS 230+ LLAVES) ================= */

@@ -733,6 +733,13 @@ async function initApp() {
     applySkinPalette(boot.skin_id, boot.skins[boot.skin_id]);
     initSkinSelector();
     renderCommandCenter(boot.command_center);
+    if (window.pywebview?.api?.sync_boss_spawns_live) {
+      window.pywebview.api.sync_boss_spawns_live().then(res => {
+        if (res && res.ok && res.command_center) {
+          renderCommandCenter(res.command_center);
+        }
+      }).catch(() => {});
+    }
   } catch (err) {
     console.error("Bootstrap error:", err);
   }

@@ -55,9 +55,9 @@
 El proyecto sigue una separación estricta de responsabilidades (Clean Architecture & SOLID):
 
 - **`core/`**: Lógica de negocio pura, cálculo de stats balísticos, exportadores, esquemas SQLite, puente `web_api` y sincronización GraphQL. Cero dependencias de interfaz gráfica (100% testeable).
-- **`web_ui/` + `TTC_v2.py`**: Interfaz principal **Next-Gen v2.1** acelerada por GPU sobre WebView2 (`pywebview`), con renderizado nativo de alta fluidez, Checklist Pre-Raid y atajo global `Ctrl+Alt+T`.
+- **`web_ui/` + `TTC_v2.py`**: Interfaz principal **Next-Gen v3.0.2** acelerada por GPU sobre WebView2 (`pywebview`), con renderizado nativo de alta fluidez, spawns LIVE de Bosses, Checklist Pre-Raid y atajo global `Ctrl+Alt+T`.
 - **`ui/` + `TarkovScope.py`**: Interfaz clásica de escritorio construida con CustomTkinter, modales tácticos, renderizado en lotes (*batch rendering*) y paleta táctica unificada (`THEME`).
-- **`tests/`**: Suite exhaustiva de pruebas unitarias y de integración (156 tests automáticos).
+- **`tests/`**: Suite exhaustiva de pruebas unitarias y de integración (157 tests automáticos).
 
 ---
 
@@ -85,7 +85,7 @@ pip install -r requirements.txt
 
 #### Iniciar la Aplicación
 
-- **v2.1 Next-Gen (GPU WebView2 — Recomendado):** Haz doble clic en `Ejecutar_TTC_v2.bat` o ejecuta:
+- **v3.0.2 Next-Gen (GPU WebView2 — Recomendado):** Haz doble clic en `Ejecutar_TTC_v2.bat` o ejecuta:
   ```bash
   python TTC_v2.py
   ```

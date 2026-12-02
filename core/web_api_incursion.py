@@ -9,7 +9,12 @@ import os
 from typing import Any, Dict, List
 
 from core.ai_factions_data import AI_FACTIONS_CATALOG
-from core.bosses_data import get_all_bosses, sync_live_boss_spawns_from_eftboss
+from core.bosses_data import (
+    get_all_bosses,
+    get_boss_map_spawn_chance,
+    get_live_boss_spawn_status,
+    sync_live_boss_spawns_from_eftboss,
+)
 from core.config import BASE_DIR, BUNDLE_DIR, CACHE_DIR, READONLY_CACHE_DIR
 from core.image_cache import get_boss_spawn_map_paths
 from core.keys_data import (
@@ -102,8 +107,8 @@ class WebAPIIncursionMixin:
                     "id": b["id"],
                     "name": b["name"],
                     "avatar_url": f"/cache/avatars/{b['id']}.png",
-                    "pve_chance": b.get("pve_chance", ""),
-                    "pvp_chance": b.get("pvp_chance", ""),
+                    "pve_chance": get_boss_map_spawn_chance(b, m.get("name", key.title()), "pve"),
+                    "pvp_chance": get_boss_map_spawn_chance(b, m.get("name", key.title()), "pvp"),
                     "spawns": matched,
                 })
             return {
@@ -137,8 +142,8 @@ class WebAPIIncursionMixin:
                     "id": b["id"],
                     "name": b["name"],
                     "avatar_url": f"/cache/avatars/{b['id']}.png",
-                    "pve_chance": b.get("pve_chance", ""),
-                    "pvp_chance": b.get("pvp_chance", ""),
+                    "pve_chance": get_boss_map_spawn_chance(b, m.get("name", key.title()), "pve"),
+                    "pvp_chance": get_boss_map_spawn_chance(b, m.get("name", key.title()), "pvp"),
                     "spawns": spawns,
                 })
 
@@ -195,6 +200,7 @@ class WebAPIIncursionMixin:
         return {
             "bosses": bosses,
             "factions": AI_FACTIONS_CATALOG,
+            "sync_status": get_live_boss_spawn_status(),
         }
 
     def get_boss_spawn_map_url(self, boss_id: str, map_name: str) -> Dict[str, Any]:
@@ -216,7 +222,9 @@ class WebAPIIncursionMixin:
         return {
             "ok": bool(ok),
             "message": str(msg),
+            "sync_status": get_live_boss_spawn_status(),
             "data": self.get_bosses_data(),
+            "command_center": self.get_command_center_data(),
         }
 
     # --- LLAVES & INTEL ---

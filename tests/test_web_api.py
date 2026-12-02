@@ -95,7 +95,7 @@ class TestWebApiLayer(unittest.TestCase):
         self.assertIsInstance(hits, list)
         notes = self.api.get_patch_notes("es")
         self.assertGreaterEqual(len(notes), 5)
-        self.assertEqual(notes[0]["version"], "2.1.0")
+        self.assertEqual(notes[0]["version"], "3.0.2")
 
     def test_resolve_web_asset_path_blocks_traversal(self):
         self.assertIsNone(resolve_web_asset_path("../TarkovScope.py"))
