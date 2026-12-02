@@ -6,7 +6,7 @@ from typing import Any, Dict, List
 
 PATCH_NOTES: List[Dict[str, Any]] = [
     {
-        "version": "3.0.2",
+        "version": "2.1.1",
         "tag": "Live Spawns & Polish Update",
         "title_es": "Spawns Live Automáticos de Bosses, Tasas por Mapa & Base de Datos Limpia",
         "title_en": "Automatic Live Boss Spawns, Per-Map Rates & Clean Database",
