@@ -23,7 +23,7 @@ if current_dir not in sys.path:
 
 import webview
 
-from core.config import APP_VERSION, BUNDLE_DIR, CACHE_DIR
+from core.config import APP_VERSION, BASE_DIR, BUNDLE_DIR, CACHE_DIR
 from core.database import init_db, is_db_populated
 from core.datastore import get_datastore
 from core.global_hotkey import WindowsGlobalHotkey
@@ -34,9 +34,10 @@ logger = logging.getLogger("TarkovScope.WebUI")
 
 
 def _resolve_web_ui_dir() -> str:
-    cand = os.path.join(BUNDLE_DIR, "web_ui")
-    if os.path.isdir(cand):
-        return cand
+    for base in (BASE_DIR, BUNDLE_DIR, current_dir):
+        cand = os.path.join(base, "web_ui")
+        if os.path.isdir(cand):
+            return cand
     return os.path.join(current_dir, "web_ui")
 
 

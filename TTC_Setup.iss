@@ -38,13 +38,19 @@ Source: "dist\TTC.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "ttc.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "web_ui\*"; DestDir: "{app}\web_ui"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "data\*.json"; DestDir: "{app}\data"; Flags: ignoreversion
+Source: "cache\achievements\*"; DestDir: "{app}\cache\achievements"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "cache\ammo\*"; DestDir: "{app}\cache\ammo"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "cache\avatars\*"; DestDir: "{app}\cache\avatars"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "cache\boss_maps\*"; DestDir: "{app}\cache\boss_maps"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "cache\boss_stickers\*"; DestDir: "{app}\cache\boss_stickers"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "cache\gear\*"; DestDir: "{app}\cache\gear"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "cache\items\*"; DestDir: "{app}\cache\items"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "cache\keys\*"; DestDir: "{app}\cache\keys"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "cache\lightkeeper\*"; DestDir: "{app}\cache\lightkeeper"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "cache\maps\*"; DestDir: "{app}\cache\maps"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "cache\medical\*"; DestDir: "{app}\cache\medical"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "cache\mods\*"; DestDir: "{app}\cache\mods"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "cache\quests\*"; DestDir: "{app}\cache\quests"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "cache\route_data\*"; DestDir: "{app}\cache\route_data"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "cache\route_maps\*"; DestDir: "{app}\cache\route_maps"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "cache\story_chapters\*"; DestDir: "{app}\cache\story_chapters"; Flags: ignoreversion recursesubdirs createallsubdirs
