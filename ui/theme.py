@@ -163,11 +163,26 @@ def bind_card_hover(
         pass
 
 
-_ACTIVE_SKIN_ID = "tarkov_classic"
+_ACTIVE_SKIN_ID = "tarkov_index_dark"
 
 
 def get_active_skin_id() -> str:
     return _ACTIVE_SKIN_ID
+
+
+def is_light_skin() -> bool:
+    """Retorna True si el tema activo es claro."""
+    return _ACTIVE_SKIN_ID == "tarkov_index_light"
+
+
+def get_accent_ink() -> str:
+    """Color de tinta oscuro legible sobre rellenos dorados (#D7B981 / #C7A462)."""
+    return "#201B12"
+
+
+def get_hover_border() -> str:
+    """Borde arena sutil al hacer hover sobre tarjetas estilo TarkovIndex."""
+    return "#9E834E" if is_light_skin() else "#A99D7D"
 
 
 _SYNCED_COLOR_NAMES = (
@@ -296,5 +311,5 @@ C_RED_DARK = "#DC2626"  # Rojo oscuro
 C_AMBER = "#F59E0B"  # Ambar
 C_BADGE_NEW = "#16A34A"  # Verde del badge "NEW" (contraste suficiente para texto blanco)
 
-# Aplicar skin guardada al cargar el módulo (por defecto EFT Hideout)
-apply_ui_skin(get_user_preference("ui_skin", "tarkov_classic"))
+# Aplicar skin guardada al cargar el módulo (por defecto TarkovIndex Dark)
+apply_ui_skin(get_user_preference("ui_skin", "tarkov_index_dark"))

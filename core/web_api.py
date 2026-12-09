@@ -15,11 +15,13 @@ from core.config import (
     CACHE_DIR,
     DB_PATH,
     READONLY_CACHE_DIR,
+    SOCIAL_LINKS,
     THEME_SKIN_META,
     THEME_SKINS,
     resolve_cache_read_path,
 )
 from core.datastore import DataStore, get_datastore
+from core.game_mode import GAME_MODES, GAME_MODE_META, get_active_game_mode, switch_game_mode
 from core.i18n import SUPPORTED_LANGS, get_active_lang, set_active_lang
 from core.keys_data import KEYS_CATALOG
 from core.patch_notes_data import get_patch_notes
@@ -103,9 +105,9 @@ class TTCWebAPI(
 
     def get_bootstrap(self) -> Dict[str, Any]:
         """Devuelve la configuración inicial completa y los datos del Centro de Mando."""
-        skin_id = get_user_preference("ui_skin", "tarkov_classic", db_path=self._db_path)
+        skin_id = get_user_preference("ui_skin", "tarkov_index_dark", db_path=self._db_path)
         if skin_id not in THEME_SKINS:
-            skin_id = "tarkov_classic"
+            skin_id = "tarkov_index_dark"
         saved_lang = get_user_preference("ui_lang", "", db_path=self._db_path)
         if saved_lang in SUPPORTED_LANGS:
             set_active_lang(saved_lang, db_path=self._db_path)
@@ -138,6 +140,10 @@ class TTCWebAPI(
             "pmc_level": pmc_level,
             "always_on_top": self._always_on_top,
             "global_hotkey": "Ctrl+Alt+T",
+            "game_mode": get_active_game_mode(db_path=self._db_path),
+            "game_modes": list(GAME_MODES),
+            "game_modes_meta": GAME_MODE_META,
+            "socials": SOCIAL_LINKS,
             "command_center": self.get_command_center_data(),
         }
 
@@ -343,6 +349,15 @@ class TTCWebAPI(
             "ok": True,
             "skin_id": skin_id,
             "palette": THEME_SKINS[skin_id],
+        }
+
+    def set_game_mode(self, mode_id: str) -> Dict[str, Any]:
+        """Cambia entre perfiles aislados PvP / PvE / Seasonal y actualiza DataStore."""
+        active = switch_game_mode(mode_id, datastore=self._ds(), db_path=self._db_path)
+        return {
+            "ok": True,
+            "game_mode": active,
+            "command_center": self.get_command_center_data(),
         }
 
     def set_lang(self, lang: str) -> Dict[str, Any]:

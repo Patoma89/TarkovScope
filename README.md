@@ -35,7 +35,7 @@
 
 ### 📍 Mapas Tácticos 2D & Radar de Bosses
 - Planos topográficos 2D en alta definición de todos los mapas (Customs, Woods, Shoreline, Interchange, Ground Zero, Factory, Reserve, Lighthouse, Streets, Labs e Icebreaker).
-- Radares balísticos de spawn de Bosses con porcentajes oficiales calibrados para PvE y PvP (Reshala, Killa, Tagilla, Shturman, Glukhar, Sanitar, Kaban, Kollontay, The Goons, Partisan, Cultists y The Wedge en Icebreaker).
+- Radares balísticos de spawn de Bosses con porcentajes oficiales calibrados para PvP, PvE y Seasonal (incluyendo variaciones Día/Noche y reloj de Cultistas en vivo) para Reshala, Killa, Tagilla, Shturman, Glukhar, Sanitar, Kaban, Kollontay, The Goons, Partisan, Zryachiy, Cultists y The Wedge en Icebreaker.
 - Capas tácticas de extracciones PMC/Scav, llaves marcadas y cajas fuertes.
 - Sistema de colocación y edición de alfileres de usuario (*Pins*) con persistencia en SQLite.
 
@@ -55,9 +55,9 @@
 El proyecto sigue una separación estricta de responsabilidades (Clean Architecture & SOLID):
 
 - **`core/`**: Lógica de negocio pura, cálculo de stats balísticos, exportadores, esquemas SQLite, puente `web_api` y sincronización GraphQL. Cero dependencias de interfaz gráfica (100% testeable).
-- **`web_ui/` + `TTC_v2.py`**: Interfaz principal **Next-Gen v2.1** acelerada por GPU sobre WebView2 (`pywebview`), con renderizado nativo de alta fluidez, Checklist Pre-Raid y atajo global `Ctrl+Alt+T`.
+- **`web_ui/` + `TTC_v2.py`**: Interfaz principal **Next-Gen v3.0** acelerada por GPU sobre WebView2 (`pywebview`), con perfiles independientes PvP/PvE/Seasonal, Quest Planner, Lightkeeper, Icebreaker y Terminal modulares, reloj de Cultistas en vivo y atajo global `Ctrl+Alt+T`.
 - **`ui/` + `TarkovScope.py`**: Interfaz clásica de escritorio construida con CustomTkinter, modales tácticos, renderizado en lotes (*batch rendering*) y paleta táctica unificada (`THEME`).
-- **`tests/`**: Suite exhaustiva de pruebas unitarias y de integración (156 tests automáticos).
+- **`tests/`**: Suite exhaustiva de pruebas unitarias y de integración (170 tests automáticos).
 
 ---
 

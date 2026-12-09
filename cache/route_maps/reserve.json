@@ -1,11 +1,10 @@
 {
- "zoom": 3,
+ "zoom": 3.359440766464553,
  "origin_px": [
-  62,
-  175
+  80.51659254190915,
+  301.9500513171397
  ],
- "source": "tiles",
- "tiles": "64/64",
+ "source": "svg",
  "map": "reserve",
  "transform": [
   0.395,
@@ -14,7 +13,7 @@
   137.65
  ],
  "coordinateRotation": 180,
- "width": 1872,
- "height": 1698,
+ "width": 2400,
+ "height": 2214,
  "image": "reserve.jpg"
 }

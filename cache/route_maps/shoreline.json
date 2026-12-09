@@ -1,11 +1,10 @@
 {
- "zoom": 3,
+ "zoom": 3.265344566520995,
  "origin_px": [
-  20,
-  357
+  24.615384615384773,
+  429.8076923076922
  ],
- "source": "tiles",
- "tiles": "48/48",
+ "source": "svg",
  "map": "shoreline",
  "transform": [
   0.16,
@@ -14,7 +13,7 @@
   111.1
  ],
  "coordinateRotation": 180,
- "width": 1998,
- "height": 1323,
+ "width": 2400,
+ "height": 1589,
  "image": "shoreline.jpg"
 }

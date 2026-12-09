@@ -1,667 +1,1037 @@
 /* =====================================================================
-   TTC v2.0 — Vistas de Economía & PMC (100% Datos Completos):
-   Hideout/FiR/Kappa/Crafteos/Barters/Cultist, Contenedores + SICC vs Docs,
-   Medicina/45 Provisiones/14 Efectos Salud, PMC (Skills, Prestige+Reset+Arena,
-   Logros, Ropa, Scav Karma+Acciones+BTR+Transits) & Lore Completo
+   TarkovScope — Economía, Ítems & Progresión TarkovIndex 1:1:
+   Achievements (hex badges + 2-col cards), Skills & Mastery (Prestige 1-6),
+   Items (4 KPIs + filas con miniatura 80x80 + steppers),
+   Secure Containers, Hideout (26 estaciones + detalle nivel),
+   Crafting & Seasonal (Kord Breach)
    ===================================================================== */
 
 window.TTCViews = window.TTCViews || {};
 
-/* ================= 1. HIDEOUT, FIR, KAPPA, CRAFTEOS, BARTERS & CULTIST ================= */
-window.TTCViews.renderFleaView = async function (container) {
-  const data = await window.pywebview.api.get_hideout_and_flea_data();
-  let subtab = "hideout"; // hideout | fir | crafts | barters | cultist
-  let search = "", hideoutMode = "CORRELATIVE";
+/* ================= 1. ACHIEVEMENTS ================= */
+window.TTCViews.renderAchievementsView = async function (container) {
+  const data = await window.pywebview.api.get_pmc_systems_data();
+  const achs = data.achievements || [];
+  let q = "", rarity = "All", avail = "All", hideUnlocked = false;
+
+  const rarities = ["All", ...new Set(achs.map(a => a.rarity).filter(Boolean))];
+  const cats = ["All", ...new Set(achs.map(a => a.category).filter(Boolean))];
 
   container.innerHTML = `
-    <div class="view-header">
-      <h1 class="view-title">HIDEOUT, <span>TRUEQUES &amp; ÍTEMS FiR</span></h1>
-      <div class="subtabs-bar" id="f-subtabs">
-        <button class="subtab-btn active" data-st="hideout">🏭 Hideout (${data.hideout.length})</button>
-        <button class="subtab-btn" data-st="fir">📦 Ítems FiR (${data.fir_items.length})</button>
-        <button class="subtab-btn" data-st="crafts">⚗️ Crafteos (${data.crafts.length})</button>
-        <button class="subtab-btn" data-st="barters">🤝 Trueques (${data.barters.length})</button>
-        <button class="subtab-btn" data-st="cultist">🔮 Cultist Circle</button>
+    <section class="ti-page-hero">
+      <div class="ti-page-hero-left">
+        <div class="ti-hero-icon-sq">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+        </div>
+        <div style="min-width:0;flex:1">
+          <div class="ti-eyebrow">PROGRESSION / ACHIEVEMENTS</div>
+          <h1 class="ti-page-title">Achievements</h1>
+          <p class="ti-page-sub">Los ${achs.length} logros oficiales de Escape from Tarkov con rareza, porcentaje de completado y recompensas.</p>
+        </div>
+      </div>
+      <div class="ti-page-hero-right">
+        <div class="ti-kpi-box" style="min-width:175px">
+          <div class="ti-kpi-lbl">Unlocked</div>
+          <div class="ti-kpi-num green" id="ach-kpi-val">0 / ${achs.length}</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ti-panel" style="margin-bottom:16px">
+      <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px">
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <label for="ach-q" style="font-size:12px;color:var(--ti-text-muted)">Search achievements</label>
+          <input class="ti-input" id="ach-q" value="" placeholder="Nombre o requisito…" />
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <label for="ach-rar" style="font-size:12px;color:var(--ti-text-muted)">Rarity</label>
+          <select class="ti-select" id="ach-rar">${rarities.map(r => `<option value="${escapeHtml(r)}">${r === "All" ? "All rarities" : escapeHtml(r)}</option>`).join("")}</select>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <label for="ach-cat" style="font-size:12px;color:var(--ti-text-muted)">Category</label>
+          <select class="ti-select" id="ach-cat">${cats.map(c => `<option value="${escapeHtml(c)}">${c === "All" ? "All categories" : escapeHtml(c)}</option>`).join("")}</select>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ti-text-soft);cursor:pointer">
+          <input type="checkbox" id="ach-hide-done" style="accent-color:var(--ti-gold)" /> Ocultar logros desbloqueados
+        </label>
+        <span id="ach-count" style="font-size:12px;color:var(--ti-text-dim)">${achs.length} matching · ${achs.length} total achievements</span>
       </div>
     </div>
-    <div id="flea-body"></div>
+
+    <div id="ach-grid-wrap"></div>
   `;
 
-  const body = container.querySelector("#flea-body");
-  container.querySelectorAll("#f-subtabs .subtab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      subtab = btn.dataset.st;
-      container.querySelectorAll("#f-subtabs .subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.st === subtab));
-      render();
-    });
-  });
+  function drawCards() {
+    const unlockedCnt = achs.filter(a => a.unlocked).length;
+    const kpiVal = container.querySelector("#ach-kpi-val");
+    if (kpiVal) kpiVal.textContent = `${unlockedCnt} / ${achs.length}`;
 
-  function render() {
-    const q = search.trim().toLowerCase();
-    if (subtab === "hideout") {
-      const mods = data.hideout.filter(m => {
-        if (hideoutMode === "CORRELATIVE" && !q && !(m.is_unlocked || m.is_completed)) return false;
-        if (q && !`${m.station} ${(m.requirements_lines || []).join(" ")} ${(m.function_lines || []).join(" ")}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-      body.innerHTML = `
-        <div class="glass-card toolbar-row">
-          <input class="t-input" id="f-q" value="${escapeHtml(search)}" placeholder="Buscar estación o material del Hideout..." style="flex:1" />
-          <select class="t-select" id="f-hmode">
-            <option value="CORRELATIVE" ${hideoutMode === "CORRELATIVE" ? "selected" : ""}>Progresión Correlativa</option>
-            <option value="ALL" ${hideoutMode === "ALL" ? "selected" : ""}>Todos los 68 niveles</option>
-          </select>
-        </div>
-        <div class="cards-grid-2">
-          ${mods.map(m => `
-            <div class="glass-card panel-card" style="${m.is_completed ? "border-color:rgba(16,185,129,.5)" : ""}">
-              <div style="display:flex;align-items:center;gap:10px">
-                <img class="item-thumb-sm" src="${escapeHtml(m.icon_url)}" loading="lazy" onerror="this.style.visibility='hidden'" />
-                <div style="flex:1">
-                  <strong style="color:${m.is_completed ? "var(--accent-emerald)" : "var(--accent-gold)"}">${escapeHtml(m.station)} · Nv.${m.level}/${m.max_level}</strong>
-                  <div style="font-size:11px;color:var(--text-muted)">⏱ ${escapeHtml(m.construction_time || "Instant")}</div>
-                </div>
-                <button class="btn-check-quest" data-hmod="${escapeHtml(m.key)}" style="${m.is_completed ? "background:var(--accent-emerald);color:#04120c" : ""}">✓</button>
+    const ql = q.trim().toLowerCase();
+    const list = achs.filter(a => {
+      if (hideUnlocked && a.unlocked) return false;
+      if (rarity !== "All" && a.rarity !== rarity) return false;
+      if (avail !== "All" && a.category !== avail) return false;
+      if (ql && !`${a.name} ${a.condition_es} ${a.condition_en} ${a.category} ${a.rarity} ${a.reward}`.toLowerCase().includes(ql)) return false;
+      return true;
+    });
+
+    const cntEl = container.querySelector("#ach-count");
+    if (cntEl) cntEl.textContent = `${list.length} matching · ${achs.length} total achievements`;
+
+    const wrap = container.querySelector("#ach-grid-wrap");
+    wrap.innerHTML = `
+      <div class="ti-grid-2">
+        ${list.map(a => {
+          const cond = window.TTC_LANG === "en" ? (a.condition_en || a.condition_es) : a.condition_es;
+          return `
+            <div class="ti-subcard ${a.unlocked ? "is-done" : ""}" style="flex-direction:row;align-items:center;gap:14px;padding:12px 14px">
+              <div class="ti-thumb-box" style="width:78px;height:78px;padding:3px">${window.TI.achBadgeHtml(a)}</div>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ti-gold)">${escapeHtml(a.rarity || "COMMON")}${a.category ? ` · ${escapeHtml(a.category)}` : ""}</div>
+                <div style="font-size:15.5px;font-weight:700;color:var(--ti-text);margin-top:2px;line-height:1.25">${escapeHtml(a.name)}</div>
+                <div style="font-size:12px;color:var(--ti-text-muted);line-height:1.45;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${escapeHtml(cond)}</div>
+                <div style="font-size:11.5px;color:var(--ti-text-dim);margin-top:4px">${a.pct_players ?? 0}% completed${a.reward ? ` · ${escapeHtml(a.reward)}` : ""}</div>
               </div>
-              <div style="font-size:11.5px;color:var(--text-soft);line-height:1.5"><strong>Requisitos:</strong> ${escapeHtml((m.requirements_lines || []).join(" · "))}</div>
-              ${(m.function_lines || []).length ? `<div style="font-size:11px;color:var(--accent-blue)">⚡ ${escapeHtml(m.function_lines.slice(0, 3).join(" · "))}</div>` : ""}
+              <button class="ti-check-btn ${a.unlocked ? "checked" : ""}" data-ach="${escapeHtml(a.id)}" type="button" title="${a.unlocked ? "Unlocked" : "Mark unlocked"}">${window.TI.check}</button>
             </div>
-          `).join("")}
-        </div>
-      `;
-      body.querySelector("#f-q").addEventListener("input", (e) => { search = e.target.value; render(); });
-      body.querySelector("#f-hmode").addEventListener("change", (e) => { hideoutMode = e.target.value; render(); });
-      body.querySelectorAll("[data-hmod]").forEach(btn => btn.addEventListener("click", async () => {
-        const res = await window.pywebview.api.toggle_hideout_module(btn.dataset.hmod);
-        if (res?.ok) {
-          const fresh = await window.pywebview.api.get_hideout_and_flea_data();
-          data.hideout = fresh.hideout;
-          if (res.command_center && window.renderCommandCenter) window.renderCommandCenter(res.command_center);
-          render();
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    wrap.querySelectorAll("[data-ach]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const res = await window.pywebview.api.toggle_achievement(btn.dataset.ach);
+        const item = achs.find(x => x.id === btn.dataset.ach);
+        if (item && res?.ok) {
+          item.unlocked = res.unlocked;
+          if (res.command_center) window.renderCommandCenter?.(res.command_center);
+          drawCards();
         }
-      }));
-    } else if (subtab === "fir") {
-      if (!window._firFilterMode) window._firFilterMode = "all";
-      const fMode = window._firFilterMode;
-      const doneCount = data.fir_items.filter(x => x.collected >= x.total_required).length;
-      const totalItems = data.fir_items.length;
-      const pctDone = totalItems ? Math.round((doneCount / totalItems) * 100) : 0;
-      const list = data.fir_items.filter(x => {
-        const isDone = x.collected >= x.total_required;
-        if (fMode === "pending" && isDone) return false;
-        if (fMode === "done" && !isDone) return false;
-        if (q && !`${x.item_name} ${(x.quests || []).join(" ")}`.toLowerCase().includes(q)) return false;
-        return true;
       });
-      body.innerHTML = `
-        <div class="glass-card panel-card" style="margin-bottom:14px">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-            <div>
-              <div class="panel-title" style="color:var(--accent-gold)">📦 CHECKLIST FOUND IN RAID (FiR)</div>
-              <div style="font-size:12px;color:var(--text-muted);margin-top:2px">Controlá en tiempo real qué ítems FiR te faltan para entregar en misiones.</div>
-            </div>
-            <div style="text-align:right">
-              <div style="font-family:var(--font-mono);font-size:18px;font-weight:900;color:var(--accent-emerald)">${doneCount} / ${totalItems} <span style="font-size:12px;color:var(--text-muted)">(${pctDone}%)</span></div>
-            </div>
-          </div>
-          <div class="cc-progress-bar" style="height:9px"><div class="cc-progress-fill" style="width:${pctDone}%"></div></div>
-        </div>
-        <div class="glass-card toolbar-row">
-          <input class="t-input" id="f-q" value="${escapeHtml(search)}" placeholder="Buscar por ítem FiR o nombre de misión..." style="flex:1" />
-          <div class="subtabs-bar">
-            <button class="subtab-btn ${fMode === "all" ? "active" : ""}" data-fmode="all">Todos (${totalItems})</button>
-            <button class="subtab-btn ${fMode === "pending" ? "active" : ""}" data-fmode="pending">Pendientes (${totalItems - doneCount})</button>
-            <button class="subtab-btn ${fMode === "done" ? "active" : ""}" data-fmode="done">Completos (${doneCount})</button>
-          </div>
-        </div>
-        <div class="cards-grid-3">
-          ${list.map(x => {
-            const isDone = x.collected >= x.total_required;
-            const pct = Math.min(100, Math.round((x.collected / Math.max(1, x.total_required)) * 100));
-            return `
-              <div class="glass-card panel-card" style="${isDone ? "border-color:rgba(16,185,129,.55);background:linear-gradient(180deg, rgba(16,185,129,.08), rgba(10,16,14,.8))" : ""}">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-                  <strong style="color:${isDone ? "var(--accent-emerald)" : "var(--text-main)"};font-size:13.5px;line-height:1.25">${escapeHtml(x.item_name)}</strong>
-                  <span class="kappa-tag" style="${isDone ? "color:var(--accent-emerald);border-color:rgba(16,185,129,.5);background:rgba(16,185,129,.15)" : ""}">${isDone ? "✓ LISTO" : `Faltan ${x.total_required - x.collected}`}</span>
-                </div>
-                <div class="cc-progress-bar" style="height:6px;margin:4px 0"><div class="cc-progress-fill" style="width:${pct}%"></div></div>
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
-                  <div style="display:flex;align-items:center;gap:5px">
-                    <button class="btn-ghost-sm" data-fir-dec="${escapeHtml(x.item_name)}" style="height:26px;width:28px;padding:0">−</button>
-                    <span style="font-family:var(--font-mono);font-size:13px;font-weight:900;min-width:44px;text-align:center;color:${isDone ? "var(--accent-emerald)" : "var(--accent-gold)"}">${x.collected}/${x.total_required}</span>
-                    <button class="btn-ghost-sm" data-fir-inc="${escapeHtml(x.item_name)}" style="height:26px;width:28px;padding:0">＋</button>
-                  </div>
-                  <button class="btn-ghost-sm" data-fir-max="${escapeHtml(x.item_name)}" style="height:26px;font-size:11px;padding:0 9px;color:${isDone ? "var(--text-muted)" : "var(--accent-emerald)"}">${isDone ? "↺ 0" : "✓ Max"}</button>
-                </div>
-                <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">
-                  ${(x.quests || []).slice(0, 4).map(qn => `<span style="font-size:10.5px;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,0.05);color:var(--text-muted);border:1px solid var(--border-soft)">${escapeHtml(qn)}</span>`).join("")}
-                  ${(x.quests || []).length > 4 ? `<span style="font-size:10.5px;color:var(--text-dim)">+${x.quests.length - 4} más</span>` : ""}
-                </div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      `;
-      body.querySelector("#f-q").addEventListener("input", (e) => { search = e.target.value; render(); });
-      body.querySelectorAll("[data-fmode]").forEach(b => b.addEventListener("click", () => { window._firFilterMode = b.dataset.fmode; render(); }));
-      const setFir = async (name, targetVal) => {
-        const it = data.fir_items.find(i => i.item_name === name);
-        if (!it) return;
-        const r = await window.pywebview.api.set_fir_stash_count(name, Math.max(0, targetVal));
-        if (r?.ok) { it.collected = r.count; render(); }
-      };
-      body.querySelectorAll("[data-fir-inc]").forEach(b => b.addEventListener("click", () => {
-        const it = data.fir_items.find(i => i.item_name === b.dataset.firInc);
-        if (it) setFir(it.item_name, it.collected + 1);
-      }));
-      body.querySelectorAll("[data-fir-dec]").forEach(b => b.addEventListener("click", () => {
-        const it = data.fir_items.find(i => i.item_name === b.dataset.firDec);
-        if (it) setFir(it.item_name, it.collected - 1);
-      }));
-      body.querySelectorAll("[data-fir-max]").forEach(b => b.addEventListener("click", () => {
-        const it = data.fir_items.find(i => i.item_name === b.dataset.firMax);
-        if (it) setFir(it.item_name, it.collected >= it.total_required ? 0 : it.total_required);
-      }));
-    } else if (subtab === "crafts") {
-      const list = data.crafts.filter(c => !q || `${c.output} ${c.station} ${c.inputs} ${c.usage}`.toLowerCase().includes(q));
-      body.innerHTML = `
-        <div class="glass-card toolbar-row"><input class="t-input" id="f-q" value="${escapeHtml(search)}" placeholder="Buscar crafteo FiR..." style="flex:1" /></div>
-        <div class="cards-grid-2">${list.map(c => `
-          <div class="glass-card panel-card" style="flex-direction:row;align-items:center">
-            <img class="item-thumb-sm" src="${escapeHtml(c.icon_url)}" loading="lazy" onerror="this.style.visibility='hidden'" />
-            <div style="flex:1">
-              <strong style="color:var(--accent-gold)">${escapeHtml(c.output)}</strong>
-              <div style="font-size:11px;color:var(--accent-emerald)">🏭 ${escapeHtml(c.station)} Nv.${c.level} · ${escapeHtml(c.category)}</div>
-              <div style="font-size:11.5px;color:var(--text-soft);margin-top:3px">Pide: ${escapeHtml(c.inputs)}</div>
-              ${c.usage ? `<div style="font-size:11px;color:var(--text-muted)">Uso: ${escapeHtml(c.usage)}</div>` : ""}
-            </div>
-          </div>
-        `).join("")}</div>
-      `;
-      body.querySelector("#f-q").addEventListener("input", (e) => { search = e.target.value; render(); });
-    } else if (subtab === "barters") {
-      const list = data.barters.filter(b => !q || `${b.reward} ${b.inputs_text} ${b.trader}`.toLowerCase().includes(q));
-      body.innerHTML = `
-        <div class="glass-card toolbar-row"><input class="t-input" id="f-q" value="${escapeHtml(search)}" placeholder="Buscar entre los ${data.barters.length} trueques..." style="flex:1" /><span class="hud-chip">${list.length} trueques</span></div>
-        <div class="cards-grid-2">${list.map(b => `
-          <div class="glass-card panel-card" style="flex-direction:row;align-items:center">
-            <img class="item-thumb-sm" src="${escapeHtml(b.icon_url)}" loading="lazy" onerror="this.style.visibility='hidden'" />
-            <div style="flex:1;min-width:0">
-              <strong style="color:var(--text-main)">${escapeHtml(b.reward)}</strong>
-              <div style="font-size:11px;color:var(--accent-gold)">${escapeHtml(b.trader)} LL${b.ll} ${b.quest_unlock ? `· 🔒 ${escapeHtml(b.quest_unlock)}` : ""}</div>
-              <div style="font-size:11.5px;color:var(--text-muted)">Pide: ${escapeHtml(b.inputs_text)}</div>
-            </div>
-          </div>
-        `).join("")}</div>
-      `;
-      body.querySelector("#f-q").addEventListener("input", (e) => { search = e.target.value; render(); });
-    } else {
-      const cinfo = data.cultist.info || {};
-      body.innerHTML = `
-        <div class="glass-card panel-card" style="margin-bottom:14px">
-          <div class="panel-title" style="color:var(--accent-gold)">🔮 Umbrales Oficiales del Círculo Cultista (Máx. ${cinfo.max_slots || 5} ítems)</div>
-          <div class="cards-grid-3">
-            ${(cinfo.thresholds || []).map(t => `<div class="info-box"><strong style="color:var(--accent-emerald)">${escapeHtml(typeof t === "string" ? t : `${t.value || t.threshold || ""}`)}</strong><div style="font-size:11.5px;color:var(--text-soft);margin-top:3px">${escapeHtml(typeof t === "string" ? "" : (t.effect || t.result || t.notes || ""))}</div></div>`).join("")}
-          </div>
-          ${(cinfo.tips || []).length ? `<div style="font-size:12px;color:var(--text-muted)">💡 ${escapeHtml(cinfo.tips.join(" · "))}</div>` : ""}
-        </div>
-        <div class="cards-grid-2">
-          <div class="glass-card panel-card">
-            <div class="panel-title" style="color:var(--accent-purple)">🔮 Sacrificios Únicos (1 vez por Wipe)</div>
-            ${(data.cultist.unique || []).map(s => `<div class="info-box"><strong style="color:var(--accent-gold)">${escapeHtml(s.input)}</strong> → ${escapeHtml(s.outcome)} <span style="color:var(--text-muted)">(${escapeHtml(s.duration)})</span></div>`).join("")}
-          </div>
-          <div class="glass-card panel-card">
-            <div class="panel-title" style="color:var(--accent-emerald)">♻️ Sacrificios Repetibles</div>
-            ${(data.cultist.repeatable || []).map(s => `<div class="info-box"><strong style="color:var(--accent-gold)">${escapeHtml(s.input)}</strong> → ${escapeHtml(s.outcome)} <span style="color:var(--text-muted)">(${escapeHtml(s.duration)})</span></div>`).join("")}
-          </div>
-        </div>
-      `;
-    }
+    });
   }
-  render();
+
+  container.querySelector("#ach-q")?.addEventListener("input", (e) => { q = e.target.value; drawCards(); });
+  container.querySelector("#ach-rar")?.addEventListener("change", (e) => { rarity = e.target.value; drawCards(); });
+  container.querySelector("#ach-cat")?.addEventListener("change", (e) => { avail = e.target.value; drawCards(); });
+  container.querySelector("#ach-hide-done")?.addEventListener("change", (e) => { hideUnlocked = e.target.checked; drawCards(); });
+
+  drawCards();
 };
 
-/* ================= 2. CONTENEDORES, RIGS & MOCHILAS (+ SICC vs DOCS) ================= */
-window.TTCViews.renderContainersView = async function (container) {
-  const data = await window.pywebview.api.get_containers_data();
-  let q = "", cat = "Todos", only2x2 = false, selId = data.items[0]?.id || "";
-  const cats = ["Todos", ...new Set(data.items.map(i => i.category))];
+/* ================= 2. SKILLS & MASTERY (+ EXPLORE LEVEL 0–51 + PRESTIGE 1–6) ================= */
+function _formatSkillEffectLines(rawEffects, level) {
+  const lvl = Math.max(0, Math.min(51, Number(level || 0)));
+  const effLvl = Math.min(50, lvl);
+  const lines = String(rawEffects || "").split(/\r?\n/).filter(l => l.trim());
+  if (!lines.length) return [`<div style="font-size:13px;color:var(--ti-text-muted)">—</div>`];
+  return lines.map(line => {
+    const clean = line.replace(/^[•\-\s]+/, "").trim();
+    const scanTarget = clean.replace(/\([^)]*\)/g, " ");
+    const matches = Array.from(scanTarget.matchAll(/([+\-])\s*(\d+(?:\.\d+)?)\s*(%|m|s|kg)?/g));
+    const badges = [];
+    for (const m of matches) {
+      const signMul = m[1] === "-" ? -1 : 1;
+      const rate = parseFloat(m[2]) * signMul;
+      const unit = m[3] || "";
+      const val = Math.round(rate * effLvl * 100) / 100;
+      const sign = val > 0 ? "+" : "";
+      badges.push(`${sign}${val}${unit}`);
+    }
+    const calcBadge = badges.length
+      ? `<span class="ti-badge gold" style="margin-left:auto;white-space:nowrap">${escapeHtml(badges.join(" / "))}</span>`
+      : "";
+    return `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:6px;background:var(--ti-inset);border:1px solid var(--ti-border);font-size:12.5px;color:var(--ti-text-soft)">
+        <span>${escapeHtml(clean)}</span>
+        ${calcBadge}
+      </div>
+    `;
+  });
+}
 
-  function render() {
-    const ql = q.trim().toLowerCase();
-    const list = data.items.filter(i => (cat === "Todos" || i.category === cat) && (!only2x2 || i.has_2x2) && (!ql || `${i.name} ${i.holds || ""}`.toLowerCase().includes(ql)));
-    if (list.length && !list.some(i => i.id === selId)) selId = list[0].id;
-    const cur = list.find(i => i.id === selId) || list[0];
+window.TTCViews.renderSkillsView = async function (container) {
+  const data = await window.pywebview.api.get_pmc_systems_data();
+  let subtab = "skills"; // skills | prestige
+  let skillCat = "All";
+  let q = "";
+  let selectedSkillId = null;
+  let selectedLevel = 0;
+
+  function syncSkillLevelUI(sk) {
+    const isElite = selectedLevel >= 51;
+    const lvlEl = container.querySelector("#sk-lvl-num");
+    if (lvlEl) {
+      lvlEl.textContent = `${selectedLevel}${isElite ? " · Elite" : ""}`;
+      lvlEl.classList.toggle("green", isElite);
+    }
+    const headEl = container.querySelector("#sk-eff-heading");
+    if (headEl) headEl.textContent = `SKILL EFFECTS (NV. ${selectedLevel})`;
+    const listEl = container.querySelector("#sk-eff-list");
+    if (listEl) listEl.innerHTML = _formatSkillEffectLines(sk.effects, selectedLevel).join("");
+    const eliteEl = container.querySelector("#sk-elite-box");
+    if (eliteEl) {
+      eliteEl.style.borderColor = isElite ? "var(--ti-gold)" : "var(--ti-border)";
+      eliteEl.style.color = isElite ? "var(--ti-gold-bright)" : "var(--ti-green)";
+    }
+    container.querySelectorAll("[data-sk-preset]").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.skPreset) === selectedLevel);
+    });
+  }
+
+  function renderSkillDetail(sk) {
+    const isEn = window.TTC_LANG === "en";
+    const isElite = selectedLevel >= 51;
+    const effectRows = _formatSkillEffectLines(sk.effects, selectedLevel).join("");
+    const howRows = String(sk.how_to_level || "").split(/\r?\n/).filter(Boolean).map(l => `<li>${escapeHtml(l.replace(/^[•\-\s]+/, ""))}</li>`).join("");
 
     container.innerHTML = `
-      <div class="view-header"><h1 class="view-title">CONTENEDORES, <span>RIGS &amp; MOCHILAS</span></h1></div>
-      <div class="glass-card toolbar-row">
-        <input class="t-input" id="c-q" value="${escapeHtml(q)}" placeholder="Buscar Kappa, SICC, Docs, mochila o rig..." style="flex:1" />
-        <select class="t-select" id="c-cat">${cats.map(c => `<option value="${escapeHtml(c)}" ${c === cat ? "selected" : ""}>${escapeHtml(c)}</option>`).join("")}</select>
-        <button class="btn-ghost-sm ${only2x2 ? "active" : ""}" id="c-2x2">Solo con espacio 2×2</button>
-        <span class="hud-chip">${list.length} ítems</span>
+      <div style="margin-bottom:14px">
+        <button class="ti-return-btn" id="sk-back" type="button">${isEn ? "← All Skills" : "← Todas las Skills"}</button>
       </div>
-      <div class="split-layout">
-        <div class="glass-card split-list">
-          ${list.map(it => `
-            <button class="list-item-card ${it.id === selId ? "active" : ""}" data-cid="${escapeHtml(it.id)}">
-              <img class="item-thumb-sm" src="${escapeHtml(it.icon_url)}" loading="lazy" onerror="this.style.visibility='hidden'" />
-              <div style="flex:1;min-width:0">
-                <div style="font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(it.name)}</div>
-                <div style="font-size:11px;color:var(--accent-gold)">${it.slots} slots · Efic ${it.efficiency}x · ${escapeHtml(it.category)}</div>
-              </div>
-            </button>
+
+      <section class="ti-skill-hero">
+        <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:260px">
+          <div class="ti-thumb-box olive" style="width:64px;height:64px">
+            <img src="${escapeHtml(sk.icon_url)}" alt="${escapeHtml(sk.name)}" onerror="this.style.display='none'" />
+          </div>
+          <div style="min-width:0">
+            <div class="ti-eyebrow" style="color:var(--ti-gold)">${escapeHtml(sk.category || "Skill")} / DOCUMENTED</div>
+            <h1 class="ti-page-title" style="font-size:24px">${escapeHtml(sk.short_name || sk.name)}</h1>
+            <p class="ti-page-sub" style="margin-top:4px">${escapeHtml(sk.name)}${sk.requirements ? ` · ${escapeHtml(sk.requirements)}` : ""}</p>
+          </div>
+        </div>
+        <div class="ti-skill-lvl-box">
+          <div class="ti-kpi-lbl">${isEn ? "Selected level" : "Nivel"}</div>
+          <div class="ti-kpi-num ${isElite ? "green" : ""}" id="sk-lvl-num" style="font-size:24px">${selectedLevel}${isElite ? " · Elite" : ""}</div>
+        </div>
+      </section>
+
+      <div class="ti-skill-slider-box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="font-size:13.5px;color:var(--ti-text)">Explore level 0–51</strong>
+          <span style="font-size:12px;color:var(--ti-text-dim)">0 Starting · 25 Experienced · 51 Elite</span>
+        </div>
+        <input class="ti-skill-range" id="sk-lvl-slider" type="range" min="0" max="51" step="1" value="${selectedLevel}" />
+        <div class="ti-skill-presets">
+          ${[0, 10, 20, 30, 40, 50, 51].map(lv => `
+            <button class="ti-pill ${selectedLevel === lv ? "active" : ""}" data-sk-preset="${lv}" type="button">${lv === 51 ? "Elite" : lv}</button>
           `).join("")}
         </div>
-        <div class="glass-card split-detail">
-          ${cur ? `
-            <div style="display:flex;align-items:center;gap:14px">
-              <img src="${escapeHtml(cur.icon_url)}" style="width:82px;height:82px;object-fit:contain;background:var(--bg-darkest);border-radius:10px;padding:6px;border:1px solid var(--border)" onerror="this.style.display='none'" />
-              <div>
-                <h2 style="font-family:var(--font-display);font-size:22px;color:var(--accent-gold)">${escapeHtml(cur.name)}</h2>
-                <div style="font-size:12.5px;color:var(--text-muted)">${escapeHtml(cur.category)} · ${cur.has_2x2 ? "Tiene espacio 2×2" : ""}</div>
-              </div>
-            </div>
-            <div class="stat-grid-4">
-              <div class="stat-tile"><div class="stat-tile-lbl">Capacidad</div><div class="stat-tile-val">${cur.slots} slots</div></div>
-              <div class="stat-tile"><div class="stat-tile-lbl">Tamaño Externo</div><div class="stat-tile-val" style="color:var(--accent-blue)">${escapeHtml(cur.external_grid || "—")}</div></div>
-              <div class="stat-tile"><div class="stat-tile-lbl">Eficiencia</div><div class="stat-tile-val" style="color:var(--accent-emerald)">${cur.efficiency}x</div></div>
-              <div class="stat-tile"><div class="stat-tile-lbl">Peso</div><div class="stat-tile-val" style="color:var(--accent-amber)">${cur.weight_kg ?? "—"} kg</div></div>
-            </div>
-            <div class="info-box"><strong style="color:var(--accent-gold)">📦 Qué puede guardar / Cómo obtenerlo:</strong><div style="margin-top:4px;color:var(--text-soft)">${escapeHtml(cur.holds || cur.layout || "—")}</div></div>
-            <div class="info-box"><strong style="color:var(--accent-blue)">⚖️ Comparativa SICC vs Documents Case:</strong>
-              <div style="margin-top:6px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-soft)">
-                ${(data.sicc_vs_docs || []).map(row => `<div><strong>${escapeHtml(row.aspect || row.feature || "")}:</strong> SICC: ${escapeHtml(row.sicc || "")} · Docs: ${escapeHtml(row.docs || "")}</div>`).join("")}
-              </div>
-            </div>
-          ` : ""}
+      </div>
+
+      <div class="ti-grid-2">
+        <div class="ti-panel">
+          <div class="ti-eyebrow" id="sk-eff-heading" style="margin:0">SKILL EFFECTS (NV. ${selectedLevel})</div>
+          <div id="sk-eff-list" style="display:flex;flex-direction:column;gap:6px">${effectRows}</div>
+          <div id="sk-elite-box" style="padding:12px;border-radius:8px;background:var(--ti-inset);border:1px solid ${isElite ? "var(--ti-gold)" : "var(--ti-border)"};font-size:12.5px;color:${isElite ? "var(--ti-gold-bright)" : "var(--ti-green)"};white-space:pre-line;line-height:1.5">
+            <strong>Elite Nv.51:</strong>\n${escapeHtml(sk.elite_perk || "—")}
+          </div>
+        </div>
+        <div class="ti-panel">
+          <div class="ti-eyebrow" style="color:var(--ti-blue);margin:0">HOW TO LEVEL</div>
+          <ul style="margin:0 0 0 18px;font-size:13px;color:var(--ti-text-soft);line-height:1.65">${howRows || "<li>Subí jugando raids de forma natural.</li>"}</ul>
+          ${sk.note ? `<div style="font-size:12px;color:var(--ti-text-dim)">${escapeHtml(sk.note)}</div>` : ""}
         </div>
       </div>
     `;
-    container.querySelector("#c-q").addEventListener("input", (e) => { q = e.target.value; render(); });
-    container.querySelector("#c-cat").addEventListener("change", (e) => { cat = e.target.value; render(); });
-    container.querySelector("#c-2x2").addEventListener("click", () => { only2x2 = !only2x2; render(); });
-    container.querySelectorAll("[data-cid]").forEach(b => b.addEventListener("click", () => { selId = b.dataset.cid; render(); }));
+
+    container.querySelector("#sk-back")?.addEventListener("click", () => { selectedSkillId = null; render(); });
+    const slider = container.querySelector("#sk-lvl-slider");
+    const onSlide = (e) => {
+      selectedLevel = Math.max(0, Math.min(51, Number(e.target.value || 0)));
+      syncSkillLevelUI(sk);
+    };
+    slider?.addEventListener("input", onSlide);
+    slider?.addEventListener("change", onSlide);
+    container.querySelectorAll("[data-sk-preset]").forEach(b => b.addEventListener("click", () => {
+      selectedLevel = Number(b.dataset.skPreset || 0);
+      if (slider) slider.value = String(selectedLevel);
+      syncSkillLevelUI(sk);
+    }));
   }
-  render();
-};
-
-/* ================= 3. MEDICINA, 45 PROVISIONES & 14 EFECTOS SALUD ================= */
-window.TTCViews.renderMedicalView = async function (container) {
-  const data = await window.pywebview.api.get_medical_and_provisions_data();
-  let subtab = "medical", q = "", mcat = "Todas";
-
-  container.innerHTML = `
-    <div class="view-header">
-      <h1 class="view-title">MEDICINA, <span>PROVISIONES &amp; SALUD</span></h1>
-      <div class="subtabs-bar" id="m-subtabs">
-        <button class="subtab-btn active" data-st="medical">💉 Medicina &amp; Stims (${data.medical.length})</button>
-        <button class="subtab-btn" data-st="provisions">🥫 Provisiones (${data.provisions.length})</button>
-        <button class="subtab-btn" data-st="health">❤️ Efectos de Salud (${data.health_effects.length})</button>
-      </div>
-    </div>
-    <div id="med-body"></div>
-  `;
-
-  const body = container.querySelector("#med-body");
-  container.querySelectorAll("#m-subtabs .subtab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      subtab = btn.dataset.st;
-      container.querySelectorAll("#m-subtabs .subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.st === subtab));
-      render();
-    });
-  });
 
   function render() {
-    const ql = q.trim().toLowerCase();
-    if (subtab === "medical") {
-      const list = data.medical.filter(m => (mcat === "Todas" || m.category === mcat) && (!ql || `${m.name} ${m.cures_label} ${m.category} ${m.positive_effects}`.toLowerCase().includes(ql)));
-      body.innerHTML = `
-        <div class="glass-card toolbar-row">
-          <input class="t-input" id="m-q" value="${escapeHtml(q)}" placeholder="Buscar medkit, stim (SJ6, Propital, MULE) o síntoma..." style="flex:1" />
-          <select class="t-select" id="m-cat">${(data.categories || ["Todas"]).map(c => `<option value="${escapeHtml(c)}" ${c === mcat ? "selected" : ""}>${escapeHtml(c)}</option>`).join("")}</select>
-        </div>
-        <div class="cards-grid-2">${list.map(m => `
-          <div class="glass-card panel-card">
-            <div style="display:flex;align-items:center;gap:12px">
-              <img class="item-thumb-sm" src="${escapeHtml(m.icon_url)}" loading="lazy" onerror="this.style.visibility='hidden'" />
-              <div>
-                <strong style="color:var(--accent-gold);font-size:14.5px">${escapeHtml(m.name)}</strong>
-                <div style="font-size:11px;color:var(--accent-emerald)">${escapeHtml(m.category)} · ${escapeHtml(m.uses)} · ⏱ ${escapeHtml(m.use_time)}</div>
-              </div>
-            </div>
-            <div style="font-size:12px;color:var(--text-soft)"><strong>Cura / Efecto:</strong> ${escapeHtml(m.cures_label || "")}</div>
-            <div style="font-size:11.5px;color:var(--accent-emerald)">✓ ${escapeHtml(m.positive_effects || "")}</div>
-            ${m.negative_effects ? `<div style="font-size:11.5px;color:var(--accent-red)">⚠ ${escapeHtml(m.negative_effects)}</div>` : ""}
-            ${m.tactical_tip ? `<div style="font-size:11.5px;color:var(--text-muted)">💡 ${escapeHtml(m.tactical_tip)}</div>` : ""}
-          </div>
-        `).join("")}</div>
-      `;
-      body.querySelector("#m-q").addEventListener("input", (e) => { q = e.target.value; render(); });
-      body.querySelector("#m-cat").addEventListener("change", (e) => { mcat = e.target.value; render(); });
-    } else if (subtab === "provisions") {
-      const list = data.provisions.filter(p => !ql || `${p.name} ${p.category} ${p.buffs_es} ${p.fir_usage_es || ""}`.toLowerCase().includes(ql));
-      body.innerHTML = `
-        <div class="glass-card toolbar-row"><input class="t-input" id="m-q" value="${escapeHtml(q)}" placeholder="Buscar comida, bebida, Moonshine o uso FiR..." style="flex:1" /></div>
-        <div class="cards-grid-3">${list.map(p => `
-          <div class="glass-card panel-card">
-            <div style="display:flex;align-items:center;gap:10px">
-              <img class="item-thumb-sm" src="${escapeHtml(p.icon_url)}" loading="lazy" onerror="this.style.visibility='hidden'" />
-              <div>
-                <strong style="color:var(--accent-gold);font-size:13px">${escapeHtml(p.name)}</strong>
-                <div style="font-size:11px;color:var(--text-muted)">⚡ ${p.energy >= 0 ? "+" : ""}${p.energy} En · 💧 ${p.hydration >= 0 ? "+" : ""}${p.hydration} Hid · ⏱ ${p.use_time}s</div>
-              </div>
-            </div>
-            <div style="font-size:11.5px;color:var(--text-soft)">${escapeHtml(p.buffs_es || "")}</div>
-            ${p.fir_usage_es ? `<div style="font-size:11px;color:var(--accent-amber)">📦 ${escapeHtml(p.fir_usage_es)}</div>` : ""}
-          </div>
-        `).join("")}</div>
-      `;
-      body.querySelector("#m-q").addEventListener("input", (e) => { q = e.target.value; render(); });
-    } else {
-      body.innerHTML = `<div class="cards-grid-2">${data.health_effects.map(h => `
-        <div class="glass-card panel-card">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <strong style="color:var(--accent-gold);font-size:15px">${escapeHtml(h.name_es || h.name)}</strong>
-            <span class="kappa-tag">${escapeHtml(h.severity || "")}</span>
-          </div>
-          <div style="font-size:12px;color:var(--text-muted)"><strong>Causas:</strong> ${escapeHtml(h.causes_es || "")}</div>
-          <div style="font-size:12px;color:var(--text-soft)"><strong>Impacto:</strong> ${escapeHtml(h.impact_es || "")}</div>
-          <div class="info-box" style="font-size:12px;color:var(--accent-emerald)">💊 <strong>Mejores Curas:</strong> ${escapeHtml(Array.isArray(h.best_cures) ? h.best_cures.join(" · ") : (h.best_cures || ""))}</div>
-        </div>
-      `).join("")}</div>`;
+    if (selectedSkillId) {
+      const sk = (data.skills || []).find(s => s.id === selectedSkillId);
+      if (sk) { renderSkillDetail(sk); return; }
+      selectedSkillId = null;
     }
-  }
-  render();
-};
+    const isEn = window.TTC_LANG === "en";
+    const cats = ["All", ...new Set((data.skills || []).map(s => s.category).filter(Boolean))];
+    const rm = data.prestige_reset_matrix || {};
 
-/* ================= 4. PMC SYSTEMS (SKILLS, PRESTIGE, LOGROS, ROPA, KARMA/BTR) ================= */
-window.TTCViews.renderPMCView = async function (container) {
-  const data = await window.pywebview.api.get_pmc_systems_data();
-  let subtab = "skills", skillCat = "Todas", clothFac = "Todos";
-  let achQuery = "", achCat = "Todos";
-
-  container.innerHTML = `
-    <div class="view-header">
-      <h1 class="view-title">PMC, <span>SKILLS, PRESTIGE &amp; LOGROS</span></h1>
-      <div class="subtabs-bar" id="p-subtabs">
-        <button class="subtab-btn active" data-st="skills">📈 Skills (${data.skills.length})</button>
-        <button class="subtab-btn" data-st="prestige">🏆 Prestige 1–6</button>
-        <button class="subtab-btn" data-st="achievements">🎖️ Logros (${data.achievements.length})</button>
-        <button class="subtab-btn" data-st="clothing">👕 Ropa (${data.clothing.length})</button>
-        <button class="subtab-btn" data-st="karma">⚖️ Karma, BTR &amp; Transits</button>
-      </div>
-    </div>
-    <div id="pmc-body"></div>
-  `;
-
-  const body = container.querySelector("#pmc-body");
-  container.querySelectorAll("#p-subtabs .subtab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      subtab = btn.dataset.st;
-      container.querySelectorAll("#p-subtabs .subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.st === subtab));
-      render();
-    });
-  });
-
-  function render() {
-    if (subtab === "skills") {
-      const cats = ["Todas", ...new Set(data.skills.map(s => s.category))];
-      const list = data.skills.filter(s => skillCat === "Todas" || s.category === skillCat);
-      body.innerHTML = `
-        <div class="glass-card toolbar-row">
-          <div class="subtabs-bar">${cats.map(c => `<button class="subtab-btn ${skillCat === c ? "active" : ""}" data-scat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("")}</div>
+    container.innerHTML = `
+      <section class="ti-page-hero">
+        <div class="ti-page-hero-left">
+          <div class="ti-hero-icon-sq">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <div style="min-width:0;flex:1">
+            <div class="ti-eyebrow">PROGRESSION / SKILLS &amp; PRESTIGE</div>
+            <h1 class="ti-page-title">Skills &amp; Mastery</h1>
+            <p class="ti-page-sub">${isEn ? `${(data.skills || []).length} skills with interactive 0–51 level calculator, Elite perks and Prestige P1–P6.` : `${(data.skills || []).length} skills con calculadora interactiva 0–51, Perks Élite y sistema Prestige P1–P6.`}</p>
+          </div>
         </div>
-        <div class="cards-grid-2">${list.map(s => `
-          <div class="glass-card panel-card">
-            <div style="display:flex;align-items:center;gap:10px">
-              <img class="item-thumb-sm" src="${escapeHtml(s.icon_url)}" loading="lazy" onerror="this.style.visibility='hidden'" />
-              <div>
-                <strong style="color:var(--accent-gold);font-size:14.5px">${escapeHtml(s.name)}</strong>
-                <div style="font-size:11px;color:var(--accent-blue)">${escapeHtml(s.category)} · ${escapeHtml(s.requirements || "")}</div>
+        <div class="ti-page-hero-right">
+          <div class="ti-seg-tabs">
+            <button class="ti-seg-btn ${subtab === "skills" ? "active" : ""}" data-sk-st="skills" type="button">Character skills</button>
+            <button class="ti-seg-btn ${subtab === "prestige" ? "active" : ""}" data-sk-st="prestige" type="button">Prestige (P${data.prestige_level})</button>
+          </div>
+        </div>
+      </section>
+
+      ${subtab === "skills" ? `
+        <div class="ti-grid-3" style="margin-bottom:16px">
+          <div class="ti-kpi-box"><div class="ti-kpi-lbl">Character skills</div><div class="ti-kpi-num">${(data.skills || []).length}</div></div>
+          <div class="ti-kpi-box"><div class="ti-kpi-lbl">Elite level</div><div class="ti-kpi-num green">51</div></div>
+          <div class="ti-kpi-box"><div class="ti-kpi-lbl">Prestige level</div><div class="ti-kpi-num blue">P${data.prestige_level}</div></div>
+        </div>
+
+        <div class="ti-panel" style="margin-bottom:16px">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <input class="ti-input" id="sk-q" value="${escapeHtml(q)}" placeholder="${isEn ? "Search skill, Elite perk or how to level…" : "Buscar skill, perk élite o método de leveo…"}" style="flex:1;min-width:220px" />
+            <div class="ti-pill-row">
+              ${cats.map(c => `<button class="ti-pill ${skillCat === c ? "active" : ""}" data-scat="${escapeHtml(c)}" type="button">${escapeHtml(c)}</button>`).join("")}
+            </div>
+          </div>
+        </div>
+        <div id="sk-grid-wrap"></div>
+      ` : `
+        <div class="ti-panel" style="margin-bottom:16px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap">
+          <strong style="font-size:15px">Tu Nivel de Prestige Activo: <span style="color:var(--ti-gold)">P${data.prestige_level}</span></strong>
+          <div class="ti-pill-row">
+            ${[0, 1, 2, 3, 4, 5, 6].map(lv => `<button class="ti-pill ${data.prestige_level === lv ? "active" : ""}" data-plv="${lv}" type="button">P${lv}</button>`).join("")}
+          </div>
+        </div>
+        <div class="ti-grid-2" style="margin-bottom:16px">
+          ${(data.prestige_levels || []).map(p => `
+            <div class="ti-subcard">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div class="ti-thumb-box olive" style="width:54px;height:54px"><img src="${escapeHtml(p.icon_url)}" loading="lazy" onerror="this.style.display='none'" /></div>
+                <div>
+                  <strong style="color:var(--ti-gold);font-size:15px">${escapeHtml(p.title_es)}</strong>
+                  <div style="font-size:12px;color:var(--ti-text-muted)">${escapeHtml(p.summary_es)}</div>
+                </div>
               </div>
+              <ul style="margin:0 0 0 18px;font-size:12.5px;color:var(--ti-text-soft);line-height:1.5">${(p.requirements_es || []).map(r => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
+              <div style="font-size:12px;color:var(--ti-green)"><strong>Recompensas:</strong> ${(p.rewards_es || []).join(" · ")}</div>
             </div>
-            <div style="font-size:11.5px;color:var(--text-soft);white-space:pre-line">${escapeHtml(s.effects || "")}</div>
-            <div class="info-box" style="font-size:11.5px;color:var(--accent-emerald);white-space:pre-line"><strong>⭐ Perk Élite Nv.51:</strong>\n${escapeHtml(s.elite_perk || "")}</div>
-            <div style="font-size:11.5px;color:var(--text-muted);white-space:pre-line"><strong>📈 Cómo subirla:</strong>\n${escapeHtml(s.how_to_level || "")}</div>
-          </div>
-        `).join("")}</div>
-      `;
-      body.querySelectorAll("[data-scat]").forEach(b => b.addEventListener("click", () => { skillCat = b.dataset.scat; render(); }));
-    } else if (subtab === "prestige") {
-      const rm = data.prestige_reset_matrix || {};
-      body.innerHTML = `
-        <div class="glass-card toolbar-row" style="justify-content:space-between">
-          <strong style="color:var(--accent-gold)">Tu Nivel de Prestige Actual: P${data.prestige_level}</strong>
-          <div class="subtabs-bar">${[0, 1, 2, 3, 4, 5, 6].map(lv => `<button class="subtab-btn ${data.prestige_level === lv ? "active" : ""}" data-plv="${lv}">P${lv}</button>`).join("")}</div>
+          `).join("")}
         </div>
-        <div class="cards-grid-2" style="margin-bottom:14px">${data.prestige_levels.map(p => `
-          <div class="glass-card panel-card">
-            <div style="display:flex;align-items:center;gap:12px">
-              <img class="item-thumb-sm" src="${escapeHtml(p.icon_url)}" loading="lazy" onerror="this.style.visibility='hidden'" />
-              <div><strong style="color:var(--accent-gold);font-size:15px">${escapeHtml(p.title_es)}</strong><div style="font-size:11.5px;color:var(--text-muted)">${escapeHtml(p.summary_es)}</div></div>
-            </div>
-            <ul style="margin-left:16px;font-size:12px;color:var(--text-soft);line-height:1.45">${(p.requirements_es || []).map(r => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
-            <div class="info-box" style="font-size:11.5px;color:var(--accent-emerald)"><strong>🎁 Recompensas:</strong><ul style="margin:4px 0 0 16px">${(p.rewards_es || []).map(r => `<li>${escapeHtml(r)}</li>`).join("")}</ul></div>
-          </div>
-        `).join("")}</div>
-        <div class="cards-grid-2">
-          <div class="glass-card panel-card">
-            <div class="panel-title" style="color:var(--accent-emerald)">✓ Qué se CONSERVA al hacer Prestige</div>
-            <ul style="margin-left:16px;font-size:12px;color:var(--text-soft);line-height:1.5">${(rm.kept || []).map(x => `<li>${escapeHtml(typeof x === "string" ? x : (x.es || x.title_es || ""))}</li>`).join("")}</ul>
-          </div>
-          <div class="glass-card panel-card">
-            <div class="panel-title" style="color:var(--accent-red)">✕ Qué se REINICIA al hacer Prestige</div>
-            <ul style="margin-left:16px;font-size:12px;color:var(--text-soft);line-height:1.5">${(rm.reset || []).map(x => `<li>${escapeHtml(typeof x === "string" ? x : (x.es || x.title_es || ""))}</li>`).join("")}</ul>
-          </div>
+        <div class="ti-grid-2">
+          <div class="ti-panel"><div class="ti-eyebrow" style="color:var(--ti-green);margin:0">SE CONSERVA</div><ul style="margin:0 0 0 18px;font-size:12.5px;color:var(--ti-text-soft);line-height:1.6">${(rm.kept || []).map(x => `<li>${escapeHtml(typeof x === "string" ? x : (x.es || x.title_es || ""))}</li>`).join("")}</ul></div>
+          <div class="ti-panel"><div class="ti-eyebrow" style="color:var(--ti-red);margin:0">SE REINICIA</div><ul style="margin:0 0 0 18px;font-size:12.5px;color:var(--ti-text-soft);line-height:1.6">${(rm.reset || []).map(x => `<li>${escapeHtml(typeof x === "string" ? x : (x.es || x.title_es || ""))}</li>`).join("")}</ul></div>
         </div>
-      `;
-      body.querySelectorAll("[data-plv]").forEach(btn => btn.addEventListener("click", async () => {
+      `}
+    `;
+
+    container.querySelectorAll("[data-sk-st]").forEach(b => b.addEventListener("click", () => { subtab = b.dataset.skSt; render(); }));
+
+    if (subtab === "skills") {
+      const drawSkills = () => {
+        const ql = q.trim().toLowerCase();
+        const list = (data.skills || []).filter(s =>
+          (skillCat === "All" || s.category === skillCat)
+          && (!ql || `${s.name} ${s.category} ${s.effects || ""} ${s.elite_perk || ""}`.toLowerCase().includes(ql))
+        );
+        container.querySelector("#sk-grid-wrap").innerHTML = `
+          <div class="ti-grid-2">
+            ${list.map(s => `
+              <button class="ti-subcard clickable" data-open-skill="${escapeHtml(s.id)}" type="button">
+                <div style="display:flex;align-items:center;gap:12px;width:100%">
+                  <div class="ti-thumb-box olive" style="width:56px;height:56px"><img src="${escapeHtml(s.icon_url)}" loading="lazy" onerror="this.style.display='none'" /></div>
+                  <div style="min-width:0;flex:1">
+                    <div class="ti-eyebrow" style="margin:0">${escapeHtml(s.category)}</div>
+                    <strong style="font-size:16px;color:var(--ti-text)">${escapeHtml(s.name)}</strong>
+                  </div>
+                  <span class="ti-badge gold">0–51 ›</span>
+                </div>
+                <div style="font-size:12.5px;color:var(--ti-text-soft);white-space:pre-line">${escapeHtml(s.effects || "")}</div>
+                <div style="padding:8px 10px;border-radius:6px;background:var(--ti-card);border:1px solid var(--ti-border);font-size:12px;color:var(--ti-green);white-space:pre-line;width:100%"><strong>Elite Nv.51:</strong> ${escapeHtml(s.elite_perk || "")}</div>
+              </button>
+            `).join("")}
+          </div>
+        `;
+        container.querySelectorAll("[data-open-skill]").forEach(b => b.addEventListener("click", () => {
+          selectedSkillId = b.dataset.openSkill;
+          selectedLevel = 0;
+          render();
+        }));
+      };
+      container.querySelector("#sk-q")?.addEventListener("input", (e) => { q = e.target.value; drawSkills(); });
+      container.querySelectorAll("[data-scat]").forEach(b => b.addEventListener("click", () => {
+        skillCat = b.dataset.scat;
+        container.querySelectorAll("[data-scat]").forEach(x => x.classList.toggle("active", x.dataset.scat === skillCat));
+        drawSkills();
+      }));
+      drawSkills();
+    } else {
+      container.querySelectorAll("[data-plv]").forEach(btn => btn.addEventListener("click", async () => {
         const res = await window.pywebview.api.set_prestige_lvl(Number(btn.dataset.plv));
         if (res?.ok) {
           data.prestige_level = res.prestige_level;
-          if (res.command_center && window.renderCommandCenter) window.renderCommandCenter(res.command_center);
+          if (res.command_center) window.renderCommandCenter?.(res.command_center);
           render();
-          showToast(`👑 Prestige actualizado a P${res.prestige_level}`);
+          showToast(`✓ Prestige P${res.prestige_level}`);
         }
       }));
-    } else if (subtab === "achievements") {
-      const aCats = ["Todos", ...new Set(data.achievements.map(a => a.category))];
-      const aq = achQuery.trim().toLowerCase();
-      const filteredAchs = data.achievements.filter(a => {
-        if (achCat !== "Todos" && a.category !== achCat) return false;
-        if (aq && !`${a.name} ${a.condition_es} ${a.condition_en} ${a.category} ${a.rarity} ${a.reward}`.toLowerCase().includes(aq)) return false;
-        return true;
-      });
-      const unlockedCnt = data.achievements.filter(a => a.unlocked).length;
-      body.innerHTML = `
-        <div class="glass-card toolbar-row">
-          <input class="t-input" id="ach-q" value="${escapeHtml(achQuery)}" placeholder="Buscar entre los ${data.achievements.length} logros oficiales (Wiki / Steam)..." style="flex:1" />
-          <select class="t-select" id="ach-cat">${aCats.map(c => `<option value="${escapeHtml(c)}" ${achCat === c ? "selected" : ""}>${escapeHtml(c)}</option>`).join("")}</select>
-          <span class="hud-chip" style="color:var(--accent-emerald)">${unlockedCnt}/${data.achievements.length}</span>
-        </div>
-        <div class="cards-grid-2">${filteredAchs.map(a => `
-          <div class="glass-card panel-card" style="${a.unlocked ? "border-color:rgba(16,185,129,.5)" : ""}">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-              <div>
-                <strong style="color:${a.unlocked ? "var(--accent-emerald)" : "var(--accent-gold)"}">${escapeHtml(a.name)}</strong>
-                <div style="font-size:11px;color:var(--text-muted)">${escapeHtml(a.category)} · ${escapeHtml(a.rarity)} (${a.pct_players}%) · 🎁 ${escapeHtml(a.reward || "")}</div>
-              </div>
-              <button class="btn-check-quest" data-ach="${escapeHtml(a.id)}" style="${a.unlocked ? "background:var(--accent-emerald);color:#04120c" : ""}">✓</button>
-            </div>
-            <div style="font-size:12px;color:var(--text-soft)">${escapeHtml(window.TTC_LANG === "en" ? (a.condition_en || a.condition_es) : a.condition_es)}</div>
-            <div style="font-size:11.5px;color:var(--text-muted)">💡 ${escapeHtml(window.TTC_LANG === "en" ? (a.tip_en || a.tip_es || "") : (a.tip_es || ""))}</div>
-          </div>
-        `).join("")}</div>`;
-      body.querySelector("#ach-q")?.addEventListener("input", (e) => { achQuery = e.target.value; render(); });
-      body.querySelector("#ach-cat")?.addEventListener("change", (e) => { achCat = e.target.value; render(); });
-      body.querySelectorAll("[data-ach]").forEach(btn => btn.addEventListener("click", async () => {
-        const res = await window.pywebview.api.toggle_achievement(btn.dataset.ach);
-        const item = data.achievements.find(x => x.id === btn.dataset.ach);
-        if (item && res?.ok) {
-          item.unlocked = res.unlocked;
-          if (res.command_center && window.renderCommandCenter) window.renderCommandCenter(res.command_center);
-          render();
-        }
-      }));
-    } else if (subtab === "clothing") {
-      const list = data.clothing.filter(c => clothFac === "Todos" || c.faction === clothFac);
-      body.innerHTML = `
-        <div class="glass-card toolbar-row">
-          <div class="subtabs-bar">${["Todos", "USEC", "BEAR"].map(f => `<button class="subtab-btn ${clothFac === f ? "active" : ""}" data-cfac="${f}">${f}</button>`).join("")}</div>
-        </div>
-        <div class="cards-grid-2">${list.map(c => `
-          <div class="glass-card panel-card" style="flex-direction:row;align-items:center">
-            <img class="item-thumb-sm" src="${escapeHtml(c.icon_url)}" style="width:60px;height:60px" loading="lazy" onerror="this.style.visibility='hidden'" />
-            <div style="flex:1">
-              <strong style="color:var(--accent-gold);font-size:14px">${escapeHtml(c.name)}</strong>
-              <div style="font-size:11.5px;color:var(--accent-blue)">${escapeHtml(c.faction)} · ${escapeHtml(c.slot)} · Nv.${c.pmc_level} · ${escapeHtml(c.trader_req)} · ${escapeHtml(c.price_text)}</div>
-              <div style="font-size:11.5px;color:var(--text-soft);margin-top:3px">${escapeHtml(c.camo_notes_es || "")}</div>
-            </div>
-          </div>
-        `).join("")}</div>
-      `;
-      body.querySelectorAll("[data-cfac]").forEach(b => b.addEventListener("click", () => { clothFac = b.dataset.cfac; render(); }));
-    } else if (subtab === "karma") {
-      const btr = data.btr_service || {};
-      body.innerHTML = `
-        <div class="cards-grid-2" style="margin-bottom:14px">
-          <div class="glass-card panel-card">
-            <div class="panel-title" style="color:var(--accent-gold)">⚖️ Rangos de Scav Karma (Fence)</div>
-            ${(data.scav_karma_brackets || []).map(b => `<div class="info-box"><strong style="color:var(--accent-gold)">${escapeHtml(b.karma)}</strong> · BTR: <span style="color:var(--accent-blue)">${escapeHtml(b.btr)}</span> · Grilla: ${escapeHtml(b.transit_grid)}<div style="font-size:11.5px;color:var(--text-soft);margin-top:3px">${escapeHtml(b.effects)}</div></div>`).join("")}
-          </div>
-          <div class="glass-card panel-card">
-            <div class="panel-title" style="color:var(--accent-emerald)">📊 Acciones de Scav Karma</div>
-            ${(data.scav_karma_actions || []).map(a => `<div class="info-box"><strong style="color:var(--text-main)">${escapeHtml(a.action)}</strong> <span style="color:var(--accent-gold);font-weight:800">(${escapeHtml(a.change)})</span><div style="font-size:11.5px;color:var(--text-muted)">${escapeHtml(a.notes || "")}</div></div>`).join("")}
-          </div>
-        </div>
-        <div class="cards-grid-2">
-          <div class="glass-card panel-card">
-            <div class="panel-title" style="color:var(--accent-amber)">🚐 Servicio BTR Driver (${escapeHtml((btr.maps || []).join(" · "))})</div>
-            <div style="font-size:12px;color:var(--text-soft)">${escapeHtml(btr.unlock_note || "")}</div>
-            ${(btr.services || []).map(sv => `<div class="info-box"><strong style="color:var(--accent-gold)">${escapeHtml(sv.name || sv.service || "")}</strong> — ${escapeHtml(sv.cost || sv.price || "")}<div style="font-size:11.5px;color:var(--text-muted)">${escapeHtml(sv.notes || sv.desc || "")}</div></div>`).join("")}
-            <div style="font-size:11.5px;color:var(--accent-red)">⚠️ ${escapeHtml(btr.hostile_rule || "")}</div>
-          </div>
-          <div class="glass-card panel-card">
-            <div class="panel-title" style="color:var(--accent-blue)">🔀 Red Completa de Transits (${(data.transits || []).length})</div>
-            <div style="max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">
-              ${(data.transits || []).map(t => `<div class="info-box"><strong style="color:var(--accent-gold)">${escapeHtml(t.from_map)} → ${escapeHtml(t.to_map)}</strong> (${escapeHtml(t.name || "")})<div style="font-size:11.5px;color:var(--text-muted)">${escapeHtml(t.faction || "")} · ${escapeHtml(t.notes || "")}</div></div>`).join("")}
-            </div>
-          </div>
-        </div>
-      `;
     }
   }
+
   render();
 };
 
-/* ================= 5. EXTRAS: LORE & UNIVERSO DE TARKOV ================= */
-window.TTCViews.renderLoreView = async function (container) {
-  const data = await window.pywebview.api.get_pmc_systems_data();
-  const isEn = window.TTC_LANG === "en";
-  container.innerHTML = `
-    <div class="view-header">
-      <h1 class="view-title">LORE <span>&amp; UNIVERSO DE TARKOV</span></h1>
-      <span class="hud-chip">${(data.lore || []).length} dossiers</span>
-    </div>
-    <div class="cards-grid-2">
-      ${(data.lore || []).map(l => `
-        <div class="glass-card panel-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-            <strong style="color:var(--accent-gold);font-size:16px">${escapeHtml(l.title || "")}</strong>
-            ${l.date_str ? `<span class="kappa-tag">${escapeHtml(l.date_str)}</span>` : ""}
+/* ================= 3. ITEMS (4 KPIs + FILAS CON MINIATURA Y STEPPER) ================= */
+window.TTCViews.renderItemsView = async function (container, initialSubtab = "fir") {
+  const data = await window.pywebview.api.get_hideout_and_flea_data();
+  let subtab = initialSubtab === "kappa" ? "kappa" : "fir"; // fir | kappa | keys | meds | barters
+  let keysCache = null;
+  let medsCache = null;
+  let q = "";
+  let filter = "all"; // all | pending | done
+  let limit = 40;
+
+  async function ensureExtra(st) {
+    if (st === "keys" && !keysCache) keysCache = await window.pywebview.api.get_keys_data();
+    if (st === "meds" && !medsCache) medsCache = await window.pywebview.api.get_medical_and_provisions_data();
+  }
+
+  async function render() {
+    await ensureExtra(subtab);
+    const fir = data.fir_items || [];
+    const kappa = data.kappa_items || [];
+    const barters = data.barters || [];
+    const firReqTotal = fir.length;
+    const firDoneCnt = fir.filter(x => x.collected >= x.total_required).length;
+    const firShortCnt = firReqTotal - firDoneCnt;
+    const firCollectedSum = fir.reduce((acc, x) => acc + Math.min(x.collected, x.total_required), 0);
+    const kappaDone = kappa.filter(x => x.collected).length;
+
+    container.innerHTML = `
+      <section class="ti-page-hero">
+        <div class="ti-page-hero-left">
+          <div class="ti-hero-icon-sq">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
           </div>
-          <div style="font-size:12px;color:var(--accent-blue);font-weight:700">${escapeHtml(isEn ? (l.subtitle_en || l.subtitle_es || "") : (l.subtitle_es || ""))}</div>
-          ${(l.highlights || []).length ? `<ul style="margin-left:16px;font-size:12px;color:var(--accent-emerald);line-height:1.45">${l.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join("")}</ul>` : ""}
-          <div style="font-size:12.5px;color:var(--text-soft);line-height:1.6;white-space:pre-line">${escapeHtml(isEn ? (l.narrative_en || l.narrative_es || "") : (l.narrative_es || ""))}</div>
+          <div style="min-width:0;flex:1">
+            <div class="ti-eyebrow">ITEMS &amp; COMBAT / ITEMS</div>
+            <h1 class="ti-page-title">Items</h1>
+            <p class="ti-page-sub">Ítems Found in Raid para misiones, Kappa Collector, llaves, medicina y trueques con miniaturas reales.</p>
+          </div>
         </div>
-      `).join("")}
-    </div>
-  `;
+        <div class="ti-page-hero-right">
+          <div class="ti-seg-tabs" style="flex-wrap:wrap">
+            <button class="ti-seg-btn ${subtab === "fir" ? "active" : ""}" data-it-st="fir" type="button">Items FiR (${firReqTotal})</button>
+            <button class="ti-seg-btn ${subtab === "kappa" ? "active" : ""}" data-it-st="kappa" type="button">Kappa (${kappa.length})</button>
+            <button class="ti-seg-btn ${subtab === "keys" ? "active" : ""}" data-it-st="keys" type="button">Keys</button>
+            <button class="ti-seg-btn ${subtab === "meds" ? "active" : ""}" data-it-st="meds" type="button">Medical &amp; Food</button>
+            <button class="ti-seg-btn ${subtab === "barters" ? "active" : ""}" data-it-st="barters" type="button">Barters (${barters.length})</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="ti-grid-4" style="margin-bottom:16px">
+        <div class="ti-kpi-box"><div class="ti-kpi-lbl">Required items</div><div class="ti-kpi-num">${firReqTotal}</div></div>
+        <div class="ti-kpi-box"><div class="ti-kpi-lbl">Short</div><div class="ti-kpi-num" style="color:var(--ti-red)">${firShortCnt}</div></div>
+        <div class="ti-kpi-box"><div class="ti-kpi-lbl">Units logged</div><div class="ti-kpi-num green">${firCollectedSum}</div></div>
+        <div class="ti-kpi-box"><div class="ti-kpi-lbl">Collector</div><div class="ti-kpi-num blue">${kappaDone} / ${kappa.length}</div></div>
+      </div>
+
+      <div class="ti-panel" style="margin-bottom:16px">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <input class="ti-input" id="it-q" value="${escapeHtml(q)}" placeholder="Buscar ítem o quest asociada…" style="flex:1;min-width:220px" />
+          <div class="ti-pill-row">
+            <button class="ti-pill ${filter === "all" ? "active" : ""}" data-it-f="all" type="button">Todos</button>
+            <button class="ti-pill ${filter === "pending" ? "active" : ""}" data-it-f="pending" type="button">Pendientes</button>
+            <button class="ti-pill ${filter === "done" ? "active" : ""}" data-it-f="done" type="button">Completos</button>
+          </div>
+          <span id="it-count" style="font-size:12px;color:var(--ti-text-dim)"></span>
+        </div>
+      </div>
+
+      <div id="it-rows-wrap" style="display:flex;flex-direction:column;gap:8px"></div>
+    `;
+
+    function drawRows() {
+      const ql = q.trim().toLowerCase();
+      const wrap = container.querySelector("#it-rows-wrap");
+      const cntEl = container.querySelector("#it-count");
+
+      if (subtab === "kappa") {
+        const list = kappa.filter(it => {
+          if (filter === "pending" && it.collected) return false;
+          if (filter === "done" && !it.collected) return false;
+          if (ql && !`${it.name} ${it.boss_or_spot}`.toLowerCase().includes(ql)) return false;
+          return true;
+        });
+        if (cntEl) cntEl.textContent = `${list.length} ítems`;
+        wrap.innerHTML = list.map(it => `
+          <div class="ti-item-row ${it.collected ? "is-done" : ""}">
+            <div style="display:flex;align-items:center;gap:14px;min-width:0">
+              <div class="ti-thumb-box" style="width:76px;height:76px"><img src="${escapeHtml(it.icon_url)}" loading="lazy" /></div>
+              <div style="min-width:0">
+                <strong style="font-size:15px;color:var(--ti-text)">${escapeHtml(it.name)}</strong>
+                <div style="font-size:12.5px;color:var(--ti-text-dim);margin-top:2px">${escapeHtml(it.boss_or_spot || "Collector FiR")}</div>
+              </div>
+            </div>
+            <div><span class="ti-badge ${it.collected ? "green" : "gold"}">${it.collected ? "En alijo" : "Falta 1"}</span></div>
+            <div style="display:flex;justify-content:flex-end">
+              <button class="${it.collected ? "ti-btn-gold" : "ti-btn-dark"}" data-it-kap="${escapeHtml(it.name)}" type="button">${it.collected ? "✓ En alijo" : "+1 Alijo"}</button>
+            </div>
+          </div>
+        `).join("");
+        wrap.querySelectorAll("[data-it-kap]").forEach(btn => btn.addEventListener("click", async () => {
+          const res = await window.pywebview.api.toggle_kappa_item(btn.dataset.itKap);
+          if (res?.ok) {
+            const it = kappa.find(x => x.name === btn.dataset.itKap);
+            if (it) it.collected = res.collected;
+            if (res.command_center) window.renderCommandCenter?.(res.command_center);
+            render();
+          }
+        }));
+        return;
+      }
+
+      if (subtab === "keys") {
+        const list = (keysCache?.items || []).filter(k => !ql || `${k.name} ${k.map} ${k.opens} ${k.loot}`.toLowerCase().includes(ql));
+        if (cntEl) cntEl.textContent = `${list.length} llaves`;
+        wrap.innerHTML = list.slice(0, limit).map(k => `
+          <div class="ti-item-row">
+            <div style="display:flex;align-items:center;gap:14px;min-width:0">
+              <div class="ti-thumb-box" style="width:68px;height:68px"><img src="${escapeHtml(k.icon_url)}" loading="lazy" onerror="this.onerror=null;this.src='/cache/items/_default_item.webp'" /></div>
+              <div style="min-width:0">
+                <strong style="font-size:14.5px;color:var(--ti-text)">${escapeHtml(k.name)}</strong>
+                <div style="font-size:12px;color:var(--ti-text-dim);margin-top:2px">${escapeHtml(k.map)} · ${escapeHtml(k.opens || k.loot || "")}</div>
+              </div>
+            </div>
+            <div><span class="ti-badge gold">${escapeHtml(k.tier || k.category || "Key")}</span></div>
+            <div style="text-align:right;font-size:12px;color:var(--ti-text-muted)">${escapeHtml(k.category || "Llave")}</div>
+          </div>
+        `).join("") + (list.length > limit ? `<div style="margin-top:10px;text-align:center"><button class="ti-btn-dark" id="it-more" type="button">Mostrar más (${list.length - limit} restantes)</button></div>` : "");
+        wrap.querySelector("#it-more")?.addEventListener("click", () => { limit += 40; drawRows(); });
+        return;
+      }
+
+      if (subtab === "meds") {
+        const merged = [...(medsCache?.medical || []), ...(medsCache?.provisions || [])];
+        const list = merged.filter(m => !ql || `${m.name} ${m.category} ${m.cures || ""} ${m.effects || ""}`.toLowerCase().includes(ql));
+        if (cntEl) cntEl.textContent = `${list.length} ítems`;
+        wrap.innerHTML = list.slice(0, limit).map(m => `
+          <div class="ti-item-row">
+            <div style="display:flex;align-items:center;gap:14px;min-width:0">
+              <div class="ti-thumb-box" style="width:68px;height:68px"><img src="${escapeHtml(m.icon_url)}" loading="lazy" onerror="this.onerror=null;this.src='/cache/items/_default_item.webp'" /></div>
+              <div style="min-width:0">
+                <strong style="font-size:14.5px;color:var(--ti-text)">${escapeHtml(m.name)}</strong>
+                <div style="font-size:12px;color:var(--ti-text-dim);margin-top:2px">${escapeHtml(m.cures || m.effects || m.description || "")}</div>
+              </div>
+            </div>
+            <div><span class="ti-badge blue">${escapeHtml(m.category || "Med")}</span></div>
+            <div style="text-align:right;font-size:12px;color:var(--ti-gold);font-family:var(--font-mono)">${m.uses ? `${m.uses} usos` : (m.energy_delta ? `E ${m.energy_delta} / H ${m.hydration_delta || 0}` : "")}</div>
+          </div>
+        `).join("");
+        return;
+      }
+
+      if (subtab === "barters") {
+        const list = barters.filter(b => !ql || `${b.reward_name} ${b.trader} ${b.required_summary || ""}`.toLowerCase().includes(ql));
+        if (cntEl) cntEl.textContent = `${list.length} barters`;
+        wrap.innerHTML = list.slice(0, limit).map(b => `
+          <div class="ti-item-row">
+            <div style="display:flex;align-items:center;gap:14px;min-width:0">
+              <div class="ti-thumb-box" style="width:68px;height:68px"><img src="${escapeHtml(b.icon_url)}" loading="lazy" onerror="this.onerror=null;this.src='/cache/items/_default_item.webp'" /></div>
+              <div style="min-width:0">
+                <strong style="font-size:14.5px;color:var(--ti-text)">${escapeHtml(b.reward_name || b.name || "")}</strong>
+                <div style="font-size:12px;color:var(--ti-text-dim);margin-top:2px">${escapeHtml(b.required_summary || (b.required_items || []).map(r => `${r.count}x ${r.name}`).join(" + "))}</div>
+              </div>
+            </div>
+            <div><span class="ti-badge gold">${escapeHtml(b.trader || "Trader")} LL${b.loyalty_level || 1}</span></div>
+            <div style="text-align:right;font-size:12px;color:var(--ti-green);font-family:var(--font-mono)">${b.value_rub ? `${Number(b.value_rub).toLocaleString("es-AR")} ₽` : "Barter"}</div>
+          </div>
+        `).join("") + (list.length > limit ? `<div style="margin-top:10px;text-align:center"><button class="ti-btn-dark" id="it-more" type="button">Mostrar más (${list.length - limit} restantes)</button></div>` : "");
+        wrap.querySelector("#it-more")?.addEventListener("click", () => { limit += 40; drawRows(); });
+        return;
+      }
+
+      const list = fir.filter(x => {
+        const done = x.collected >= x.total_required;
+        if (filter === "pending" && done) return false;
+        if (filter === "done" && !done) return false;
+        if (ql && !`${x.item_name} ${(x.quests || []).join(" ")}`.toLowerCase().includes(ql)) return false;
+        return true;
+      });
+      if (cntEl) cntEl.textContent = `${list.length} ítems`;
+
+      const shown = list.slice(0, limit);
+      wrap.innerHTML = shown.map(x => {
+        const done = x.collected >= x.total_required;
+        const missing = Math.max(0, x.total_required - x.collected);
+        return `
+          <div class="ti-item-row ${done ? "is-done" : ""}">
+            <div style="display:flex;align-items:center;gap:14px;min-width:0">
+              <div class="ti-thumb-box" style="width:76px;height:76px">
+                ${x.icon_url ? `<img src="${escapeHtml(x.icon_url)}" loading="lazy" onerror="this.style.display='none'" />` : window.TI.ammoBoxSvg}
+              </div>
+              <div style="min-width:0;flex:1">
+                <strong style="font-size:15px;color:var(--ti-text)">${escapeHtml(x.item_name)}</strong>
+                <div style="font-size:12px;color:var(--ti-text-dim);margin-top:3px">${escapeHtml((x.quests || []).slice(0, 2).join(" · "))}${(x.quests || []).length > 2 ? ` (+${x.quests.length - 2})` : ""}</div>
+              </div>
+            </div>
+            <div><span class="ti-badge ${done ? "green" : "gold"}">${done ? "Completo" : `${missing} short`}</span></div>
+            <div style="display:flex;align-items:center;justify-content:flex-end;gap:6px">
+              <button class="ti-btn-dark" data-fir-dec="${escapeHtml(x.item_name)}" type="button" style="width:32px;height:32px;padding:0;justify-content:center">−</button>
+              <span style="font-family:var(--font-mono);font-size:13px;font-weight:800;min-width:48px;text-align:center;color:${done ? "var(--ti-green)" : "var(--ti-gold)"}">${x.collected}/${x.total_required}</span>
+              <button class="ti-btn-dark" data-fir-inc="${escapeHtml(x.item_name)}" type="button" style="width:32px;height:32px;padding:0;justify-content:center">+</button>
+            </div>
+          </div>
+        `;
+      }).join("") + (list.length > limit ? `<div style="margin-top:10px;text-align:center"><button class="ti-btn-dark" id="it-more" type="button">Mostrar más (${list.length - limit} restantes)</button></div>` : "");
+
+      const setFir = async (name, target) => {
+        const it = fir.find(i => i.item_name === name);
+        if (!it) return;
+        const r = await window.pywebview.api.set_fir_stash_count(name, Math.max(0, target));
+        if (r?.ok) { it.collected = r.count; render(); }
+      };
+      wrap.querySelectorAll("[data-fir-inc]").forEach(b => b.addEventListener("click", () => {
+        const it = fir.find(i => i.item_name === b.dataset.firInc); if (it) setFir(it.item_name, it.collected + 1);
+      }));
+      wrap.querySelectorAll("[data-fir-dec]").forEach(b => b.addEventListener("click", () => {
+        const it = fir.find(i => i.item_name === b.dataset.firDec); if (it) setFir(it.item_name, it.collected - 1);
+      }));
+      wrap.querySelector("#it-more")?.addEventListener("click", () => { limit += 40; drawRows(); });
+    }
+
+    container.querySelectorAll("[data-it-st]").forEach(b => b.addEventListener("click", () => { subtab = b.dataset.itSt; limit = 40; render(); }));
+    container.querySelectorAll("[data-it-f]").forEach(b => b.addEventListener("click", () => {
+      filter = b.dataset.itF; limit = 40;
+      container.querySelectorAll("[data-it-f]").forEach(x => x.classList.toggle("active", x.dataset.itF === filter));
+      drawRows();
+    }));
+    container.querySelector("#it-q")?.addEventListener("input", (e) => { q = e.target.value; limit = 40; drawRows(); });
+
+    drawRows();
+  }
+
+  render();
 };
 
-/* ================= 6. DOCS DEL PASE DE TEMPORADA (MAPAS INTERACTIVOS KORDMAP.WIKI) ================= */
+/* ================= 4. SECURE CONTAINERS ================= */
+window.TTCViews.renderContainersView = async function (container) {
+  const data = await window.pywebview.api.get_containers_data();
+  let q = "", cat = "Todos", selId = null;
+  const cats = ["Todos", ...new Set((data.items || []).map(i => i.category).filter(Boolean))];
+
+  function renderDetail(cur) {
+    container.innerHTML = `
+      <div style="margin-bottom:14px"><button class="ti-return-btn" id="ct-back" type="button">← Todos los contenedores</button></div>
+      <section class="ti-page-hero">
+        <div class="ti-page-hero-left" style="align-items:center">
+          <div class="ti-thumb-box olive" style="width:90px;height:90px"><img src="${escapeHtml(cur.icon_url)}" onerror="this.style.display='none'" /></div>
+          <div style="min-width:0;flex:1">
+            <div class="ti-eyebrow">ITEMS &amp; COMBAT / ${escapeHtml(cur.category || "")}</div>
+            <h1 class="ti-page-title">${escapeHtml(cur.name)}</h1>
+            <p class="ti-page-sub">${cur.slots} slots internos · Eficiencia ${cur.efficiency}x · ${escapeHtml(cur.external_grid || "")}</p>
+          </div>
+        </div>
+      </section>
+      <div class="ti-grid-4" style="margin-bottom:16px">
+        <div class="ti-kpi-box"><div class="ti-kpi-lbl">Capacity</div><div class="ti-kpi-num">${cur.slots} slots</div></div>
+        <div class="ti-kpi-box"><div class="ti-kpi-lbl">External grid</div><div class="ti-kpi-num blue">${escapeHtml(cur.external_grid || "—")}</div></div>
+        <div class="ti-kpi-box"><div class="ti-kpi-lbl">Efficiency</div><div class="ti-kpi-num green">${cur.efficiency}x</div></div>
+        <div class="ti-kpi-box"><div class="ti-kpi-lbl">Weight</div><div class="ti-kpi-num">${cur.weight_kg ?? "—"} kg</div></div>
+      </div>
+      <div class="ti-panel"><div class="ti-eyebrow" style="margin:0">QUÉ PUEDE GUARDAR / OBTENCIÓN</div><div style="font-size:13.5px;color:var(--ti-text-soft)">${escapeHtml(cur.holds || cur.layout || "—")}</div></div>
+    `;
+    container.querySelector("#ct-back")?.addEventListener("click", () => { selId = null; renderDirectory(); });
+  }
+
+  function renderDirectory() {
+    container.innerHTML = `
+      <section class="ti-page-hero">
+        <div class="ti-page-hero-left">
+          <div class="ti-hero-icon-sq">${window.TI.shield}</div>
+          <div style="min-width:0;flex:1">
+            <div class="ti-eyebrow">ITEMS &amp; COMBAT / SECURE CONTAINERS</div>
+            <h1 class="ti-page-title">Secure Containers</h1>
+            <p class="ti-page-sub">Contenedores seguros, cajas de almacenamiento, rigs, mochilas y comparativa SICC vs Docs.</p>
+          </div>
+        </div>
+      </section>
+      <div class="ti-panel" style="margin-bottom:16px">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <input class="ti-input" id="ct-q" value="${escapeHtml(q)}" placeholder="Buscar Kappa, SICC, Docs, caja o mochila…" style="flex:1;min-width:220px" />
+          <div class="ti-pill-row">${cats.map(c => `<button class="ti-pill ${cat === c ? "active" : ""}" data-ctcat="${escapeHtml(c)}" type="button">${escapeHtml(c)}</button>`).join("")}</div>
+        </div>
+      </div>
+      <div class="ti-grid-3" id="ct-grid"></div>
+    `;
+    const drawGrid = () => {
+      const ql = q.trim().toLowerCase();
+      const list = (data.items || []).filter(i => (cat === "Todos" || i.category === cat) && (!ql || `${i.name} ${i.holds || ""}`.toLowerCase().includes(ql)));
+      const g = container.querySelector("#ct-grid");
+      g.innerHTML = list.map(it => `
+        <button class="ti-card-surface clickable" data-ctid="${escapeHtml(it.id)}" type="button" style="padding:18px;gap:12px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="ti-thumb-box" style="width:76px;height:76px"><img src="${escapeHtml(it.icon_url)}" loading="lazy" onerror="this.style.visibility='hidden'" /></div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:11.5px;color:var(--ti-text-muted)">${escapeHtml(it.category || "")}</div>
+              <div style="font-size:15.5px;font-weight:700;color:var(--ti-text)">${escapeHtml(it.name)}</div>
+            </div>
+            <span class="ti-badge gold">${it.slots}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--ti-divider);font-size:12px;color:var(--ti-text-dim)">
+            <span>Grid: ${escapeHtml(it.external_grid || "—")} · ${it.efficiency}x</span>
+            <span>${it.weight_kg ?? "—"} kg</span>
+          </div>
+        </button>
+      `).join("");
+      g.querySelectorAll("[data-ctid]").forEach(b => b.addEventListener("click", () => { selId = b.dataset.ctid; renderDetail(data.items.find(x => x.id === selId)); }));
+    };
+    container.querySelector("#ct-q")?.addEventListener("input", (e) => { q = e.target.value; drawGrid(); });
+    container.querySelectorAll("[data-ctcat]").forEach(b => b.addEventListener("click", () => {
+      cat = b.dataset.ctcat;
+      container.querySelectorAll("[data-ctcat]").forEach(x => x.classList.toggle("active", x.dataset.ctcat === cat));
+      drawGrid();
+    }));
+    drawGrid();
+  }
+
+  renderDirectory();
+};
+
+/* ================= 5. HIDEOUT (26 ESTACIONES + DETALLE POR NIVEL) ================= */
+window.TTCViews.renderHideoutView = async function (container) {
+  let data = await window.pywebview.api.get_hideout_and_flea_data();
+  let search = "";
+  let filter = "all"; // all | pending | maxed
+  let selectedStation = null;
+  let activeStageLv = 1;
+
+  function groupStations() {
+    const map = new Map();
+    for (const m of (data.hideout || [])) {
+      const arr = map.get(m.station) || [];
+      arr.push(m);
+      map.set(m.station, arr);
+    }
+    return Array.from(map.entries()).map(([station, stages]) => {
+      stages.sort((a, b) => a.level - b.level);
+      const maxLv = stages[stages.length - 1]?.max_level || stages.length;
+      const doneLv = stages.filter(s => s.is_completed).reduce((mx, s) => Math.max(mx, s.level), 0);
+      return { station, stages, maxLv, doneLv, icon_url: stages[0]?.icon_url || "" };
+    });
+  }
+
+  function renderStationDetail(st) {
+    const stage = st.stages.find(s => s.level === activeStageLv) || st.stages[0];
+    container.innerHTML = `
+      <div style="margin-bottom:14px"><button class="ti-return-btn" id="hd-back" type="button">← Todos los módulos</button></div>
+
+      <section class="ti-page-hero">
+        <div class="ti-page-hero-left" style="align-items:center">
+          <div class="ti-hero-icon-sq">${window.TI.hideoutIcons.default}</div>
+          <div style="min-width:0;flex:1">
+            <div class="ti-eyebrow">HIDEOUT / STATION</div>
+            <h1 class="ti-page-title">${escapeHtml(st.station)}</h1>
+            <p class="ti-page-sub">Nivel actual ${st.doneLv} / ${st.maxLv}</p>
+          </div>
+        </div>
+        <div class="ti-page-hero-right">
+          <div class="ti-seg-tabs">
+            ${st.stages.map(s => `<button class="ti-seg-btn ${s.level === stage.level ? "active" : ""}" data-hd-lv="${s.level}" type="button">Level ${s.level}${s.is_completed ? " ✓" : ""}</button>`).join("")}
+          </div>
+        </div>
+      </section>
+
+      <div class="ti-panel" style="gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <strong style="font-size:18px;color:var(--ti-text)">${escapeHtml(st.station)} · Level ${stage.level}</strong>
+            <div style="font-size:12.5px;color:var(--ti-text-muted);margin-top:2px">Tiempo: ${escapeHtml(stage.construction_time || "Instant")}</div>
+          </div>
+          <button class="${stage.is_completed ? "ti-btn-gold" : "ti-btn-dark"}" id="hd-toggle-stage" type="button">
+            ${stage.is_completed ? "✓ Nivel construido" : `Marcar Level ${stage.level} construido`}
+          </button>
+        </div>
+
+        <div class="ti-grid-2">
+          <div class="ti-subcard">
+            <div class="ti-eyebrow" style="margin:0">MATERIALS &amp; REQUIREMENTS</div>
+            <ul style="margin:0 0 0 18px;font-size:13px;color:var(--ti-text-soft);line-height:1.65">
+              ${(stage.requirements_lines || []).map(r => `<li>${escapeHtml(r)}</li>`).join("") || "<li>Sin requisitos adicionales.</li>"}
+            </ul>
+          </div>
+          <div class="ti-subcard">
+            <div class="ti-eyebrow" style="color:var(--ti-blue);margin:0">BONUSES &amp; FUNCTIONS</div>
+            <ul style="margin:0 0 0 18px;font-size:13px;color:var(--ti-text-soft);line-height:1.65">
+              ${(stage.function_lines || []).map(f => `<li>${escapeHtml(f)}</li>`).join("") || "<li>Mejora de estación del refugio.</li>"}
+            </ul>
+          </div>
+        </div>
+      </div>
+    `;
+
+    container.querySelector("#hd-back")?.addEventListener("click", () => { selectedStation = null; renderDirectory(); });
+    container.querySelectorAll("[data-hd-lv]").forEach(b => b.addEventListener("click", () => { activeStageLv = Number(b.dataset.hdLv); renderStationDetail(st); }));
+    container.querySelector("#hd-toggle-stage")?.addEventListener("click", async () => {
+      const res = await window.pywebview.api.toggle_hideout_module(stage.key);
+      if (res?.ok) {
+        data = await window.pywebview.api.get_hideout_and_flea_data();
+        if (res.command_center) window.renderCommandCenter?.(res.command_center);
+        const updated = groupStations().find(x => x.station === st.station);
+        if (updated) renderStationDetail(updated);
+      }
+    });
+  }
+
+  function renderDirectory() {
+    const stations = groupStations();
+    if (selectedStation) {
+      const found = stations.find(s => s.station === selectedStation);
+      if (found) { renderStationDetail(found); return; }
+      selectedStation = null;
+    }
+
+    const totalMods = stations.length;
+    const totalStages = (data.hideout || []).length;
+    const builtStages = (data.hideout || []).filter(m => m.is_completed).length;
+    const maxedMods = stations.filter(s => s.doneLv >= s.maxLv).length;
+    const builtMods = stations.filter(s => s.doneLv > 0).length;
+
+    container.innerHTML = `
+      <section class="ti-page-hero">
+        <div class="ti-page-hero-left">
+          <div class="ti-hero-icon-sq">${window.TI.hideoutIcons.default}</div>
+          <div style="min-width:0;flex:1">
+            <div class="ti-eyebrow">ECONOMY / HIDEOUT</div>
+            <h1 class="ti-page-title">Hideout</h1>
+            <p class="ti-page-sub">Estaciones del Refugio, progreso por nivel, requisitos de construcción y beneficios.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="ti-grid-4" style="margin-bottom:16px">
+        <div class="ti-kpi-box"><div class="ti-kpi-lbl">Modules built</div><div class="ti-kpi-num">${builtMods} / ${totalMods}</div></div>
+        <div class="ti-kpi-box"><div class="ti-kpi-lbl">Upgrade stages</div><div class="ti-kpi-num green">${builtStages} / ${totalStages}</div></div>
+        <div class="ti-kpi-box"><div class="ti-kpi-lbl">Fully upgraded</div><div class="ti-kpi-num blue">${maxedMods}</div></div>
+        <div class="ti-kpi-box"><div class="ti-kpi-lbl">Remaining stages</div><div class="ti-kpi-num">${totalStages - builtStages}</div></div>
+      </div>
+
+      <div class="ti-panel" style="margin-bottom:16px">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <input class="ti-input" id="hd-q" value="${escapeHtml(search)}" placeholder="Buscar módulo o requisito…" style="flex:1;min-width:220px" />
+          <div class="ti-pill-row">
+            <button class="ti-pill ${filter === "all" ? "active" : ""}" data-hdf="all" type="button">All modules (${totalMods})</button>
+            <button class="ti-pill ${filter === "pending" ? "active" : ""}" data-hdf="pending" type="button">Not maxed</button>
+            <button class="ti-pill ${filter === "maxed" ? "active" : ""}" data-hdf="maxed" type="button">Fully upgraded</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ti-grid-3" id="hd-grid"></div>
+    `;
+
+    const drawStations = () => {
+      const ql = search.trim().toLowerCase();
+      const visible = stations.filter(st => {
+        if (filter === "pending" && st.doneLv >= st.maxLv) return false;
+        if (filter === "maxed" && st.doneLv < st.maxLv) return false;
+        if (ql && !`${st.station} ${st.stages.map(s => (s.requirements_lines || []).join(" ")).join(" ")}`.toLowerCase().includes(ql)) return false;
+        return true;
+      });
+      const g = container.querySelector("#hd-grid");
+      g.innerHTML = visible.map(st => {
+        const nextLv = Math.min(st.maxLv, st.doneLv + 1);
+        return `
+          <button class="ti-card-surface clickable ti-centered-card ${st.doneLv >= st.maxLv ? "is-done" : ""}" data-open-st="${escapeHtml(st.station)}" type="button">
+            <span class="ti-card-corner-arrow">${window.TI.chevron}</span>
+            <div class="ti-thumb-box olive" style="width:86px;height:86px;padding:8px;margin:2px auto 0">
+              ${st.icon_url ? `<img src="${escapeHtml(st.icon_url)}" alt="${escapeHtml(st.station)}" loading="lazy" onerror="this.style.display='none'" />` : window.TI.hideoutIcons.default}
+            </div>
+            <div>
+              <h2 style="font-size:17px;font-weight:700;color:var(--ti-text);margin:0">${escapeHtml(st.station)}</h2>
+              <div style="font-size:12.5px;color:var(--ti-text-muted);margin-top:3px">Level ${st.doneLv} / ${st.maxLv}</div>
+            </div>
+            <div class="ti-segs-track">
+              ${Array.from({ length: st.maxLv }, (_, idx) => `<span class="ti-seg-step ${idx < st.doneLv ? "filled" : ""}"></span>`).join("")}
+            </div>
+            <div style="font-size:12px;color:var(--ti-gold);margin-top:auto">
+              ${st.doneLv >= st.maxLv ? "Fully upgraded ✓" : `View level ${nextLv} requirements →`}
+            </div>
+          </button>
+        `;
+      }).join("");
+      g.querySelectorAll("[data-open-st]").forEach(b => b.addEventListener("click", () => {
+        selectedStation = b.dataset.openSt;
+        const st = stations.find(x => x.station === selectedStation);
+        activeStageLv = Math.min(st.maxLv, st.doneLv + 1) || 1;
+        renderStationDetail(st);
+      }));
+    };
+
+    container.querySelector("#hd-q")?.addEventListener("input", (e) => { search = e.target.value; drawStations(); });
+    container.querySelectorAll("[data-hdf]").forEach(b => b.addEventListener("click", () => {
+      filter = b.dataset.hdf;
+      container.querySelectorAll("[data-hdf]").forEach(x => x.classList.toggle("active", x.dataset.hdf === filter));
+      drawStations();
+    }));
+
+    drawStations();
+  }
+
+  renderDirectory();
+};
+
+/* ================= 6. CRAFTING ================= */
+window.TTCViews.renderCraftingView = async function (container) {
+  const data = await window.pywebview.api.get_hideout_and_flea_data();
+  const crafts = data.crafts || [];
+  let station = "Todas", q = "", limit = 36;
+  const stations = ["Todas", ...new Set(crafts.map(c => c.station).filter(Boolean))];
+  const cntMap = {};
+  for (const c of crafts) cntMap[c.station] = (cntMap[c.station] || 0) + 1;
+
+  container.innerHTML = `
+    <section class="ti-page-hero">
+      <div class="ti-page-hero-left">
+        <div class="ti-hero-icon-sq">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 3h6v4l4 8a3 3 0 0 1-2.7 4.3H7.7A3 3 0 0 1 5 15l4-8V3z"/></svg>
+        </div>
+        <div style="min-width:0;flex:1">
+          <div class="ti-eyebrow">ECONOMY / CRAFTING</div>
+          <h1 class="ti-page-title">Crafting</h1>
+          <p class="ti-page-sub">${crafts.length} recetas oficiales del Hideout por estación y nivel para fabricar ítems FiR y equipamiento.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ti-panel" style="margin-bottom:16px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <input class="ti-input" id="cr-q" value="" placeholder="Buscar receta, ingrediente o resultado…" style="flex:1;min-width:220px" />
+        <span id="cr-count" style="font-size:12px;color:var(--ti-text-dim)">${crafts.length} recetas</span>
+      </div>
+      <div class="ti-pill-row">
+        ${stations.map(s => `<button class="ti-pill ${station === s ? "active" : ""}" data-crst="${escapeHtml(s)}" type="button">${escapeHtml(s)} (${s === "Todas" ? crafts.length : (cntMap[s] || 0)})</button>`).join("")}
+      </div>
+    </div>
+
+    <div id="cr-grid-wrap"></div>
+  `;
+
+  function drawCrafts() {
+    const ql = q.trim().toLowerCase();
+    const list = crafts.filter(c =>
+      (station === "Todas" || c.station === station)
+      && (!ql || `${c.output} ${c.station} ${c.inputs} ${c.usage}`.toLowerCase().includes(ql))
+    );
+    container.querySelector("#cr-count").textContent = `${list.length} recetas`;
+    const shown = list.slice(0, limit);
+    const wrap = container.querySelector("#cr-grid-wrap");
+    wrap.innerHTML = `
+      <div class="ti-grid-2">
+        ${shown.map(c => `
+          <div class="ti-subcard" style="flex-direction:row;align-items:center;gap:14px">
+            <div class="ti-thumb-box" style="width:64px;height:64px"><img src="${escapeHtml(c.icon_url)}" loading="lazy" onerror="this.style.visibility='hidden'" /></div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:11.5px;color:var(--ti-green);font-weight:700">${escapeHtml(c.station)} Nv.${c.level} · ${escapeHtml(c.category)}</div>
+              <strong style="font-size:15px;color:var(--ti-text)">${escapeHtml(c.output)}</strong>
+              <div style="font-size:12.5px;color:var(--ti-text-soft);margin-top:3px">Inputs: ${escapeHtml(c.inputs)}</div>
+              ${c.usage ? `<div style="font-size:12px;color:var(--ti-text-dim);margin-top:2px">${escapeHtml(c.usage)}</div>` : ""}
+            </div>
+          </div>
+        `).join("")}
+      </div>
+      ${list.length > limit ? `<div style="margin-top:16px;text-align:center"><button class="ti-btn-dark" id="cr-more" type="button">Mostrar más (${list.length - limit} restantes)</button></div>` : ""}
+    `;
+    wrap.querySelector("#cr-more")?.addEventListener("click", () => { limit += 36; drawCrafts(); });
+  }
+
+  container.querySelector("#cr-q")?.addEventListener("input", (e) => { q = e.target.value; limit = 36; drawCrafts(); });
+  container.querySelectorAll("[data-crst]").forEach(b => b.addEventListener("click", () => {
+    station = b.dataset.crst; limit = 36;
+    container.querySelectorAll("[data-crst]").forEach(x => x.classList.toggle("active", x.dataset.crst === station));
+    drawCrafts();
+  }));
+
+  drawCrafts();
+};
+
+/* ================= 7. KORD BREACH (MAPA INTERACTIVO + GUÍA OFFLINE) ================= */
 window.TTCViews.renderSeasonDocsView = async function (container) {
   const data = await window.pywebview.api.get_season_pass_docs_data();
-  let viewMode = "interactive"; // interactive (kordmap.wiki embebido) | offline
+  let viewMode = "kordmap"; // kordmap | offline
   let mapFilter = "Todos";
 
   function render() {
+    const isEn = window.TTC_LANG === "en";
     const meta = data.meta || {};
     const allMaps = ["Todos", ...(data.map_guides || []).map(g => g.map)];
     const visibleDocs = (data.docs || []).filter(d => mapFilter === "Todos" || (d.maps || []).includes(mapFilter) || d.id === "classified_docs");
     const visibleMapGuides = (data.map_guides || []).filter(g => mapFilter === "Todos" || g.map === mapFilter);
 
     container.innerHTML = `
-      <div class="view-header" style="margin-bottom:10px">
-        <div>
-          <h1 class="view-title">KORD <span>BREACH</span></h1>
-          <div style="font-size:12px;color:var(--text-muted)">Mapas interactivos con ubicaciones exactas · Caché persistente activado · Límite diario: Seasonal 40 · PvP 25 · PvE 15</div>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <div class="subtabs-bar">
-            <button class="subtab-btn ${viewMode === "interactive" ? "active" : ""}" id="bp-mode-live">🗺️ Mapa Interactivo (kordmap.wiki)</button>
-            <button class="subtab-btn ${viewMode === "offline" ? "active" : ""}" id="bp-mode-off">📋 Guía Offline por Mapa</button>
+      <section class="ti-page-hero">
+        <div class="ti-page-hero-left">
+          <div class="ti-hero-icon-sq">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
           </div>
-          ${viewMode === "interactive" ? `<button class="btn-ghost-sm" id="bp-reload-iframe">⟳ Recargar</button>` : ""}
-          <button class="btn-ghost-sm" data-bp-ext="https://kordmap.wiki/">kordmap.wiki ↗</button>
-          <button class="btn-ghost-sm" data-bp-ext="https://tarkovdocsmap.com/">tarkovdocsmap.com ↗</button>
+          <div style="min-width:0;flex:1">
+            <div class="ti-eyebrow">SEASON 1 · KORD BREACH INTERACTIVE MAP</div>
+            <h1 class="ti-page-title">Kord Breach</h1>
+            <p class="ti-page-sub">${isEn ? "Persistent interactive document map & offline guide · Daily limit: Seasonal 40 · PvP 25 · PvE 15." : "Mapa interactivo persistente con ubicaciones de documentos · Límite diario: Seasonal 40 · PvP 25 · PvE 15."}</p>
+          </div>
         </div>
-      </div>
+        <div class="ti-page-hero-right">
+          <div class="ti-seg-tabs">
+            <button class="ti-seg-btn ${viewMode === "kordmap" ? "active" : ""}" id="bp-mode-kord" type="button">${isEn ? "Interactive Map (kordmap.wiki)" : "Mapa Interactivo (kordmap.wiki)"}</button>
+            <button class="ti-seg-btn ${viewMode === "offline" ? "active" : ""}" id="bp-mode-off" type="button">${isEn ? "Offline Map Guide" : "Guía Offline por Mapa"}</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${viewMode === "kordmap" ? `<button class="ti-btn-dark" id="bp-reload-iframe" type="button" style="height:32px">${isEn ? "Reload" : "Recargar"}</button>` : ""}
+            <button class="ti-btn-dark" data-bp-ext="https://kordmap.wiki/" type="button" style="height:32px">kordmap.wiki ↗</button>
+            <button class="ti-btn-dark" data-bp-ext="https://tarkovdocsmap.com/" type="button" style="height:32px">tarkovdocsmap.com ↗</button>
+          </div>
+        </div>
+      </section>
 
-      ${viewMode === "interactive" ? `
-        <div class="glass-card" style="padding:0;overflow:hidden;height:calc(100vh - 165px);min-height:560px;border:1px solid rgba(var(--accent-gold-rgb),0.35)">
-          <iframe id="kordmap-iframe" src="https://kordmap.wiki/" style="width:100%;height:100%;border:0;background:#090c12" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
+      ${viewMode === "kordmap" ? `
+        <div class="ti-panel" style="padding:0;overflow:hidden;height:calc(100vh - 235px);min-height:580px">
+          <iframe id="kordmap-iframe" src="https://kordmap.wiki/" style="width:100%;height:100%;border:0;background:var(--ti-inset)" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
         </div>
       ` : `
-        <div class="glass-card toolbar-row">
-          <select class="t-select" id="bp-map-sel">
-            ${allMaps.map(m => `<option value="${escapeHtml(m)}" ${m === mapFilter ? "selected" : ""}>🗺️ ${escapeHtml(m)}</option>`).join("")}
-          </select>
-          <span style="font-size:12px;color:var(--text-muted)">💡 ${escapeHtml(meta.personal_loot_note_es || "")}</span>
+        <div class="ti-panel" style="margin-bottom:16px">
+          <div class="ti-pill-row">${allMaps.map(m => `<button class="ti-pill ${m === mapFilter ? "active" : ""}" data-bpmap="${escapeHtml(m)}" type="button">${escapeHtml(m)}</button>`).join("")}</div>
+          <div style="font-size:12.5px;color:var(--ti-text-muted)">${escapeHtml(isEn ? (meta.personal_loot_note_en || meta.personal_loot_note_es || "") : (meta.personal_loot_note_es || ""))}</div>
         </div>
-
-        <div class="cards-grid-2" style="margin-bottom:14px">
-          ${visibleMapGuides.map(g => {
-            const docBadges = (g.doc_ids || []).map(did => {
-              const obj = (data.docs || []).find(x => x.id === did);
-              return obj ? `<span class="kappa-tag" style="border-color:${escapeHtml(obj.color)};color:${escapeHtml(obj.color)};background:rgba(255,255,255,0.04)">${escapeHtml(obj.name_es)}</span>` : "";
-            }).join(" ");
-            return `
-              <div class="glass-card panel-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-                  <strong style="color:var(--accent-gold);font-size:15px">📍 ${escapeHtml(g.map)}</strong>
-                  <div style="display:flex;gap:4px;flex-wrap:wrap">${docBadges}</div>
-                </div>
-                <div style="font-size:12.5px;color:var(--text-soft);line-height:1.5">${escapeHtml(g.route_tip_es)}</div>
-              </div>
-            `;
-          }).join("")}
+        <div class="ti-grid-2" style="margin-bottom:16px">
+          ${visibleMapGuides.map(g => `
+            <div class="ti-subcard">
+              <strong style="color:var(--ti-gold);font-size:15px">${escapeHtml(g.map)}</strong>
+              <div style="font-size:13px;color:var(--ti-text-soft);line-height:1.5">${escapeHtml(isEn ? (g.route_tip_en || g.route_tip_es) : g.route_tip_es)}</div>
+            </div>
+          `).join("")}
         </div>
-
-        <div class="cards-grid-3">
+        <div class="ti-grid-3">
           ${visibleDocs.map(d => `
-            <div class="glass-card panel-card" style="border-top:3px solid ${escapeHtml(d.color || "#d4b886")}">
-              <strong style="color:${escapeHtml(d.color || "var(--accent-gold)")};font-size:13.5px">${escapeHtml(d.name_es)}</strong>
-              <div style="font-size:11px;color:var(--text-muted)">${escapeHtml(d.name)}</div>
-              <div style="display:flex;flex-wrap:wrap;gap:4px">
-                ${(d.maps || []).map(mn => `<span class="kappa-tag" style="font-size:10px">${escapeHtml(mn)}</span>`).join("")}
-              </div>
-              <div style="font-size:11.5px;color:var(--text-soft);line-height:1.45">${escapeHtml(d.hotspots_es)}</div>
-              <div style="font-size:11px;color:var(--accent-amber)">🔑 ${escapeHtml(d.keys_hint || "")}</div>
+            <div class="ti-subcard" style="border-top:3px solid ${escapeHtml(d.color || "#c2b28b")}">
+              <strong style="color:${escapeHtml(d.color || "var(--ti-gold)")};font-size:14.5px">${escapeHtml(isEn ? (d.name || d.name_es) : d.name_es)}</strong>
+              <div style="font-size:12px;color:var(--ti-text-muted)">${escapeHtml((d.maps || []).join(" · "))}</div>
+              <div style="font-size:12.5px;color:var(--ti-text-soft);line-height:1.45">${escapeHtml(d.hotspots_es)}</div>
+              ${d.keys_hint ? `<div style="font-size:11.5px;color:var(--ti-gold);margin-top:4px">${escapeHtml(d.keys_hint)}</div>` : ""}
             </div>
           `).join("")}
         </div>
       `}
     `;
 
-    container.querySelector("#bp-mode-live")?.addEventListener("click", () => { viewMode = "interactive"; render(); });
+    container.querySelector("#bp-mode-kord")?.addEventListener("click", () => { viewMode = "kordmap"; render(); });
     container.querySelector("#bp-mode-off")?.addEventListener("click", () => { viewMode = "offline"; render(); });
-    container.querySelector("#bp-reload-iframe")?.addEventListener("click", () => {
-      const fr = container.querySelector("#kordmap-iframe");
-      if (fr) fr.src = fr.src;
-    });
-    container.querySelector("#bp-map-sel")?.addEventListener("change", (e) => { mapFilter = e.target.value; render(); });
+    container.querySelector("#bp-reload-iframe")?.addEventListener("click", () => { const fr = container.querySelector("#kordmap-iframe"); if (fr) fr.src = fr.src; });
+    container.querySelectorAll("[data-bpmap]").forEach(btn => btn.addEventListener("click", () => { mapFilter = btn.dataset.bpmap; render(); }));
     container.querySelectorAll("[data-bp-ext]").forEach(b => b.addEventListener("click", () => window.pywebview.api.open_external_url(b.dataset.bpExt)));
   }
 

@@ -9,8 +9,14 @@ import os
 from typing import Any, Dict, List
 
 from core.ai_factions_data import AI_FACTIONS_CATALOG
-from core.bosses_data import get_all_bosses, sync_live_boss_spawns_from_eftboss
-from core.config import BASE_DIR, BUNDLE_DIR, CACHE_DIR, READONLY_CACHE_DIR
+from core.bosses_data import (
+    build_boss_spawn_matrix,
+    get_all_bosses,
+    get_boss_map_spawn_chance,
+    sync_live_boss_spawns_from_eftboss,
+)
+from core.config import BASE_DIR, BUNDLE_DIR, CACHE_DIR, READONLY_CACHE_DIR, resolve_cache_read_path
+from core.game_mode import get_active_game_mode
 from core.image_cache import get_boss_spawn_map_paths
 from core.keys_data import (
     KEYS_CATALOG,
@@ -31,6 +37,7 @@ from core.quest_route_data import (
     world_to_image,
 )
 from core.tactical_map_renderer import load_boss_spawn_map_image
+from core.tarkov_time import get_tarkov_raid_times
 from core.user_data import get_owned_key_ids, toggle_owned_key
 
 
@@ -44,6 +51,8 @@ class WebAPIIncursionMixin:
         out: List[Dict[str, Any]] = []
         for m in ds.get_maps():
             key = m.get("key") or normalize_map_key(m.get("name", ""))
+            thumb_cand = resolve_cache_read_path("maps", "thumbs", f"{key}.webp", min_bytes=100)
+            thumb_url = f"/cache/maps/thumbs/{key}.webp" if os.path.isfile(thumb_cand) else f"/cache/maps/{key}.png"
             out.append({
                 "key": key,
                 "name": m.get("name", key.title()),
@@ -52,6 +61,7 @@ class WebAPIIncursionMixin:
                 "description": m.get("description", ""),
                 "enemies": m.get("enemies", []),
                 "image_url": f"/cache/maps/{key}.png",
+                "thumb_url": thumb_url,
             })
         return out
 
@@ -98,14 +108,18 @@ class WebAPIIncursionMixin:
                         matched = []
                     else:
                         continue
+                map_display = m.get("name", key.title())
                 bosses_here.append({
                     "id": b["id"],
                     "name": b["name"],
                     "avatar_url": f"/cache/avatars/{b['id']}.png",
-                    "pve_chance": b.get("pve_chance", ""),
-                    "pvp_chance": b.get("pvp_chance", ""),
+                    "pve_chance": get_boss_map_spawn_chance(b, map_display, "pve"),
+                    "pvp_chance": get_boss_map_spawn_chance(b, map_display, "pvp"),
+                    "seasonal_chance": get_boss_map_spawn_chance(b, map_display, "seasonal"),
                     "spawns": matched,
                 })
+            hd_path = resolve_cache_read_path("maps", f"{key}.png", min_bytes=100)
+            hd_illustrated_url = f"/cache/maps/{key}.png" if hd_path and os.path.isfile(hd_path) else ""
             return {
                 "key": key,
                 "name": m.get("name", key.title()),
@@ -113,6 +127,7 @@ class WebAPIIncursionMixin:
                 "players": m.get("players_str") or m.get("players", "8-14 PMCs"),
                 "description": m.get("description", ""),
                 "image_url": image_url,
+                "hd_illustrated_url": hd_illustrated_url,
                 "calibrated_tarkov_dev": True,
                 "extractions": extractions,
                 "pois": pois_on_map,
@@ -133,12 +148,14 @@ class WebAPIIncursionMixin:
                     spawns = sv
                     break
             if spawns:
+                map_display = m.get("name", key.title())
                 bosses_here.append({
                     "id": b["id"],
                     "name": b["name"],
                     "avatar_url": f"/cache/avatars/{b['id']}.png",
-                    "pve_chance": b.get("pve_chance", ""),
-                    "pvp_chance": b.get("pvp_chance", ""),
+                    "pve_chance": get_boss_map_spawn_chance(b, map_display, "pve"),
+                    "pvp_chance": get_boss_map_spawn_chance(b, map_display, "pvp"),
+                    "seasonal_chance": get_boss_map_spawn_chance(b, map_display, "seasonal"),
                     "spawns": spawns,
                 })
 
@@ -185,16 +202,27 @@ class WebAPIIncursionMixin:
             b_copy = dict(b)
             b_copy["avatar_url"] = f"/cache/avatars/{b['id']}.png"
             b_copy["map_keys"] = [normalize_map_key(mn) for mn in b.get("maps", [])]
+            matrix = build_boss_spawn_matrix(b)
+            b_copy["spawn_matrix"] = matrix
+            b_copy["varies_day_night"] = any(
+                m_data[mk]["varies_day_night"]
+                for m_data in matrix.values()
+                for mk in ("pvp", "pve", "seasonal")
+                if mk in m_data
+            )
             spawn_urls: Dict[str, str] = {}
             for mn in b.get("maps", []):
                 _, hd_path = get_boss_spawn_map_paths(b["id"], mn)
                 if os.path.isfile(hd_path):
-                    spawn_urls[mn] = f"/cache/boss_maps/{os.path.basename(hd_path)}"
+                    mtime = int(os.path.getmtime(hd_path))
+                    spawn_urls[mn] = f"/cache/boss_maps/{os.path.basename(hd_path)}?v={mtime}"
             b_copy["map_spawn_urls"] = spawn_urls
             bosses.append(b_copy)
         return {
             "bosses": bosses,
             "factions": AI_FACTIONS_CATALOG,
+            "active_mode": get_active_game_mode(db_path=self._db_path),
+            "raid_clock": get_tarkov_raid_times(),
         }
 
     def get_boss_spawn_map_url(self, boss_id: str, map_name: str) -> Dict[str, Any]:
@@ -208,7 +236,8 @@ class WebAPIIncursionMixin:
             except Exception:
                 pass
         if os.path.isfile(hd_path):
-            return {"ok": True, "url": f"/cache/boss_maps/{os.path.basename(hd_path)}"}
+            mtime = int(os.path.getmtime(hd_path))
+            return {"ok": True, "url": f"/cache/boss_maps/{os.path.basename(hd_path)}?v={mtime}"}
         return {"ok": False, "url": f"/cache/maps/{normalize_map_key(map_name)}.png"}
 
     def sync_boss_spawns_live(self) -> Dict[str, Any]:

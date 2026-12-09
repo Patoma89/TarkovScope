@@ -48,7 +48,7 @@ class TestWebApiLayer(unittest.TestCase):
         boot = self.api.get_bootstrap()
         self.assertIn("version", boot)
         self.assertIn("skins", boot)
-        self.assertEqual(len(boot["skins_meta"]), 6)
+        self.assertEqual(len(boot["skins_meta"]), 8)
 
         cc = boot["command_center"]
         self.assertIn("kpis", cc)
@@ -95,7 +95,7 @@ class TestWebApiLayer(unittest.TestCase):
         self.assertIsInstance(hits, list)
         notes = self.api.get_patch_notes("es")
         self.assertGreaterEqual(len(notes), 5)
-        self.assertEqual(notes[0]["version"], "2.1.0")
+        self.assertEqual(notes[0]["version"], "3.0.0")
 
     def test_resolve_web_asset_path_blocks_traversal(self):
         self.assertIsNone(resolve_web_asset_path("../TarkovScope.py"))
@@ -239,6 +239,170 @@ class TestWebApiLayer(unittest.TestCase):
             gh.parse_hotkey_spec("Ctrl+Alt")
         with self.assertRaises(ValueError):
             gh.parse_hotkey_spec("Ctrl+A+B")
+
+    def test_game_mode_switch_and_raid_planner_endpoints(self):
+        boot = self.api.get_bootstrap()
+        self.assertEqual(boot["game_mode"], "pvp")
+        self.assertIn("pve", boot["game_modes_meta"])
+        self.assertIn("seasonal", boot["game_modes_meta"])
+
+        # Marcar progreso en PvP
+        first_item = self.api.get_command_center_data()["kappa_items"][0]["name"]
+        self.api.toggle_kappa_item(first_item)
+        self.assertEqual(self.api.get_command_center_data()["kpis"]["kappa"]["done"], 1)
+
+        # Cambiar a PvE debe iniciar limpio
+        pve_res = self.api.set_game_mode("pve")
+        self.assertTrue(pve_res["ok"])
+        self.assertEqual(pve_res["game_mode"], "pve")
+        self.assertEqual(pve_res["command_center"]["kpis"]["kappa"]["done"], 0)
+
+        # Cambiar a Seasonal y volver a PvP restaura progreso PvP
+        sea_res = self.api.set_game_mode("seasonal")
+        self.assertEqual(sea_res["game_mode"], "seasonal")
+        back_pvp = self.api.set_game_mode("pvp")
+        self.assertEqual(back_pvp["game_mode"], "pvp")
+        self.assertEqual(back_pvp["command_center"]["kpis"]["kappa"]["done"], 1)
+
+        # Raid Planner state & save config
+        rp = self.api.get_raid_planner_state()
+        self.assertTrue(rp["ok"])
+        self.assertIn("config", rp)
+        saved = self.api.save_raid_planner_config({
+            "faction": "USEC",
+            "player_level": 18,
+            "goals": [{"type": "trader", "trader": "Prapor", "level": 2}],
+        })
+        self.assertTrue(saved["ok"])
+        self.assertEqual(saved["config"]["faction"], "USEC")
+        self.assertEqual(saved["config"]["player_level"], 18)
+
+        # Ruta óptima con spawn automático (-1) si hay tareas con coordenadas
+        maps = self.api.get_route_maps_list()
+        if maps:
+            m_tasks = self.api.get_route_map_tasks(maps[0]["key"])
+            geo_tasks = [t["name"] for t in m_tasks.get("tasks", []) if any(o.get("candidates_count", 0) > 0 for o in t.get("objectives", []))]
+            if geo_tasks:
+                route_res = self.api.compute_optimal_route(maps[0]["key"], geo_tasks[:2], -1)
+                self.assertTrue(route_res["ok"])
+                self.assertTrue(route_res["auto_spawn"])
+                self.assertGreaterEqual(len(route_res["ordered_stops"]), 1)
+
+    def test_lightkeeper_and_thumbnail_manifests(self):
+        import core.lightkeeper_data as lk_mod
+
+        with open(lk_mod.__file__, "r", encoding="utf-8") as fh:
+            lk_src = fh.read().lower()
+        self.assertNotIn("import tkinter", lk_src)
+        self.assertNotIn("import customtkinter", lk_src)
+        self.assertEqual(len(lk_mod.TO_THE_LIGHT_QUESTS), 9)
+
+        lk = self.api.get_lightkeeper_data()
+        self.assertEqual(lk["meta"]["title"], "Lightkeeper")
+        self.assertEqual(len(lk["to_the_light"]), 9)
+        self.assertFalse(lk["to_the_light"][0]["completed"])
+
+        toggled = self.api.toggle_lightkeeper_step("ttl_01")
+        self.assertTrue(toggled["ok"])
+        self.assertTrue(toggled["completed"])
+        self.assertTrue(self.api.get_lightkeeper_data()["to_the_light"][0]["completed"])
+
+        # Aislamiento de Lightkeeper al cambiar de modo de juego
+        self.api.set_game_mode("pve")
+        self.assertFalse(self.api.get_lightkeeper_data()["to_the_light"][0]["completed"])
+        self.api.set_game_mode("pvp")
+        self.assertTrue(self.api.get_lightkeeper_data()["to_the_light"][0]["completed"])
+
+        # Logros EFT sin Arena y con miniaturas reales
+        achs = self.api.get_pmc_systems_data()["achievements"]
+        self.assertGreaterEqual(len(achs), 140)
+        self.assertTrue(all(a.get("category") != "Maestría & Combate" for a in achs))
+        self.assertTrue(all(bool(a.get("icon_url")) for a in achs))
+
+        # Terminal, miniaturas ligeras de mapas y redes sociales en bootstrap
+        boot = self.api.get_bootstrap()
+        self.assertIn("twitch", boot["socials"])
+        self.assertIn("youtube", boot["socials"])
+        self.assertEqual(boot["socials"]["discord"], "https://discord.gg/Zbc7n7PgKb")
+        bosses_payload = self.api.get_bosses_data()
+        self.assertIn("raid_clock", bosses_payload)
+        self.assertIn("active_mode", bosses_payload)
+        self.assertIn("spawn_matrix", bosses_payload["bosses"][0])
+        maps_cat = self.api.get_maps_catalog()
+        self.assertTrue(all("thumb_url" in m for m in maps_cat))
+        term = self.api.get_terminal_data()
+        self.assertIn("terminal_steps", term)
+        self.assertEqual(len(term["meta"]["hero_stats"]), 3)
+        self.assertEqual(len(term["toc_stages"]), 12)
+        self.assertTrue(any(s.get("savior_only") for s in term["toc_stages"]))
+        self.assertEqual(len(term["zubr_table"]), 3)
+        self.assertEqual(len(term["keys"]), 4)
+        self.assertEqual(len(term["walkthrough_stages"]), 12)
+        self.assertEqual(len(term["ending_achievements"]), 4)
+        s05 = next(s for s in term["walkthrough_stages"] if s["num"] == "05")
+        self.assertTrue(any("Secure_container_Alpha-1" in sc["url"] for sc in s05["screenshots"]))
+        s10 = next(s for s in term["walkthrough_stages"] if s["num"] == "10")
+        self.assertEqual([m["url"].split("/")[-1] for m in s10["maps"]], [
+            "Terminal_Pier_Building_Map_bb0165dd.jpg",
+            "TheTicketTerminalReachingPierPathMap_8a8cd4db.jpg",
+        ])
+        self.assertEqual([sc["url"].split("/")[-1] for sc in s10["screenshots"]], [
+            "TerminalPierDoorKeyRooom_a3c7c1f3.jpg",
+            "Pier_door_key_Spawn_01991cb4.jpg",
+            "Pier_door_key_door_818ff94a.jpg",
+        ])
+        s11 = next(s for s in term["walkthrough_stages"] if s["num"] == "11")
+        self.assertEqual([sc["url"].split("/")[-1] for sc in s11["screenshots"]], [
+            "Zubr_Boat_64004143.jpg",
+        ])
+        for ek in ("savior", "debtor", "survivor", "fallen"):
+            self.assertIn(ek, term["endings"])
+            self.assertTrue(any(bool(st.get("walkthrough_es") or st.get("text")) for st in term["endings"][ek]["steps"]))
+
+        # Finales completados (toggle_story_ending + aislamiento PvP/PvE)
+        end_tog = self.api.toggle_story_ending("savior")
+        self.assertTrue(end_tog["ok"])
+        self.assertIn("savior", end_tog["endings_done"])
+        self.assertEqual(self.api.get_story_chapters_data()["endings_done"], ["savior"])
+        self.api.set_game_mode("pve")
+        self.assertEqual(self.api.get_story_chapters_data()["endings_done"], [])
+        self.api.set_game_mode("pvp")
+        self.assertEqual(self.api.get_story_chapters_data()["endings_done"], ["savior"])
+
+        # Icebreaker (pure core + get_icebreaker_data PvP vs PvE)
+        import core.icebreaker_data as ice_mod
+        import core.terminal_data as term_mod
+        for mod in (ice_mod, term_mod):
+            with open(mod.__file__, "r", encoding="utf-8") as fh:
+                src = fh.read().lower()
+            self.assertNotIn("import tkinter", src)
+            self.assertNotIn("import customtkinter", src)
+
+        ice_pvp = self.api.get_icebreaker_data()
+        self.assertEqual(len(ice_pvp["meta"]["hero_stats"]), 3)
+        self.assertEqual(ice_pvp["meta"]["kit_reward_count"], 5)
+        self.assertEqual(len(ice_pvp["achievements"]), 2)
+        self.assertEqual(len(ice_pvp["party_scaling"]), 7)
+        self.assertEqual(len(ice_pvp["keycards"]), 5)
+        self.assertEqual(len(ice_pvp["engine_keycard_spawns"]), 3)
+        self.assertTrue(any(bool(st.get("walkthrough_es")) for st in ice_pvp["walkthrough_steps"]))
+        self.api.set_game_mode("pve")
+        self.assertEqual(self.api.get_icebreaker_data()["meta"]["kit_reward_count"], 10)
+        self.api.set_game_mode("pvp")
+
+        # Lightkeeper prerequisites & references
+        self.assertEqual(len(lk["prerequisites"]), 3)
+        self.assertTrue(all(len(st.get("references", [])) >= 1 for st in lk["to_the_light"]))
+
+        # get_quest_guide incluye claves route_map_url y quest_pins
+        ds = self.api._ds()
+        if ds._quests_by_id:
+            first_qid = next(iter(ds._quests_by_id))
+            qd = self.api.get_quest_guide(first_qid)
+            self.assertTrue(qd["ok"])
+            self.assertIn("route_map_url", qd)
+            self.assertIn("quest_pins", qd)
+            self.assertIsInstance(qd["quest_pins"], list)
 
 
 if __name__ == "__main__":

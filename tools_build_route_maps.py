@@ -185,10 +185,10 @@ def build_from_svg(meta: Dict[str, Any]) -> Tuple[Image.Image, Dict[str, Any]]:
 
 def build_map(map_entry: Dict[str, Any], out_dir: str) -> str:
     meta = map_entry["meta"]
-    if meta.get("tilePath"):
-        img, calib = build_from_tiles(meta)
-    elif meta.get("svgPath"):
+    if meta.get("svgPath"):
         img, calib = build_from_svg(meta)
+    elif meta.get("tilePath"):
+        img, calib = build_from_tiles(meta)
     else:
         raise RuntimeError("el mapa no tiene ni mosaicos ni SVG")
     calib.update({

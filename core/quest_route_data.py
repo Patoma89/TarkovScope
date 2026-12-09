@@ -18,7 +18,9 @@ from typing import Any, Dict, List, Optional, Tuple
 from core.config import CACHE_DIR, resolve_cache_read_path
 
 TDEV_MAPS_URL = "https://json.tarkov.dev/regular/maps"
+TDEV_MAPS_EN_URL = "https://json.tarkov.dev/regular/maps_en"
 TDEV_TASKS_URL = "https://json.tarkov.dev/regular/tasks"
+TDEV_TASKS_EN_URL = "https://json.tarkov.dev/regular/tasks_en"
 TDEV_MAP_META_URL = "https://raw.githubusercontent.com/the-hideout/tarkov-dev/main/src/data/maps.json"
 TDEV_TRADERS_URL = "https://json.tarkov.dev/regular/traders"
 
@@ -89,45 +91,121 @@ OBJECTIVE_TYPE_LABELS: Dict[str, str] = {
 
 SPAWN_CLUSTER_RADIUS_M = 45.0
 
-# Nombres internos de tarkov.dev -> nombre visible en el juego (solo los inequívocos;
-# el resto se embellece automáticamente con prettify_extract_name).
+# Extracciones de otros mapas filtradas por ruido en el dump de tarkov.dev.
+FOREIGN_EXTRACTS_BY_MAP: Dict[str, set] = {
+    "groundzero": {"Exit_E10_coop", "UN Roadblock"},
+}
+
+# Nombres internos de tarkov.dev -> nombre oficial EN en juego (sincronizado con maps_en).
 EXTRACT_DISPLAY_NAMES: Dict[str, str] = {
-    "ex_customs_pmc_crossroads": "Crossroads",
-    "ex_customs_coop_boiler": "Smuggler's Boat",
-    "ex_customs_pmc_flare": "Extracción con bengala",
-    "ex_customs_pmc_trailerpark": "Trailer Park",
-    "ex_customs_pmc_auto": "Dorms V-Ex",
-    "ex_customs_pmc_gasstation": "Old Gas Station",
-    "un-sec": "Northern UN Roadblock",
-    "Lighthouse_pass": "Path to Lighthouse",
-    "Road_at_railbridge": "Railway Bridge",
-    "Smugglers_Trail_coop": "Smuggler's Path (Co-op)",
-    "ex_interchange_pmc_saferoom": "Saferoom Exfil",
-    "ex_interchange_pmc_railway": "Railway Exfil",
-    "ex_interchange_pmc_emercom": "Emercom Checkpoint",
-    "ex_interchange_coop_basement": "Scav Camp (Co-op)",
-    "ex_interchange_pmc_auto": "Power Station V-Ex",
-    "Hole Exfill": "Hole in the Fence",
+    "Adm Basement": "Admin Basement",
+    "Alpinist": "Cliff Descent",
+    "Alpinist_light": "Mountain Pass",
+    "Beyond Fuel Tank": "Passage Between Rocks",
+    "Coastal_South_Road": "Southern Road",
+    "E1": "Stylobate Building Elevator",
+    "E2": "Sewer River",
+    "E3": "Damaged House",
+    "E4": "Crash Site",
+    "E5": "Collapsed Crane",
+    "E6": "Scav Checkpoint",
+    "E7": "Expo Checkpoint",
+    "E7_car": "Primorsky Ave Taxi V-Ex",
+    "E8_yard": "Courtyard",
+    "E9_sniper": "Klimov Street (Flare)",
+    "EXFIL_Bunker": "Bunker Hermetic Door",
+    "EXFIL_Bunker_D2": "D-2",
+    "EXFIL_ScavCooperation": "Scav Lands (Co-Op)",
     "EXFIL_Train": "Armored Train",
     "EXFIL_vent": "Sewer Manhole",
-    "EXFIL_Bunker_D2": "D-2",
-    "EXFIL_Bunker": "Bunker Hermetic Door",
-    "EXFIL_ScavCooperation": "Scav Lands (Co-op)",
-    "Alpinist": "Cliff Descent",
-    "Coastal_South_Road": "Southern Road",
-    "Nothern_Checkpoint": "Northern Checkpoint",
-    "tunnel_shared": "Side Tunnel (Co-op)",
-    "Shorl_free": "Path to Shoreline",
+    "East Gate": "Scav Bunker",
+    "Exit1": "Hole in the Wall by the Mountains",
+    "Exit2": "Heating Pipe",
+    "Exit3": "Depot Hermetic Door",
+    "Exit4": "Checkpoint Fence",
+    "Exit_E10_coop": "Pinewood Basement (Co-Op)",
+    "Factory Gate": "Friendship Bridge (Co-Op)",
+    "Gate m": "Med Tent Gate",
+    "Gate_o": "Courtyard Gate",
+    "Hole Exfill": "Hole in the Fence",
+    "Lighthouse_pass": "Path to Lighthouse",
     "Nakatani_stairs_free_exit": "Nakatani Basement Stairs",
-    "Scav_coop_exit": "Scav Checkpoint (Co-op)",
+    "Nothern_Checkpoint": "Northern Checkpoint",
+    "Old Station": "Old Railway Depot",
+    "RUAF Roadblock_scav": "RUAF Roadblock",
+    "RWing Gym Entrance": "East Wing Gym Entrance",
+    "RedRebel_alp": "Climber's Trail",
+    "Road_at_railbridge": "Railway Bridge",
     "Sandbox_VExit": "Police Cordon V-Ex",
-    "lab_Hangar_Gate": "Hangar Gate",
-    "lab_Elevator_Med": "Medical Block Elevator",
-    "lab_Vent": "Ventilation Shaft",
+    "Scav Road to Customs": "Road to Customs",
+    "Scav_Coastal_South": "Southern Road Landslide",
+    "Scav_Hideout_at_the_grotto": "Scav Hideout at the Grotto",
+    "Scav_Industrial_zone": "Industrial Zone Gates",
+    "Scav_Underboat_Hideout": "Hideout Under the Landing Stage",
+    "Scav_coop_exit": "Scav Checkpoint (Co-op)",
+    "Shorl_V-Ex": "Road to North V-Ex",
+    "Shorl_free": "Path to Shoreline",
+    "Shorl_free_scav": "Path to Shoreline",
+    "Smugglers_Trail_coop": "Smugglers' Path (Co-op)",
+    "Sniper_exit": "Mira Ave (Flare)",
+    "South V-Ex": "Bridge V-Ex",
+    "The Boat": "Boat",
+    "Unity_free_exit": "Emercom Checkpoint",
+    "West Border": "Eastern Rocks",
+    "Wrecked Road": "Ruined Road",
+    "ex_customs_coop_boiler": "Boiler Room Basement (Co-op)",
+    "ex_customs_pmc_auto": "Dorms V-Ex",
+    "ex_customs_pmc_crossroads": "Crossroads",
+    "ex_customs_pmc_flare": "Railroad Passage (Flare)",
+    "ex_customs_pmc_gasstation": "Old Gas Station",
+    "ex_customs_pmc_rail_milbase": "Railroad to Reserve",
+    "ex_customs_pmc_trailerpark": "Trailer Park",
+    "ex_customs_pmc_zb1011": "ZB-1011",
+    "ex_customs_pmc_zb1013": "ZB-1013",
+    "ex_customs_scav_admin": "Administration Gate",
+    "ex_customs_scav_crossroads": "Crossroads",
+    "ex_customs_scav_gasstation": "Old Gas Station",
+    "ex_customs_scav_medgate": "Gate Near Medblock",
+    "ex_customs_scav_milbase_cp": "Reserve Checkpoint",
+    "ex_customs_scav_rail_milbase": "Railroad to Reserve",
+    "ex_customs_scav_rail_port": "Railroad to Port",
+    "ex_customs_scav_rail_tarkov": "Railroad to Tarkov",
+    "ex_customs_scav_trailerpark": "Trailer Park",
+    "ex_customs_scav_zb1011": "ZB-1011",
+    "ex_customs_secret_voron_boat": "Smugglers' Boat",
+    "ex_customs_secret_voron_bunker": "Smugglers' Bunker (ZB-1012)",
+    "ex_interchange_coop_basement": "Scav Camp (Co-Op)",
+    "ex_interchange_pmc_auto": "Power Station V-Ex",
+    "ex_interchange_pmc_emercom": "Emercom Checkpoint",
+    "ex_interchange_pmc_railway": "Railway Exfil",
+    "ex_interchange_pmc_saferoom": "Saferoom Exfil",
+    "ex_interchange_pmc_sniper": "Path to River (Flare)",
+    "ex_interchange_scav_emercom": "Emercom Checkpoint",
+    "ex_interchange_scav_railway": "Railway Exfil",
+    "factory_secret_ark": "Smugglers' Passage",
+    "groundzero_secret_adaptation": "Tartowers Sales Office",
     "lab_Elevator_Cargo": "Cargo Elevator",
     "lab_Elevator_Main": "Main Elevator",
+    "lab_Elevator_Med": "Medical Block Elevator",
+    "lab_Hangar_Gate": "Hangar Gate",
     "lab_Parking_Gate": "Parking Gate",
     "lab_Under_Storage_Collector": "Sewage Conduit",
+    "lab_Vent": "Ventilation Shaft",
+    "lighthouse_secret_minefield": "Passage by the Lake",
+    "reserve_secret_minefield": "Exit to Woods",
+    "scav_e2": "Entrance to Catacombs",
+    "scav_e3": "Ventilation Shaft",
+    "scav_e4": "Sewer Manhole",
+    "scav_e5": "Near Kamchatskaya Arch",
+    "scav_e6": "Basement Entrance",
+    "scav_e7": "Cardinal Apartment Complex Parking",
+    "scav_e8": "Klimov Shopping Mall Exfil",
+    "shoreline_secret_heartbeat": "Mountain Bunker",
+    "streets_secret_onyx": "Smugglers' Basement",
+    "tunnel_shared": "Side Tunnel (Co-Op)",
+    "un-sec": "Northern UN Roadblock",
+    "wood_sniper_exit": "Power Line Passage (Flare)",
+    "woods_secret_minefield": "Railway Bridge to Tarkov",
 }
 
 TRADER_NAMES_BY_ID: Dict[str, str] = {
@@ -173,10 +251,24 @@ def normalize_quest_name(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", clean)
 
 
-def prettify_extract_name(raw: str, map_tdev: str) -> str:
-    """'ex_customs_pmc_zb1011' -> 'ZB-1011'; los nombres ya legibles se conservan."""
+def is_coop_extract(raw_name: str, display_name: str = "") -> bool:
+    """Indica si la extracción requiere cooperación PMC + Scav."""
+    raw_l = (raw_name or "").lower()
+    disp_l = (display_name or "").lower()
+    return (
+        any(tok in raw_l for tok in ("coop", "scavcooperation", "tunnel_shared"))
+        or "(co-op)" in disp_l
+        or "factory gate" == raw_l
+        or "friendship bridge" in disp_l
+    )
+
+
+def prettify_extract_name(raw: str, map_tdev: str, maps_en: Optional[Dict[str, str]] = None) -> str:
+    """'ex_customs_pmc_zb1011' -> 'ZB-1011'; prioriza maps_en y la tabla oficial EN."""
     if not raw:
         return "Extracción"
+    if maps_en and maps_en.get(raw):
+        return str(maps_en[raw])
     if raw in EXTRACT_DISPLAY_NAMES:
         return EXTRACT_DISPLAY_NAMES[raw]
     if not raw.lower().startswith("ex_"):
@@ -274,7 +366,12 @@ def _extract_map_meta(map_meta_raw: List[Dict[str, Any]]) -> Dict[str, Dict[str,
     return out
 
 
-def _build_map_entry(app_key: str, tdev_map: Dict[str, Any], meta: Dict[str, Any]) -> Dict[str, Any]:
+def _build_map_entry(
+    app_key: str,
+    tdev_map: Dict[str, Any],
+    meta: Dict[str, Any],
+    maps_en: Optional[Dict[str, str]] = None,
+) -> Dict[str, Any]:
     tdev_name = tdev_map.get("normalizedName", "")
     pmc_points: List[List[float]] = []
     for sp in tdev_map.get("spawns") or []:
@@ -285,21 +382,29 @@ def _build_map_entry(app_key: str, tdev_map: Dict[str, Any], meta: Dict[str, Any
             if p:
                 pmc_points.append(p)
 
+    foreign = FOREIGN_EXTRACTS_BY_MAP.get(app_key, set())
     extracts: List[Dict[str, Any]] = []
     seen_names = set()
     for ex in tdev_map.get("extracts") or []:
         faction = (ex.get("faction") or "").lower()
         raw_name = ex.get("name") or ""
+        if raw_name in foreign:
+            continue
         if faction not in ("pmc", "shared") or "secret" in raw_name.lower():
             continue
         p = _pos3(ex.get("position"))
         if not p:
             continue
-        name = prettify_extract_name(raw_name, tdev_name)
+        name = prettify_extract_name(raw_name, tdev_name, maps_en=maps_en)
         if name in seen_names:
             continue
         seen_names.add(name)
-        extracts.append({"name": name, "pos": p, "shared": faction == "shared"})
+        extracts.append({
+            "name": name,
+            "pos": p,
+            "shared": faction == "shared",
+            "coop": is_coop_extract(raw_name, name),
+        })
 
     groups = []
     for idxs in _cluster_points(pmc_points, SPAWN_CLUSTER_RADIUS_M):
@@ -308,7 +413,8 @@ def _build_map_entry(app_key: str, tdev_map: Dict[str, Any], meta: Dict[str, Any
         cz = sum(pmc_points[i][2] for i in idxs) / len(idxs)
         groups.append({"pos": [round(cx, 2), round(cy, 2), round(cz, 2)], "points": len(idxs)})
 
-    # Etiqueta legible: dirección en pantalla respecto al centro + extracción más cercana.
+    # Etiqueta legible: dirección en pantalla respecto al centro + extracción no-coop más cercana.
+    landmark_extracts = [ex for ex in extracts if not ex.get("coop")] or extracts
     if groups:
         rot = meta.get("coordinateRotation", 0) or 0
         rpts = [rotate_world(g["pos"][0], g["pos"][2], rot) for g in groups]
@@ -321,7 +427,7 @@ def _build_map_entry(app_key: str, tdev_map: Dict[str, Any], meta: Dict[str, Any
         for n, (g, rp) in enumerate(zip(groups, rpts), start=1):
             near = None
             best = float("inf")
-            for ex in extracts:
+            for ex in landmark_extracts:
                 d = math.hypot(ex["pos"][0] - g["pos"][0], ex["pos"][2] - g["pos"][2])
                 if d < best:
                     best, near = d, ex["name"]
@@ -413,6 +519,8 @@ def build_route_dataset(
     map_meta_raw: List[Dict[str, Any]],
     traders_raw: Optional[Dict[str, Any]] = None,
     wiki_pages: Optional[Dict[str, str]] = None,
+    maps_en: Optional[Dict[str, str]] = None,
+    tasks_en: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
     """Convierte los dumps crudos de tarkov.dev (y la wiki, si se pasa) en el dataset compacto."""
     maps_by_id: Dict[str, Dict[str, Any]] = (maps_raw.get("data") or {}).get("maps") or {}
@@ -433,7 +541,7 @@ def build_route_dataset(
         meta = metas.get(tdev_name)
         if not tdev_map or not meta:
             continue
-        maps_out[app_key] = _build_map_entry(app_key, tdev_map, meta)
+        maps_out[app_key] = _build_map_entry(app_key, tdev_map, meta, maps_en=maps_en)
 
     tasks_out: Dict[str, Any] = {}
     for task in tasks_by_id.values():
@@ -443,6 +551,8 @@ def build_route_dataset(
         objectives = []
         faction = task.get("factionName") or "Any"
         for idx, obj in enumerate(task.get("objectives") or []):
+            raw_desc_key = obj.get("description") or ""
+            desc_text = str((tasks_en or {}).get(raw_desc_key) or "").strip()
             per_map: Dict[str, List[List[float]]] = {}
             for zone in obj.get("zones") or []:
                 app_key = id_to_app.get(zone.get("map", ""))
@@ -464,6 +574,7 @@ def build_route_dataset(
                 objectives.append({
                     "index": idx,
                     "type": obj.get("type", ""),
+                    "description": desc_text,
                     "optional": bool(obj.get("optional")),
                     "map": app_key,
                     "candidates": uniq,
@@ -474,6 +585,7 @@ def build_route_dataset(
                     objectives.append({
                         "index": idx,
                         "type": obj.get("type", ""),
+                        "description": desc_text,
                         "optional": bool(obj.get("optional")),
                         "map": app_key,
                         "candidates": [],
@@ -561,18 +673,33 @@ def download_route_dataset(timeout: int = 60) -> Dict[str, Any]:
             raise RuntimeError(f"{url} respondió {resp.status_code}")
         return resp.json()
 
+    def get_json_optional(url: str) -> Dict[str, Any]:
+        try:
+            return get_json(url)
+        except Exception:
+            return {}
+
     from concurrent.futures import ThreadPoolExecutor
 
     from core.wiki_progression import fetch_quest_pages
 
-    # Las 4 descargas de tarkov.dev y la de la wiki son independientes: van en paralelo.
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    # Las descargas de tarkov.dev y la de la wiki son independientes: van en paralelo.
+    with ThreadPoolExecutor(max_workers=7) as pool:
         futures = [pool.submit(get_json, url) for url in
                    (TDEV_MAPS_URL, TDEV_TASKS_URL, TDEV_MAP_META_URL, TDEV_TRADERS_URL)]
+        maps_en_future = pool.submit(get_json_optional, TDEV_MAPS_EN_URL)
+        tasks_en_future = pool.submit(get_json_optional, TDEV_TASKS_EN_URL)
         wiki_future = pool.submit(fetch_quest_pages, timeout)
         maps_raw, tasks_raw, meta_raw, traders_raw = (f.result() for f in futures)
+        maps_en_raw = maps_en_future.result()
+        tasks_en_raw = tasks_en_future.result()
         wiki_pages = wiki_future.result()
-    return build_route_dataset(maps_raw, tasks_raw, meta_raw, traders_raw, wiki_pages)
+    maps_en = maps_en_raw.get("data") if isinstance(maps_en_raw, dict) else None
+    tasks_en = tasks_en_raw.get("data") if isinstance(tasks_en_raw, dict) else None
+    return build_route_dataset(
+        maps_raw, tasks_raw, meta_raw, traders_raw, wiki_pages,
+        maps_en=maps_en, tasks_en=tasks_en,
+    )
 
 
 def refresh_route_dataset(timeout: int = 60) -> bool:
@@ -628,7 +755,8 @@ def get_tasks_for_map(
 
 
 def objective_label(obj: Dict[str, Any]) -> str:
-    base = OBJECTIVE_TYPE_LABELS.get(obj.get("type", ""), "Objetivo")
+    desc = str(obj.get("description") or "").strip()
+    base = desc or OBJECTIVE_TYPE_LABELS.get(obj.get("type", ""), "Objetivo")
     n = len(obj.get("candidates") or [])
     if n > 1:
         base += f" ({n} ubicaciones posibles)"

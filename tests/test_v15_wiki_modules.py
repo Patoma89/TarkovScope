@@ -230,6 +230,17 @@ class TestModernUIAndTarkovTime(unittest.TestCase):
             self.assertEqual(res["left_is_night"], expected_left_night)
             self.assertEqual(res["right_is_night"], expected_right_night)
             self.assertEqual(res["cultists_window_active"], expected_left_night or expected_right_night)
+            self.assertIsInstance(res["cultists_active_slots"], list)
+            self.assertGreaterEqual(res["cultists_next_change_real_sec"], 0)
+            self.assertTrue(bool(res["cultists_next_change_label"]))
+            self.assertIsInstance(res["terminal_window_active"], bool)
+
+        # Verificar un ciclo completo con estados activo e inactivo de Cultistas
+        states_seen = set()
+        for step_h in range(24):
+            probe = tarkov_time.get_tarkov_raid_times(step_h * (3600.0 / 7.0))
+            states_seen.add(probe["cultists_window_active"])
+        self.assertEqual(states_seen, {True, False})
 
     def test_six_skins_registered_and_unique_hex_palettes(self):
         import re
@@ -239,6 +250,8 @@ class TestModernUIAndTarkovTime(unittest.TestCase):
         self.assertEqual(
             set(config.THEME_SKINS.keys()),
             {
+                "tarkov_index_dark",
+                "tarkov_index_light",
                 "tarkov_classic",
                 "labs_nvg",
                 "tactical_slate",

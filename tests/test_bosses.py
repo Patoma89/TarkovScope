@@ -7,7 +7,12 @@ import sys
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from core.bosses_data import get_all_bosses, get_boss_by_id, get_boss_map_spawn_chance
+from core.bosses_data import (
+    build_boss_spawn_matrix,
+    get_all_bosses,
+    get_boss_by_id,
+    get_boss_map_spawn_chance,
+)
 
 
 class TestBosses(unittest.TestCase):
@@ -61,8 +66,27 @@ class TestBosses(unittest.TestCase):
         self.assertNotIn("The Lab", wedge["map_spawns"])
         self.assertNotIn("The Lab", wedge["map_spawn_chances"])
         self.assertEqual(get_boss_map_spawn_chance(wedge, "Icebreaker", "pve"), "100%")
+        self.assertEqual(get_boss_map_spawn_chance(wedge, "Icebreaker", "seasonal"), "100%")
         self.assertNotIn("Labs", wedge["spawn_chance"])
-        self.assertTrue(wedge["map_spawns"]["Icebreaker"])
+        self.assertEqual(len(wedge["map_spawns"]["Icebreaker"]), 1)
+        self.assertIn("Deck 3", wedge["map_spawns"]["Icebreaker"][0]["zone"])
+
+    def test_boss_spawn_matrix_modes_and_day_night(self):
+        cultists = get_boss_by_id("cultists")
+        c_matrix = build_boss_spawn_matrix(cultists)
+        self.assertEqual(c_matrix["Customs"]["pvp"]["day"], "0%")
+        self.assertEqual(c_matrix["Customs"]["pvp"]["night"], "30%")
+        self.assertTrue(c_matrix["Customs"]["pvp"]["night_only"])
+        self.assertTrue(c_matrix["Customs"]["seasonal"]["night_only"])
+
+        tagilla = get_boss_by_id("tagilla")
+        t_matrix = build_boss_spawn_matrix(tagilla)
+        self.assertTrue(t_matrix["Factory"]["pvp"]["varies_day_night"])
+        self.assertEqual(t_matrix["Factory"]["pvp"]["day"], "50%")
+        self.assertEqual(t_matrix["Factory"]["pvp"]["night"], "75%")
+        self.assertEqual(t_matrix["Factory"]["seasonal"]["day"], "35%")
+        self.assertEqual(t_matrix["Factory"]["seasonal"]["night"], "50%")
+        self.assertFalse(t_matrix["Interchange"]["pvp"]["varies_day_night"])
 
 
 if __name__ == "__main__":

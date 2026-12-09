@@ -1,13 +1,18 @@
 @echo off
-title Iniciando TTC (Tactical Tarkov Companion)...
+title Iniciando TarkovScope...
 cd /d "%~dp0"
-if exist "C:\Users\INFORMES1\AppData\Local\Python\pythoncore-3.14-64\python.exe" (
-    "C:\Users\INFORMES1\AppData\Local\Python\pythoncore-3.14-64\python.exe" TarkovScope.py
+if exist "%LOCALAPPDATA%\Python\pythoncore-3.14-64\python.exe" (
+    "%LOCALAPPDATA%\Python\pythoncore-3.14-64\python.exe" TarkovScope.py
 ) else (
-    python TarkovScope.py
+    where py >nul 2>&1
+    if not errorlevel 1 (
+        py TarkovScope.py
+    ) else (
+        python TarkovScope.py
+    )
 )
 if errorlevel 1 (
     echo.
-    echo Hubo un error al iniciar TTC (Tactical Tarkov Companion).
+    echo Hubo un error al iniciar TarkovScope.
     pause
 )

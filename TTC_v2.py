@@ -9,6 +9,7 @@ import functools
 import http.server
 import logging
 import mimetypes
+mimetypes.add_type("image/webp", ".webp")
 import os
 import socketserver
 import sys
@@ -140,13 +141,13 @@ def main() -> None:
     api = TTCWebAPI(on_toggle_topmost=_set_topmost)
 
     window = webview.create_window(
-        title=f"TTC v{APP_VERSION} Next-Gen — Tactical Tarkov Companion",
+        title=f"TTC — Tactical Tarkov Companion v{APP_VERSION}",
         url=url,
         js_api=api,
         width=1440,
         height=900,
         min_size=(1160, 740),
-        background_color="#090C12",
+        background_color="#101210",
     )
     window_holder[0] = window
     window_visible = [True]

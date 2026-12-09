@@ -33,7 +33,8 @@ def load_boss_spawn_map_image(
     boss: Dict[str, Any],
     map_name: str,
     target_size: Tuple[int, int] = (740, 450),
-    high_res: bool = False
+    high_res: bool = False,
+    force_regen: bool = False,
 ) -> Image.Image:
     """
     Retorna el plano 2D del mapa con las zonas de spawn del Boss dibujadas tácticamente.
@@ -42,13 +43,13 @@ def load_boss_spawn_map_image(
     boss_id = boss.get("id", "boss")
     thumb_path, hd_path = get_boss_spawn_map_paths(boss_id, map_name, target_size)
 
-    if high_res and os.path.exists(hd_path):
+    if not force_regen and high_res and os.path.exists(hd_path):
         try:
             return Image.open(hd_path).convert("RGBA")
         except Exception:
             pass
 
-    if not high_res and os.path.exists(thumb_path):
+    if not force_regen and not high_res and os.path.exists(thumb_path):
         try:
             return Image.open(thumb_path).convert("RGBA")
         except Exception:

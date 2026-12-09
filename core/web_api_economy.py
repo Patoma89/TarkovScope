@@ -5,7 +5,13 @@ Contenedores/Rigs, Medicina/45 Provisiones/14 Efectos de Salud, PMC Systems (35 
 Scav Karma, BTR/Transits, Prestige 1-6, 32 Logros, 24 Prendas), Lore y Perfil JSON.
 Módulo de lógica pura (sin Tkinter ni pywebview).
 """
+import json
+import os
+import re
 from typing import Any, Dict, List
+
+from core.config import CACHE_DIR, READONLY_CACHE_DIR, resolve_cache_read_path
+from core.weapons_data import KAPPA_COLLECTOR_ITEMS
 
 from core.barters_data import (
     BARTERS_CATALOG,
@@ -51,10 +57,46 @@ from core.user_data import (
 class WebAPIEconomyMixin:
     """Endpoints de Hideout, FiR, Barters, Contenedores, Medicina, PMC y Lore."""
 
+    @staticmethod
+    def _norm_key(text: str) -> str:
+        return re.sub(r"[^a-z0-9]", "", str(text or "").lower())
+
+    @classmethod
+    def _build_item_icon_lookup(cls) -> Dict[str, str]:
+        lookup: Dict[str, str] = {}
+        for it in KAPPA_COLLECTOR_ITEMS:
+            nk = cls._norm_key(it.get("name", ""))
+            img_k = str(it.get("image_key", "")).lower()
+            if nk and img_k:
+                lookup[nk] = f"/cache/gear/{img_k}.png"
+        for b in BARTERS_CATALOG:
+            ck = str(b.get("cache_key", "")).lower()
+            nk = cls._norm_key(re.sub(r"\s*\([^)]*\)$", "", str(b.get("reward", ""))))
+            if nk and ck and nk not in lookup:
+                lookup[nk] = f"/cache/gear/{ck}.png"
+        for c in HIDEOUT_CRAFTS_DATA:
+            ik = str(c.get("icon_key", "")).lower()
+            nk = cls._norm_key(re.sub(r"\s*\([^)]*\)$", "", str(c.get("output", ""))))
+            if nk and ik and nk not in lookup:
+                lookup[nk] = f"/cache/gear/{ik}.png"
+        for base_dir in (CACHE_DIR, READONLY_CACHE_DIR):
+            gdir = os.path.join(base_dir, "gear")
+            if not os.path.isdir(gdir):
+                continue
+            for fn in os.listdir(gdir):
+                if not fn.endswith(".png"):
+                    continue
+                stem = re.sub(r"^(rew|kappa|craft|prov|case|sec)_", "", fn[:-4])
+                nk = cls._norm_key(stem)
+                if nk and nk not in lookup:
+                    lookup[nk] = f"/cache/gear/{fn}"
+        return lookup
+
     # --- HIDEOUT, FIR, CRAFTEOS, BARTERS & CULTIST ---
 
     def get_hideout_and_flea_data(self) -> Dict[str, Any]:
         ds = self._ds()
+        icon_lookup = self._build_item_icon_lookup()
         modules = []
         for mod in ds.get_hideout_modules(progression_mode="ALL"):
             m = dict(mod)
@@ -64,15 +106,52 @@ class WebAPIEconomyMixin:
             m["icon_url"] = f"/cache/gear/{ik}.png" if ik else ""
             modules.append(m)
 
+        items_man: Dict[str, str] = {}
+        imp = resolve_cache_read_path("items", "manifest.json", min_bytes=2)
+        if imp and os.path.isfile(imp):
+            try:
+                with open(imp, "r", encoding="utf-8") as fh:
+                    raw = json.load(fh)
+                if isinstance(raw, dict):
+                    items_man = raw
+            except Exception:
+                items_man = {}
+
+        def _is_valid_fir_item(name: str) -> bool:
+            low = (name or "").strip().lower()
+            if len(low) < 2:
+                return False
+            bad_prefixes = (
+                "a way ", "and mark ", "and hand over ", "any 3", "any 5",
+                "any evidence", "any info", "any item", "any russian", "any pmc",
+                "any boss", "survive ", "eliminate ", "locate ",
+            )
+            if low.startswith(bad_prefixes):
+                return False
+            if len(low) > 58 and any(sep in low for sep in (" inside ", " about ", " with an ")):
+                return False
+            return True
+
         fir_agg: Dict[str, Dict[str, Any]] = {}
         for row in ds._fir_items:
             name = row.get("item_name", "")
-            if not name:
+            if not _is_valid_fir_item(name):
                 continue
+            nk = self._norm_key(name)
+            fn = items_man.get(nk)
+            icon_url = f"/cache/items/{fn}" if fn else icon_lookup.get(nk, "")
+            if not icon_url and nk:
+                for k, u in icon_lookup.items():
+                    if len(k) >= 5 and (k in nk or nk in k):
+                        icon_url = u
+                        break
+            if not icon_url:
+                icon_url = "/cache/items/_default_item.webp"
             entry = fir_agg.setdefault(name, {
                 "item_name": name,
                 "total_required": 0,
                 "collected": ds.get_stash_count(name),
+                "icon_url": icon_url,
                 "quests": [],
             })
             qty = int(row.get("count_required", 1) or 1)
@@ -96,6 +175,7 @@ class WebAPIEconomyMixin:
         return {
             "hideout": modules,
             "fir_items": sorted(fir_agg.values(), key=lambda x: x["item_name"].lower()),
+            "kappa_items": self.get_command_center_data().get("kappa_items", []),
             "crafts": crafts,
             "barters": barters,
             "cultist": {
@@ -178,10 +258,49 @@ class WebAPIEconomyMixin:
             p["icon_url"] = f"/cache/gear/{ik}.png" if ik else ""
             prestige.append(p)
 
+        manifest = {}
+        mpath = resolve_cache_read_path("achievements", "manifest.json", min_bytes=2)
+        if mpath and os.path.isfile(mpath):
+            try:
+                with open(mpath, "r", encoding="utf-8") as fh:
+                    manifest = json.load(fh)
+            except Exception:
+                manifest = {}
+
+        arena_kw = (
+            "teamfight", "blastgang", "lasthero", "shootout", "checkpoint",
+            "gladiator life", "round mvp", "tarkov arena", "arena",
+        )
+
+        def _is_arena_ach(ach: Dict[str, Any]) -> bool:
+            if ach.get("category") == "Maestría & Combate":
+                return True
+            blob = f"{ach.get('name', '')} {ach.get('condition_en', '')} {ach.get('condition_es', '')} {ach.get('tip_en', '')}".lower()
+            return any(k in blob for k in arena_kw)
+
         achievements = []
         for a in ACHIEVEMENTS_CATALOG:
+            if _is_arena_ach(a):
+                continue
             ac = dict(a)
             ac["unlocked"] = a["id"] in unlocked
+            raw_name = a.get("name", "")
+            stripped = re.sub(r"\([^)]*\)", "", raw_name)
+            nk = self._norm_key(raw_name)
+            nk_no = self._norm_key(stripped)
+            fn = manifest.get(a.get("id", "")) or manifest.get(nk) or manifest.get(nk_no)
+            if fn:
+                ac["icon_url"] = f"/cache/achievements/{fn}"
+            elif a.get("id") == "ach_prestige_1":
+                ac["icon_url"] = "/cache/gear/prestige_1.png"
+            else:
+                rar = str(a.get("rarity", "")).lower()
+                if "legend" in rar:
+                    ac["icon_url"] = "/cache/achievements/_default_legendary.png"
+                elif "rare" in rar or "raro" in rar:
+                    ac["icon_url"] = "/cache/achievements/_default_rare.png"
+                else:
+                    ac["icon_url"] = "/cache/achievements/_default_common.png"
             achievements.append(ac)
 
         clothing = []

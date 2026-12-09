@@ -1,11 +1,10 @@
 {
- "zoom": 3,
+ "zoom": 3.134925808339298,
  "origin_px": [
-  -63,
-  139
+  -69.13236828139016,
+  153.46155957762178
  ],
- "source": "tiles",
- "tiles": "64/80",
+ "source": "svg",
  "map": "interchange",
  "transform": [
   0.265,
@@ -14,7 +13,7 @@
   134.6
  ],
  "coordinateRotation": 180,
- "width": 2186,
- "height": 1841,
+ "width": 2400,
+ "height": 2021,
  "image": "interchange.jpg"
 }

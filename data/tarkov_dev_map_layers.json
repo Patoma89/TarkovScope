@@ -1,3109 +1,4289 @@
 {
- "factory": {
-  "image_url": "/cache/route_maps/factory.jpg",
-  "extracts": [
-   {
-    "name": "Gate M",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.9754,
-    "y": 0.6635
-   },
-   {
-    "name": "Cellars",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.7315,
-    "y": 0.0223
-   },
-   {
-    "name": "Gate 3",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.05,
-    "y": 0.1288
-   },
-   {
-    "name": "Gate 3",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.0316,
-    "y": 0.1308
-   },
-   {
-    "name": "Factory Secret Ark",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.7298,
-    "y": 0.2037
-   },
-   {
-    "name": "Gate O",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.01,
-    "y": 0.3739
-   },
-   {
-    "name": "Camera Bunker Door",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.2073,
-    "y": 0.6508
-   },
-   {
-    "name": "Gate 2",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.9164,
-    "y": 0.2257
-   },
-   {
-    "name": "Office Window",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.2089,
-    "y": 0.4155
-   },
-   {
-    "name": "Gate 0",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.0878,
-    "y": 0.9872
-   }
-  ],
-  "boss_pins": [
-   {
-    "boss": "Tagilla",
-    "zone": "Planta Principal / Silos / Túneles",
-    "chance": "50%",
-    "x": 0.505,
-    "y": 0.455
-   },
-   {
-    "boss": "Cultists",
-    "zone": "Planta Nocturna (Noche)",
-    "chance": "15%",
-    "x": 0.605,
-    "y": 0.345
-   }
-  ],
-  "locks": [
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.8792,
-    "y": 0.6744
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.7333,
-    "y": 0.0718
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2345,
-    "y": 0.3363
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.1773,
-    "y": 0.6839
-   }
-  ]
- },
- "customs": {
-  "image_url": "/cache/route_maps/customs.jpg",
-  "extracts": [
-   {
-    "name": "Gasstation",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.3621,
-    "y": 0.2433
-   },
-   {
-    "name": "Rail Milbase",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.1955,
-    "y": 0.9713
-   },
-   {
-    "name": "Crossroads",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.9664,
-    "y": 0.406
-   },
-   {
-    "name": "Admin",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.0314,
-    "y": 0.463
-   },
-   {
-    "name": "Old Road Gate",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.4825,
-    "y": 0.9577
-   },
-   {
-    "name": "RUAF Roadblock",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.6618,
-    "y": 0.3104
-   },
-   {
-    "name": "RUAF Roadblock",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.6611,
-    "y": 0.3098
-   },
-   {
-    "name": "Sniper Roadblock",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.6382,
-    "y": 0.7966
-   },
-   {
-    "name": "Factory Shacks",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.4602,
-    "y": 0.5707
-   },
-   {
-    "name": "Crossroads",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.9663,
-    "y": 0.4062
-   },
-   {
-    "name": "Warehouse 4",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.3332,
-    "y": 0.5172
-   },
-   {
-    "name": "Smuggler's Boat",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.5524,
-    "y": 0.4845
-   },
-   {
-    "name": "Extracción con bengala",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.5209,
-    "y": 0.01
-   },
-   {
-    "name": "Rail Milbase",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.1955,
-    "y": 0.9713
-   },
-   {
-    "name": "Rail Port",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.7915,
-    "y": 0.6504
-   },
-   {
-    "name": "Medgate",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.5941,
-    "y": 0.2442
-   },
-   {
-    "name": "ZB-1013",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.4645,
-    "y": 0.2835
-   },
-   {
-    "name": "ZB-1011",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.0718,
-    "y": 0.3323
-   },
-   {
-    "name": "Rail Tarkov",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.7955,
-    "y": 0.1648
-   },
-   {
-    "name": "Milbase Cp",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.0499,
-    "y": 0.7977
-   },
-   {
-    "name": "Trailer Park",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.9475,
-    "y": 0.1365
-   },
-   {
-    "name": "Dorms V-Ex",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.4831,
-    "y": 0.9563
-   },
-   {
-    "name": "Old Gas Station",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.3624,
-    "y": 0.2448
-   },
-   {
-    "name": "Beyond Fuel Tank",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.1485,
-    "y": 0.9326
-   },
-   {
-    "name": "ZB-1011",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.068,
-    "y": 0.3301
-   },
-   {
-    "name": "Secret Voron Boat",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.691,
-    "y": 0.79
-   },
-   {
-    "name": "Trailerpark",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.9472,
-    "y": 0.139
-   },
-   {
-    "name": "Secret Voron Bunker",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.2203,
-    "y": 0.3585
-   }
-  ],
-  "boss_pins": [
-   {
-    "boss": "Reshala",
-    "zone": "Dorms (2F & 3F)",
-    "chance": "60%",
-    "x": 0.46,
-    "y": 0.855
-   },
-   {
-    "boss": "Reshala",
-    "zone": "New Gas Station",
-    "chance": "60%",
-    "x": 0.27,
-    "y": 0.615
-   },
-   {
-    "boss": "Reshala",
-    "zone": "Stronghold (ZB-013)",
-    "chance": "60%",
-    "x": 0.47,
-    "y": 0.34
-   },
-   {
-    "boss": "The Goons",
-    "zone": "Stronghold (Fortress)",
-    "chance": "20%",
-    "x": 0.49,
-    "y": 0.365
-   },
-   {
-    "boss": "Cultists",
-    "zone": "Stronghold (Noche)",
-    "chance": "30%",
-    "x": 0.45,
-    "y": 0.365
-   }
-  ],
-  "locks": [
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.1126,
-    "y": 0.5722
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2643,
-    "y": 0.6301
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2639,
-    "y": 0.6355
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4368,
-    "y": 0.8193
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4394,
-    "y": 0.8137
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4364,
-    "y": 0.8575
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4341,
-    "y": 0.858
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4848,
-    "y": 0.8857
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4865,
-    "y": 0.8925
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4835,
-    "y": 0.9021
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4703,
-    "y": 0.8852
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4878,
-    "y": 0.8406
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4892,
-    "y": 0.8539
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.486,
-    "y": 0.8684
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4859,
-    "y": 0.9021
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5572,
-    "y": 0.5545
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4593,
-    "y": 0.8865
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.904,
-    "y": 0.3188
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.8442,
-    "y": 0.3626
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.834,
-    "y": 0.1837
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.887,
-    "y": 0.157
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3197,
-    "y": 0.5379
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3067,
-    "y": 0.4726
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.121,
-    "y": 0.4712
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.1266,
-    "y": 0.4564
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5626,
-    "y": 0.4573
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4665,
-    "y": 0.2962
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.463,
-    "y": 0.5862
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5714,
-    "y": 0.3679
-   }
-  ]
- },
- "woods": {
-  "image_url": "/cache/route_maps/woods.jpg",
-  "extracts": [
-   {
-    "name": "ZB-016",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.7358,
-    "y": 0.6822
-   },
-   {
-    "name": "UN Roadblock",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.8396,
-    "y": 0.8856
-   },
-   {
-    "name": "Old Station",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.8273,
-    "y": 0.784
-   },
-   {
-    "name": "Scav House",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.1655,
-    "y": 0.8525
-   },
-   {
-    "name": "West Border",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.8212,
-    "y": 0.648
-   },
-   {
-    "name": "Mountain Stash",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.6088,
-    "y": 0.5166
-   },
-   {
-    "name": "Wood Sniper Exit",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.0516,
-    "y": 0.6112
-   },
-   {
-    "name": "Outskirts",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.2114,
-    "y": 0.9384
-   },
-   {
-    "name": "UN Roadblock",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.8402,
-    "y": 0.8854
-   },
-   {
-    "name": "East Gate",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.3028,
-    "y": 0.1537
-   },
-   {
-    "name": "RUAF Roadblock",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.5604,
-    "y": 0.9854
-   },
-   {
-    "name": "Outskirts",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.2127,
-    "y": 0.9395
-   },
-   {
-    "name": "RUAF Gate",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.5606,
-    "y": 0.99
-   },
-   {
-    "name": "ZB-014",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.1416,
-    "y": 0.7164
-   },
-   {
-    "name": "Dead Man's Place",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.3204,
-    "y": 0.8651
-   },
-   {
-    "name": "Factory Gate",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.3932,
-    "y": 0.0518
-   },
-   {
-    "name": "The Boat",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.3339,
-    "y": 0.8332
-   },
-   {
-    "name": "Woods Secret Minefield",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.9782,
-    "y": 0.7694
-   },
-   {
-    "name": "Northern UN Roadblock",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.8553,
-    "y": 0.6246
-   },
-   {
-    "name": "South V-Ex",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.8041,
-    "y": 0.3024
-   }
-  ],
-  "boss_pins": [
-   {
-    "boss": "Shturman",
-    "zone": "Sawmill (Aserradero)",
-    "chance": "60%",
-    "x": 0.445,
-    "y": 0.655
-   },
-   {
-    "boss": "The Goons",
-    "zone": "Scav Bunker / Radio Tower",
-    "chance": "20%",
-    "x": 0.345,
-    "y": 0.135
-   },
-   {
-    "boss": "Cultists",
-    "zone": "Marked Circle (Noche)",
-    "chance": "30%",
-    "x": 0.31,
-    "y": 0.55
-   },
-   {
-    "boss": "Cultists",
-    "zone": "Sunken Village (Noche)",
-    "chance": "30%",
-    "x": 0.455,
-    "y": 0.185
-   }
-  ],
-  "locks": [
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.8239,
-    "y": 0.3876
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.1407,
-    "y": 0.7224
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.927,
-    "y": 0.8112
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.9248,
-    "y": 0.809
-   }
-  ]
- },
- "lighthouse": {
-  "image_url": "/cache/route_maps/lighthouse.jpg",
-  "extracts": [
-   {
-    "name": "Armored Train",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.4801,
-    "y": 0.0746
-   },
-   {
-    "name": "Southern Road",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.7652,
-    "y": 0.8233
-   },
-   {
-    "name": "Scav Coastal South",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.7515,
-    "y": 0.8234
-   },
-   {
-    "name": "Shorl Free",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.8299,
-    "y": 0.5088
-   },
-   {
-    "name": "Alpinist Light",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.6639,
-    "y": 0.5418
-   },
-   {
-    "name": "Lighthouse Secret Minefield",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.8421,
-    "y": 0.2059
-   },
-   {
-    "name": "Northern Checkpoint",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.3778,
-    "y": 0.01
-   },
-   {
-    "name": "Scav Underboat Hideout",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.3604,
-    "y": 0.7457
-   },
-   {
-    "name": "Scav Hideout At The Grotto",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.3155,
-    "y": 0.2972
-   },
-   {
-    "name": "Scav Industrial Zone",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.63,
-    "y": 0.1183
-   },
-   {
-    "name": "Side Tunnel (Co-op)",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.5505,
-    "y": 0.7638
-   },
-   {
-    "name": "Path to Shoreline",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.8299,
-    "y": 0.5088
-   }
-  ],
-  "boss_pins": [
-   {
-    "boss": "Zryachiy",
-    "zone": "Lighthouse Island (Faro)",
-    "chance": "100%",
-    "x": 0.13,
-    "y": 0.855
-   },
-   {
-    "boss": "The Goons",
-    "zone": "Water Treatment Plant",
-    "chance": "20%",
-    "x": 0.55,
-    "y": 0.22
-   },
-   {
-    "boss": "The Goons",
-    "zone": "Upper Chalet",
-    "chance": "20%",
-    "x": 0.565,
-    "y": 0.535
-   }
-  ],
-  "locks": [
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5413,
-    "y": 0.4092
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.171,
-    "y": 0.8805
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.1759,
-    "y": 0.862
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4069,
-    "y": 0.2581
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4,
-    "y": 0.5032
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4845,
-    "y": 0.4818
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6646,
-    "y": 0.3262
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5676,
-    "y": 0.3226
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5703,
-    "y": 0.4155
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2915,
-    "y": 0.8821
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4653,
-    "y": 0.5277
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4798,
-    "y": 0.4272
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4507,
-    "y": 0.0644
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.1508,
-    "y": 0.8981
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5628,
-    "y": 0.5266
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5628,
-    "y": 0.5459
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.59,
-    "y": 0.5709
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6038,
-    "y": 0.5035
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5572,
-    "y": 0.4105
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6247,
-    "y": 0.438
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.455,
-    "y": 0.21
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6001,
-    "y": 0.1518
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6526,
-    "y": 0.1996
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4413,
-    "y": 0.258
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6452,
-    "y": 0.2906
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5338,
-    "y": 0.2039
-   }
-  ]
- },
- "shoreline": {
-  "image_url": "/cache/route_maps/shoreline.jpg",
-  "extracts": [
-   {
-    "name": "RedRebel Alp",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.4604,
-    "y": 0.0519
-   },
-   {
-    "name": "Adm Basement",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.4877,
-    "y": 0.2571
-   },
-   {
-    "name": "Tunnel",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.082,
-    "y": 0.7108
-   },
-   {
-    "name": "Rock Passage",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.4518,
-    "y": 0.0553
-   },
-   {
-    "name": "Lighthouse",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.6166,
-    "y": 0.9508
-   },
-   {
-    "name": "Smuggler's Path (Co-op)",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.7904,
-    "y": 0.1552
-   },
-   {
-    "name": "Svetliy Dead End",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.0276,
-    "y": 0.5186
-   },
-   {
-    "name": "Path to Lighthouse",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.0355,
-    "y": 0.1556
-   },
-   {
-    "name": "Wrecked Road",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.0883,
-    "y": 0.7237
-   },
-   {
-    "name": "CCP Temporary",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.8714,
-    "y": 0.8633
-   },
-   {
-    "name": "Scav Road To Customs",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.8735,
-    "y": 0.4024
-   },
-   {
-    "name": "RWing Gym Entrance",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.5134,
-    "y": 0.3044
-   },
-   {
-    "name": "Road To Customs",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.8735,
-    "y": 0.4024
-   },
-   {
-    "name": "Railway Bridge",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.9798,
-    "y": 0.6899
-   },
-   {
-    "name": "Ruined House Fence",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.017,
-    "y": 0.3373
-   },
-   {
-    "name": "Pier Boat",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.5383,
-    "y": 0.9478
-   },
-   {
-    "name": "Shoreline Secret Heartbeat",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.5736,
-    "y": 0.0288
-   },
-   {
-    "name": "Shorl V-Ex",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.6711,
-    "y": 0.0357
-   },
-   {
-    "name": "Cliff Descent",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.4487,
-    "y": 0.0536
-   }
-  ],
-  "boss_pins": [
-   {
-    "boss": "Sanitar",
-    "zone": "Health Resort (West Wing)",
-    "chance": "60%",
-    "x": 0.445,
-    "y": 0.315
-   },
-   {
-    "boss": "Sanitar",
-    "zone": "Health Resort (East Wing)",
-    "chance": "60%",
-    "x": 0.53,
-    "y": 0.315
-   },
-   {
-    "boss": "Sanitar",
-    "zone": "Cottages (Villas)",
-    "chance": "60%",
-    "x": 0.24,
-    "y": 0.485
-   },
-   {
-    "boss": "Sanitar",
-    "zone": "Pier",
-    "chance": "60%",
-    "x": 0.535,
-    "y": 0.895
-   },
-   {
-    "boss": "The Goons",
-    "zone": "Weather Station",
-    "chance": "20%",
-    "x": 0.64,
-    "y": 0.645
-   },
-   {
-    "boss": "Cultists",
-    "zone": "Health Resort (Noche)",
-    "chance": "25%",
-    "x": 0.485,
-    "y": 0.285
-   },
-   {
-    "boss": "Cultists",
-    "zone": "Spine / Swamp (Noche)",
-    "chance": "25%",
-    "x": 0.22,
-    "y": 0.37
-   }
-  ],
-  "locks": [
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2223,
-    "y": 0.5315
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4643,
-    "y": 0.5818
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4768,
-    "y": 0.5926
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2574,
-    "y": 0.5014
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4645,
-    "y": 0.5894
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.7132,
-    "y": 0.8654
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5304,
-    "y": 0.3246
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4443,
-    "y": 0.3193
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5369,
-    "y": 0.3246
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.424,
-    "y": 0.3193
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5062,
-    "y": 0.3121
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4702,
-    "y": 0.3121
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4145,
-    "y": 0.3246
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4291,
-    "y": 0.3202
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5175,
-    "y": 0.3232
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5486,
-    "y": 0.3202
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4621,
-    "y": 0.3121
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5036,
-    "y": 0.3121
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4494,
-    "y": 0.3246
-   }
-  ]
- },
- "reserve": {
-  "image_url": "/cache/route_maps/reserve.jpg",
-  "extracts": [
-   {
-    "name": "Armored Train",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.2505,
-    "y": 0.2733
-   },
-   {
-    "name": "Exit2",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.5478,
-    "y": 0.2103
-   },
-   {
-    "name": "Reserve Secret Minefield",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.4266,
-    "y": 0.1331
-   },
-   {
-    "name": "Exit1",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.9296,
-    "y": 0.6358
-   },
-   {
-    "name": "Cliff Descent",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.5038,
-    "y": 0.9334
-   },
-   {
-    "name": "Sewer Manhole",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.4204,
-    "y": 0.6877
-   },
-   {
-    "name": "D-2",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.6933,
-    "y": 0.866
-   },
-   {
-    "name": "Exit4",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.3836,
-    "y": 0.7954
-   },
-   {
-    "name": "Bunker Hermetic Door",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.3837,
-    "y": 0.1909
-   },
-   {
-    "name": "Scav Lands (Co-op)",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.7041,
-    "y": 0.2801
-   },
-   {
-    "name": "Exit3",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.2844,
-    "y": 0.3215
-   }
-  ],
-  "boss_pins": [
-   {
-    "boss": "Glukhar",
-    "zone": "Train Station",
-    "chance": "60%",
-    "x": 0.21,
-    "y": 0.265
-   },
-   {
-    "boss": "Glukhar",
-    "zone": "K-Buildings",
-    "chance": "60%",
-    "x": 0.425,
-    "y": 0.345
-   },
-   {
-    "boss": "Glukhar",
-    "zone": "White Knight",
-    "chance": "60%",
-    "x": 0.35,
-    "y": 0.51
-   },
-   {
-    "boss": "Glukhar",
-    "zone": "Black Knight",
-    "chance": "60%",
-    "x": 0.46,
-    "y": 0.53
-   },
-   {
-    "boss": "Glukhar",
-    "zone": "White Pawn (Barracks)",
-    "chance": "60%",
-    "x": 0.725,
-    "y": 0.52
-   },
-   {
-    "boss": "Glukhar",
-    "zone": "Black Pawn (Barracks)",
-    "chance": "60%",
-    "x": 0.765,
-    "y": 0.64
-   },
-   {
-    "boss": "Glukhar",
-    "zone": "Black Bishop (School)",
-    "chance": "60%",
-    "x": 0.68,
-    "y": 0.72
-   },
-   {
-    "boss": "Glukhar",
-    "zone": "Bunker Subterráneo",
-    "chance": "60%",
-    "x": 0.56,
-    "y": 0.565
-   }
-  ],
-  "locks": [
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.7132,
-    "y": 0.5155
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.7155,
-    "y": 0.5216
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4157,
-    "y": 0.3331
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4025,
-    "y": 0.3745
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3517,
-    "y": 0.3142
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4234,
-    "y": 0.2883
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3682,
-    "y": 0.272
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3472,
-    "y": 0.3582
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.7548,
-    "y": 0.6811
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6956,
-    "y": 0.727
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.763,
-    "y": 0.6678
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.7756,
-    "y": 0.6087
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.7715,
-    "y": 0.6096
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5895,
-    "y": 0.4812
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6211,
-    "y": 0.4906
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3181,
-    "y": 0.6267
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5565,
-    "y": 0.8691
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.563,
-    "y": 0.8649
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.1595,
-    "y": 0.1667
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.1681,
-    "y": 0.1271
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4925,
-    "y": 0.871
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5068,
-    "y": 0.8816
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4894,
-    "y": 0.8846
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5944,
-    "y": 0.604
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6038,
-    "y": 0.5872
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5751,
-    "y": 0.5821
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4743,
-    "y": 0.5129
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4697,
-    "y": 0.5317
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3404,
-    "y": 0.4766
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6912,
-    "y": 0.597
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6564,
-    "y": 0.5763
-   }
-  ]
- },
- "interchange": {
-  "image_url": "/cache/route_maps/interchange.jpg",
-  "extracts": [
-   {
-    "name": "Railway",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.1197,
-    "y": 0.01
-   },
-   {
-    "name": "Saferoom Exfil",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.6263,
-    "y": 0.5601
-   },
-   {
-    "name": "Railway Exfil",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.1195,
-    "y": 0.01
-   },
-   {
-    "name": "Emercom Checkpoint",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.8918,
-    "y": 0.8166
-   },
-   {
-    "name": "Scav Camp (Co-op)",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.6745,
-    "y": 0.4252
-   },
-   {
-    "name": "Sniper",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.01,
-    "y": 0.5915
-   },
-   {
-    "name": "Emercom",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.8918,
-    "y": 0.8166
-   },
-   {
-    "name": "Power Station V-Ex",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.8737,
-    "y": 0.0859
-   },
-   {
-    "name": "Hole in the Fence",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.7932,
-    "y": 0.4668
-   }
-  ],
-  "boss_pins": [
-   {
-    "boss": "Killa",
-    "zone": "IDEA (Interior Norte)",
-    "chance": "60%",
-    "x": 0.56,
-    "y": 0.22
-   },
-   {
-    "boss": "Killa",
-    "zone": "Centro Mall / KIBA / Brutal",
-    "chance": "60%",
-    "x": 0.555,
-    "y": 0.45
-   },
-   {
-    "boss": "Killa",
-    "zone": "Goshan (Interior Este)",
-    "chance": "60%",
-    "x": 0.735,
-    "y": 0.44
-   },
-   {
-    "boss": "Killa",
-    "zone": "OLI (Interior Sur)",
-    "chance": "60%",
-    "x": 0.565,
-    "y": 0.645
-   },
-   {
-    "boss": "Tagilla",
-    "zone": "Parking Subterráneo (Centro)",
-    "chance": "75%",
-    "x": 0.525,
-    "y": 0.485
-   },
-   {
-    "boss": "Tagilla",
-    "zone": "Parking Subterráneo (Norte)",
-    "chance": "75%",
-    "x": 0.525,
-    "y": 0.34
-   }
-  ],
-  "locks": [
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.7777,
-    "y": 0.1002
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.7963,
-    "y": 0.1969
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.7737,
-    "y": 0.1084
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5135,
-    "y": 0.2152
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4993,
-    "y": 0.6426
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6797,
-    "y": 0.6021
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4974,
-    "y": 0.6299
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5469,
-    "y": 0.3847
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5566,
-    "y": 0.3794
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5734,
-    "y": 0.3858
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5891,
-    "y": 0.4706
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6303,
-    "y": 0.5622
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.444,
-    "y": 0.8126
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5145,
-    "y": 0.5565
-   }
-  ]
- },
- "streetsoftarkov": {
-  "image_url": "/cache/route_maps/streetsoftarkov.jpg",
-  "extracts": [
-   {
-    "name": "E5",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.1772,
-    "y": 0.6865
-   },
-   {
-    "name": "E4",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.017,
-    "y": 0.8476
-   },
-   {
-    "name": "E3",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.9426,
-    "y": 0.7737
-   },
-   {
-    "name": "Scav E7",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.3618,
-    "y": 0.1618
-   },
-   {
-    "name": "Scav E2",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.9486,
-    "y": 0.6515
-   },
-   {
-    "name": "Exit E10 Coop",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.7251,
-    "y": 0.4352
-   },
-   {
-    "name": "Scav E8",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.8073,
-    "y": 0.3499
-   },
-   {
-    "name": "E1",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.6098,
-    "y": 0.2695
-   },
-   {
-    "name": "E9 Sniper",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.9725,
-    "y": 0.4089
-   },
-   {
-    "name": "Scav E5",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.1052,
-    "y": 0.4156
-   },
-   {
-    "name": "E8 Yard",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.7852,
-    "y": 0.9615
-   },
-   {
-    "name": "Scav E3",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.7415,
-    "y": 0.8693
-   },
-   {
-    "name": "E7",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.1822,
-    "y": 0.2298
-   },
-   {
-    "name": "Streets Secret Onyx",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.4096,
-    "y": 0.4172
-   },
-   {
-    "name": "E2",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.9785,
-    "y": 0.6221
-   },
-   {
-    "name": "E6",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.1852,
-    "y": 0.4562
-   },
-   {
-    "name": "E7 Car",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.5393,
-    "y": 0.9144
-   },
-   {
-    "name": "Scav E4",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.0778,
-    "y": 0.7744
-   },
-   {
-    "name": "Scav E6",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.9486,
-    "y": 0.6515
-   }
-  ],
-  "boss_pins": [
-   {
-    "boss": "Kaban",
-    "zone": "LexOs Car Dealership",
-    "chance": "60%",
-    "x": 0.445,
-    "y": 0.715
-   },
-   {
-    "boss": "Kollontay",
-    "zone": "Klimov Shopping Mall",
-    "chance": "60%",
-    "x": 0.21,
-    "y": 0.815
-   },
-   {
-    "boss": "Kollontay",
-    "zone": "MVD Academy",
-    "chance": "60%",
-    "x": 0.725,
-    "y": 0.68
-   }
-  ],
-  "locks": [
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6468,
-    "y": 0.4284
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.8808,
-    "y": 0.7141
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.757,
-    "y": 0.6867
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.8447,
-    "y": 0.6339
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.8144,
-    "y": 0.6349
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.7524,
-    "y": 0.8303
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.7842,
-    "y": 0.8587
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3181,
-    "y": 0.632
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3261,
-    "y": 0.632
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3559,
-    "y": 0.6283
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4535,
-    "y": 0.5354
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4604,
-    "y": 0.5393
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4246,
-    "y": 0.6367
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3627,
-    "y": 0.513
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3678,
-    "y": 0.5132
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4028,
-    "y": 0.5242
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3296,
-    "y": 0.5301
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2286,
-    "y": 0.7279
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4248,
-    "y": 0.7324
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4304,
-    "y": 0.7207
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3977,
-    "y": 0.7153
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3718,
-    "y": 0.7593
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4444,
-    "y": 0.7589
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.0834,
-    "y": 0.8149
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.1742,
-    "y": 0.8411
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.1636,
-    "y": 0.8411
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.0803,
-    "y": 0.8207
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.0904,
-    "y": 0.8253
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.1576,
-    "y": 0.8477
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.1857,
-    "y": 0.8485
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3367,
-    "y": 0.7084
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2145,
-    "y": 0.9114
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2167,
-    "y": 0.9169
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4968,
-    "y": 0.4847
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4975,
-    "y": 0.4887
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6483,
-    "y": 0.4214
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6642,
-    "y": 0.421
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6176,
-    "y": 0.4341
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.631,
-    "y": 0.1806
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5818,
-    "y": 0.2833
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5682,
-    "y": 0.2791
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2949,
-    "y": 0.313
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3585,
-    "y": 0.3275
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3167,
-    "y": 0.3269
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3342,
-    "y": 0.3144
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.435,
-    "y": 0.26
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4582,
-    "y": 0.2849
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2269,
-    "y": 0.6317
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.1596,
-    "y": 0.4389
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2409,
-    "y": 0.4521
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.1908,
-    "y": 0.5269
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2288,
-    "y": 0.4785
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.951,
-    "y": 0.5158
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.6391,
-    "y": 0.9133
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2471,
-    "y": 0.5544
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2617,
-    "y": 0.5563
-   }
-  ]
- },
- "lab": {
-  "image_url": "/cache/route_maps/lab.jpg",
-  "extracts": [
-   {
-    "name": "Hangar Gate",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.9088,
-    "y": 0.5628
-   },
-   {
-    "name": "Medical Block Elevator",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.4683,
-    "y": 0.8437
-   },
-   {
-    "name": "Ventilation Shaft",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.2825,
-    "y": 0.6855
-   },
-   {
-    "name": "Cargo Elevator",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.2412,
-    "y": 0.8461
-   },
-   {
-    "name": "Main Elevator",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.501,
-    "y": 0.0212
-   },
-   {
-    "name": "Parking Gate",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.068,
-    "y": 0.2685
-   },
-   {
-    "name": "Sewage Conduit",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.77,
-    "y": 0.7926
-   }
-  ],
-  "boss_pins": [],
-  "locks": [
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.45,
-    "y": 0.5881
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4892,
-    "y": 0.5881
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5869,
-    "y": 0.5176
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5592,
-    "y": 0.5074
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4934,
-    "y": 0.7301
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5291,
-    "y": 0.175
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3681,
-    "y": 0.088
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4827,
-    "y": 0.7569
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3669,
-    "y": 0.124
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5426,
-    "y": 0.1442
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4579,
-    "y": 0.7298
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3539,
-    "y": 0.3591
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4476,
-    "y": 0.7641
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.2484,
-    "y": 0.7909
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5626,
-    "y": 0.1211
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.1321,
-    "y": 0.8194
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4518,
-    "y": 0.7443
-   }
-  ]
- },
- "groundzero": {
-  "image_url": "/cache/route_maps/groundzero.jpg",
-  "extracts": [
-   {
-    "name": "Nakatani Basement Stairs",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.7616,
-    "y": 0.9406
-   },
-   {
-    "name": "Scav Checkpoint (Co-op)",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.6429,
-    "y": 0.0915
-   },
-   {
-    "name": "Groundzero Secret Adaptation",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.1675,
-    "y": 0.5276
-   },
-   {
-    "name": "Exit E10 Coop",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.99,
-    "y": 0.3888
-   },
-   {
-    "name": "Sniper Exit",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.0888,
-    "y": 0.1756
-   },
-   {
-    "name": "UN Roadblock",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.99,
-    "y": 0.8447
-   },
-   {
-    "name": "Unity Free Exit",
-    "faction": "PMC / Scav",
-    "is_pmc": true,
-    "is_scav": true,
-    "req": "Co-op / Compartido (tarkov.dev)",
-    "x": 0.28,
-    "y": 0.0548
-   },
-   {
-    "name": "East Gate",
-    "faction": "Scav",
-    "is_pmc": false,
-    "is_scav": true,
-    "req": "Extracción Scav (tarkov.dev)",
-    "x": 0.0824,
-    "y": 0.01
-   },
-   {
-    "name": "Police Cordon V-Ex",
-    "faction": "PMC",
-    "is_pmc": true,
-    "is_scav": false,
-    "req": "Extracción PMC (tarkov.dev)",
-    "x": 0.7714,
-    "y": 0.4898
-   }
-  ],
-  "boss_pins": [
-   {
-    "boss": "Kollontay",
-    "zone": "TerraGroup / Empire (21+)",
-    "chance": "30%",
-    "x": 0.5,
-    "y": 0.48
-   },
-   {
-    "boss": "Cultists",
-    "zone": "Centro Nocturno (21+)",
-    "chance": "15%",
-    "x": 0.53,
-    "y": 0.54
-   }
-  ],
-  "locks": [
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.408,
-    "y": 0.3581
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.4856,
-    "y": 0.5571
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.01,
-    "y": 0.3694
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.5481,
-    "y": 0.6076
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.3706,
-    "y": 0.5603
-   },
-   {
-    "name": "Puerta con Llave",
-    "type": "key",
-    "desc": "Puerta con llave (tarkov.dev)",
-    "x": 0.767,
-    "y": 0.3743
-   }
-  ]
- }
+  "factory": {
+    "image_url": "/cache/route_maps/factory.jpg",
+    "extracts": [
+      {
+        "name": "Med Tent Gate",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.9757,
+        "y": 0.6634
+      },
+      {
+        "name": "Cellars",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.7316,
+        "y": 0.0218
+      },
+      {
+        "name": "Gate 3",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.0495,
+        "y": 0.1284
+      },
+      {
+        "name": "Gate 3",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.0311,
+        "y": 0.1303
+      },
+      {
+        "name": "Smugglers' Passage",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Secreto (requiere código)",
+        "x": 0.73,
+        "y": 0.2033
+      },
+      {
+        "name": "Courtyard Gate",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.01,
+        "y": 0.3736
+      },
+      {
+        "name": "Camera Bunker Door",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.2069,
+        "y": 0.6507
+      },
+      {
+        "name": "Gate 2",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.9166,
+        "y": 0.2253
+      },
+      {
+        "name": "Office Window",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.2086,
+        "y": 0.4152
+      },
+      {
+        "name": "Gate 0",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.0874,
+        "y": 0.9872
+      }
+    ],
+    "boss_pins": [
+      {
+        "boss": "Tagilla",
+        "zone": "Planta Principal / Silos / Túneles",
+        "chance": "50%",
+        "x": 0.505,
+        "y": 0.455
+      },
+      {
+        "boss": "Cultists",
+        "zone": "Planta Nocturna (Noche)",
+        "chance": "15%",
+        "x": 0.605,
+        "y": 0.345
+      }
+    ],
+    "locks": [
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.2342,
+        "y": 0.336
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.7334,
+        "y": 0.0714
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.8794,
+        "y": 0.6742
+      },
+      {
+        "name": "TerraGroup storage room keycard",
+        "short_name": "Polikhim",
+        "label": "Polikhim",
+        "key_id": "66acd6702b17692df20144c0",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.177,
+        "y": 0.6837
+      }
+    ]
+  },
+  "customs": {
+    "image_url": "/cache/route_maps/customs.jpg",
+    "extracts": [
+      {
+        "name": "Old Gas Station",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.362,
+        "y": 0.2428
+      },
+      {
+        "name": "Railroad to Reserve",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.1953,
+        "y": 0.9715
+      },
+      {
+        "name": "Crossroads",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.9667,
+        "y": 0.4056
+      },
+      {
+        "name": "Administration Gate",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.0311,
+        "y": 0.4627
+      },
+      {
+        "name": "Old Road Gate",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.4825,
+        "y": 0.9579
+      },
+      {
+        "name": "RUAF Roadblock",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.6619,
+        "y": 0.3099
+      },
+      {
+        "name": "RUAF Roadblock",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.6612,
+        "y": 0.3093
+      },
+      {
+        "name": "Sniper Roadblock",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción con bengala verde",
+        "x": 0.6382,
+        "y": 0.7966
+      },
+      {
+        "name": "Factory Shacks",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.4602,
+        "y": 0.5705
+      },
+      {
+        "name": "Crossroads",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.9665,
+        "y": 0.4058
+      },
+      {
+        "name": "Warehouse 4",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.3331,
+        "y": 0.5169
+      },
+      {
+        "name": "Boiler Room Basement (Co-op)",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Co-op PMC + Scav",
+        "x": 0.5524,
+        "y": 0.4842
+      },
+      {
+        "name": "Railroad Passage (Flare)",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción con bengala verde",
+        "x": 0.5209,
+        "y": 0.01
+      },
+      {
+        "name": "Railroad to Reserve",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.1953,
+        "y": 0.9715
+      },
+      {
+        "name": "Railroad to Port",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.7917,
+        "y": 0.6502
+      },
+      {
+        "name": "Gate Near Medblock",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.5941,
+        "y": 0.2436
+      },
+      {
+        "name": "ZB-1013",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.4645,
+        "y": 0.283
+      },
+      {
+        "name": "ZB-1011",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.0715,
+        "y": 0.3319
+      },
+      {
+        "name": "Railroad to Tarkov",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.7957,
+        "y": 0.1642
+      },
+      {
+        "name": "Reserve Checkpoint",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.0496,
+        "y": 0.7977
+      },
+      {
+        "name": "Trailer Park",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.9477,
+        "y": 0.1358
+      },
+      {
+        "name": "Dorms V-Ex",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Vehículo (Rublos)",
+        "x": 0.4831,
+        "y": 0.9565
+      },
+      {
+        "name": "Old Gas Station",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.3623,
+        "y": 0.2443
+      },
+      {
+        "name": "Passage Between Rocks",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.1482,
+        "y": 0.9328
+      },
+      {
+        "name": "ZB-1011",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.0677,
+        "y": 0.3296
+      },
+      {
+        "name": "Smugglers' Boat",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Secreto (requiere código)",
+        "x": 0.6911,
+        "y": 0.79
+      },
+      {
+        "name": "Trailer Park",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.9475,
+        "y": 0.1383
+      },
+      {
+        "name": "Smugglers' Bunker (ZB-1012)",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Secreto (requiere código)",
+        "x": 0.2201,
+        "y": 0.3581
+      }
+    ],
+    "boss_pins": [
+      {
+        "boss": "Reshala",
+        "zone": "Dorms (2F & 3F)",
+        "chance": "60%",
+        "x": 0.46,
+        "y": 0.855
+      },
+      {
+        "boss": "Reshala",
+        "zone": "New Gas Station",
+        "chance": "60%",
+        "x": 0.27,
+        "y": 0.615
+      },
+      {
+        "boss": "Reshala",
+        "zone": "Stronghold (ZB-013)",
+        "chance": "60%",
+        "x": 0.47,
+        "y": 0.34
+      },
+      {
+        "boss": "The Goons",
+        "zone": "Stronghold (Fortress)",
+        "chance": "20%",
+        "x": 0.49,
+        "y": 0.365
+      },
+      {
+        "boss": "Cultists",
+        "zone": "Stronghold (Noche)",
+        "chance": "30%",
+        "x": 0.45,
+        "y": 0.365
+      }
+    ],
+    "locks": [
+      {
+        "name": "Company director's room key",
+        "short_name": "Company",
+        "label": "Company",
+        "key_id": "6761a6f90575f25e020816a4",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5626,
+        "y": 0.457
+      },
+      {
+        "name": "Dorm guard desk key",
+        "short_name": "GDesk",
+        "label": "Dorm guard desk key",
+        "key_id": "59136a4486f774447a1ed172",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4416,
+        "y": 0.8188
+      },
+      {
+        "name": "Dorm overseer key",
+        "short_name": "Overseer",
+        "label": "Dorm overseer key",
+        "key_id": "664d4b0103ef2c61246afb56",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.486,
+        "y": 0.8685
+      },
+      {
+        "name": "Dorm room 103 key",
+        "short_name": "Dorm 103",
+        "label": "Dorm room 103 key",
+        "key_id": "5938994586f774523a425196",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4881,
+        "y": 0.839
+      },
+      {
+        "name": "Dorm room 104 key",
+        "short_name": "Dorm 104",
+        "label": "Dorm room 104 key",
+        "key_id": "591383f186f7744a4c5edcf3",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4373,
+        "y": 0.8125
+      },
+      {
+        "name": "Dorm room 105 key",
+        "short_name": "Dorm 105",
+        "label": "Dorm room 105 key",
+        "key_id": "591382d986f774465a6413a7",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4394,
+        "y": 0.8137
+      },
+      {
+        "name": "Dorm room 108 key",
+        "short_name": "Dorm 108",
+        "label": "Dorm room 108 key",
+        "key_id": "5914578086f774123569ffa4",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4865,
+        "y": 0.8926
+      },
+      {
+        "name": "Dorm room 110 key",
+        "short_name": "Dorm 110",
+        "label": "Dorm room 110 key",
+        "key_id": "59136e1e86f774432f15d133",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4364,
+        "y": 0.8576
+      },
+      {
+        "name": "Dorm room 114 key",
+        "short_name": "Dorm 114",
+        "label": "Dorm room 114 key",
+        "key_id": "59387a4986f77401cc236e62",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4341,
+        "y": 0.858
+      },
+      {
+        "name": "Dorm room 118 key",
+        "short_name": "Dorm 118",
+        "label": "Dorm room 118 key",
+        "key_id": "5672c92d4bdc2d180f8b4567",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4703,
+        "y": 0.8853
+      },
+      {
+        "name": "Dorm room 203 key",
+        "short_name": "Dorm 203",
+        "label": "Dorm room 203 key",
+        "key_id": "5938504186f7740991483f30",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4878,
+        "y": 0.8407
+      },
+      {
+        "name": "Dorm room 204 key",
+        "short_name": "Dorm 204",
+        "label": "Dorm room 204 key",
+        "key_id": "59148c8a86f774197930e983",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4903,
+        "y": 0.8409
+      },
+      {
+        "name": "Dorm room 206 key",
+        "short_name": "Dorm 206",
+        "label": "Dorm room 206 key",
+        "key_id": "5938603e86f77435642354f4",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4368,
+        "y": 0.8194
+      },
+      {
+        "name": "Dorm room 214 key",
+        "short_name": "Dorm 214",
+        "label": "Dorm room 214 key",
+        "key_id": "5780cf942459777df90dcb72",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4859,
+        "y": 0.9023
+      },
+      {
+        "name": "Dorm room 218 key",
+        "short_name": "Dorm 218",
+        "label": "Dorm room 218 key",
+        "key_id": "5780cf9e2459777df90dcb73",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4746,
+        "y": 0.8868
+      },
+      {
+        "name": "Dorm room 220 key",
+        "short_name": "Dorm 220",
+        "label": "Dorm room 220 key",
+        "key_id": "5780cfa52459777dfb276eb1",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4711,
+        "y": 0.8858
+      },
+      {
+        "name": "Dorm room 303 key",
+        "short_name": "Dorm 303",
+        "label": "Dorm room 303 key",
+        "key_id": "593aa4be86f77457f56379f8",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4878,
+        "y": 0.8407
+      },
+      {
+        "name": "Dorm room 306 key",
+        "short_name": "Dorm 306",
+        "label": "Dorm room 306 key",
+        "key_id": "5780cda02459777b272ede61",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4892,
+        "y": 0.8539
+      },
+      {
+        "name": "Dorm room 308 key",
+        "short_name": "Dorm 308",
+        "label": "Dorm room 308 key",
+        "key_id": "5780cf722459777a5108b9a1",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4865,
+        "y": 0.8926
+      },
+      {
+        "name": "Dorm room 314 marked key",
+        "short_name": "Dorm 314",
+        "label": "Dorm 314",
+        "key_id": "5780cf7f2459777de4559322",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4835,
+        "y": 0.9022
+      },
+      {
+        "name": "Dorm room 315 key",
+        "short_name": "Dorm 315",
+        "label": "Dorm room 315 key",
+        "key_id": "5780cf692459777de4559321",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4848,
+        "y": 0.8858
+      },
+      {
+        "name": "Folding car key",
+        "short_name": "Car",
+        "label": "Folding car key",
+        "key_id": "59136f6f86f774447a1ed173",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.4593,
+        "y": 0.8866
+      },
+      {
+        "name": "Gas station office key",
+        "short_name": "Gas office",
+        "label": "Gas station office key",
+        "key_id": "5780d0652459777df90dcb74",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.2638,
+        "y": 0.6353
+      },
+      {
+        "name": "Gas station storage room key",
+        "short_name": "Gas store",
+        "label": "Gas store",
+        "key_id": "5913877a86f774432f15d444",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.2641,
+        "y": 0.63
+      },
+      {
+        "name": "Machinery key",
+        "short_name": "Machinery",
+        "label": "Machinery key",
+        "key_id": "5937ee6486f77408994ba448",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.5572,
+        "y": 0.5542
+      },
+      {
+        "name": "Military checkpoint key",
+        "short_name": "Checkpoint",
+        "label": "Checkpoint",
+        "key_id": "5913915886f774123603c392",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.1124,
+        "y": 0.5719
+      },
+      {
+        "name": "Portable bunkhouse key",
+        "short_name": "Bunkhouse",
+        "label": "Portable bunkhouse key",
+        "key_id": "5938144586f77473c2087145",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4629,
+        "y": 0.586
+      },
+      {
+        "name": "Portable cabin key",
+        "short_name": "Cabin",
+        "label": "Portable cabin key",
+        "key_id": "5780d07a2459777de4559324",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.8872,
+        "y": 0.1564
+      },
+      {
+        "name": "Reshala's bunkhouse key",
+        "short_name": "Reshala",
+        "label": "Reshala",
+        "key_id": "68e95f4fa4a577e907015787",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5714,
+        "y": 0.3675
+      },
+      {
+        "name": "Security post key",
+        "short_name": "Security",
+        "label": "Security post key",
+        "key_id": "6aa2f73005eae7bedb0ad83e",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3196,
+        "y": 0.5376
+      },
+      {
+        "name": "Tarcone Director's office key",
+        "short_name": "Director's",
+        "label": "Director's",
+        "key_id": "5780d0532459777a5108b9a2",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.8444,
+        "y": 0.3622
+      },
+      {
+        "name": "Trailer park portable cabin key",
+        "short_name": "Cabin",
+        "label": "Cabin",
+        "key_id": "5913611c86f77479e0084092",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.8342,
+        "y": 0.1831
+      },
+      {
+        "name": "USEC stash key",
+        "short_name": "USEC",
+        "label": "USEC stash key",
+        "key_id": "5da743f586f7744014504f72",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.1208,
+        "y": 0.4709
+      },
+      {
+        "name": "USEC stash key",
+        "short_name": "USEC",
+        "label": "USEC stash key",
+        "key_id": "5da743f586f7744014504f72",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.1264,
+        "y": 0.456
+      },
+      {
+        "name": "Unknown key",
+        "short_name": "Unknown",
+        "label": "Unknown key",
+        "key_id": "593962ca86f774068014d9af",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3065,
+        "y": 0.4723
+      },
+      {
+        "name": "VAZ car key",
+        "short_name": "Shestyorka",
+        "label": "VAZ car key",
+        "key_id": "5913651986f774432f15d132",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.9042,
+        "y": 0.3183
+      },
+      {
+        "name": "ZB-1013 key",
+        "short_name": "ZB-1013",
+        "label": "ZB-1013 key",
+        "key_id": "6aa2f6565d82e97ee9076820",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4664,
+        "y": 0.2957
+      }
+    ]
+  },
+  "woods": {
+    "image_url": "/cache/route_maps/woods.jpg",
+    "extracts": [
+      {
+        "name": "ZB-016",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.7357,
+        "y": 0.6822
+      },
+      {
+        "name": "UN Roadblock",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.8395,
+        "y": 0.8857
+      },
+      {
+        "name": "Old Railway Depot",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.8272,
+        "y": 0.7841
+      },
+      {
+        "name": "Scav House",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.1651,
+        "y": 0.8526
+      },
+      {
+        "name": "Eastern Rocks",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.8212,
+        "y": 0.648
+      },
+      {
+        "name": "Mountain Stash",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.6086,
+        "y": 0.5166
+      },
+      {
+        "name": "Power Line Passage (Flare)",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción con bengala verde",
+        "x": 0.0512,
+        "y": 0.6112
+      },
+      {
+        "name": "Outskirts",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.2111,
+        "y": 0.9385
+      },
+      {
+        "name": "UN Roadblock",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.8402,
+        "y": 0.8855
+      },
+      {
+        "name": "Scav Bunker",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.3025,
+        "y": 0.1535
+      },
+      {
+        "name": "RUAF Roadblock",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.5602,
+        "y": 0.9855
+      },
+      {
+        "name": "Outskirts",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.2124,
+        "y": 0.9396
+      },
+      {
+        "name": "RUAF Gate",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.5604,
+        "y": 0.99
+      },
+      {
+        "name": "ZB-014",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.1413,
+        "y": 0.7164
+      },
+      {
+        "name": "Dead Man's Place",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.3201,
+        "y": 0.8652
+      },
+      {
+        "name": "Friendship Bridge (Co-Op)",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Co-op PMC + Scav",
+        "x": 0.3929,
+        "y": 0.0516
+      },
+      {
+        "name": "Boat",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.3336,
+        "y": 0.8332
+      },
+      {
+        "name": "Railway Bridge to Tarkov",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Secreto (requiere código)",
+        "x": 0.9783,
+        "y": 0.7694
+      },
+      {
+        "name": "Northern UN Roadblock",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.8552,
+        "y": 0.6246
+      },
+      {
+        "name": "Bridge V-Ex",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Vehículo (Rublos)",
+        "x": 0.8041,
+        "y": 0.3023
+      }
+    ],
+    "boss_pins": [
+      {
+        "boss": "Shturman",
+        "zone": "Sawmill (Aserradero)",
+        "chance": "60%",
+        "x": 0.445,
+        "y": 0.655
+      },
+      {
+        "boss": "The Goons",
+        "zone": "Scav Bunker / Radio Tower",
+        "chance": "20%",
+        "x": 0.345,
+        "y": 0.135
+      },
+      {
+        "boss": "Cultists",
+        "zone": "Marked Circle (Noche)",
+        "chance": "30%",
+        "x": 0.31,
+        "y": 0.55
+      },
+      {
+        "boss": "Cultists",
+        "zone": "Sunken Village (Noche)",
+        "chance": "30%",
+        "x": 0.455,
+        "y": 0.185
+      }
+    ],
+    "locks": [
+      {
+        "name": "Old house room key",
+        "short_name": "Depot",
+        "label": "Old house room key",
+        "key_id": "6761a6ccd9bbb27ad703c48a",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.9248,
+        "y": 0.8091
+      },
+      {
+        "name": "Old house toilet key",
+        "short_name": "Depot T.",
+        "label": "Old house toilet key",
+        "key_id": "6939948dc2ceb9acd7082eb2",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.927,
+        "y": 0.8113
+      },
+      {
+        "name": "Shatun's hideout key",
+        "short_name": "Shatun",
+        "label": "Shatun's hideout key",
+        "key_id": "664d3db6db5dea2bad286955",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.8238,
+        "y": 0.3876
+      },
+      {
+        "name": "ZB-014 key",
+        "short_name": "ZB-014",
+        "label": "ZB-014 key",
+        "key_id": "591afe0186f77431bd616a11",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.1403,
+        "y": 0.7224
+      }
+    ]
+  },
+  "lighthouse": {
+    "image_url": "/cache/route_maps/lighthouse.jpg",
+    "extracts": [
+      {
+        "name": "Armored Train",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Extracción PMC",
+        "x": 0.4801,
+        "y": 0.0746
+      },
+      {
+        "name": "Southern Road",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.7652,
+        "y": 0.8233
+      },
+      {
+        "name": "Southern Road Landslide",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.7515,
+        "y": 0.8234
+      },
+      {
+        "name": "Path to Shoreline",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.8299,
+        "y": 0.5088
+      },
+      {
+        "name": "Mountain Pass",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.6639,
+        "y": 0.5418
+      },
+      {
+        "name": "Passage by the Lake",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Secreto (requiere código)",
+        "x": 0.8421,
+        "y": 0.2059
+      },
+      {
+        "name": "Northern Checkpoint",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.3778,
+        "y": 0.01
+      },
+      {
+        "name": "Hideout Under the Landing Stage",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.3604,
+        "y": 0.7457
+      },
+      {
+        "name": "Scav Hideout at the Grotto",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.3155,
+        "y": 0.2972
+      },
+      {
+        "name": "Industrial Zone Gates",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.63,
+        "y": 0.1183
+      },
+      {
+        "name": "Side Tunnel (Co-Op)",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Co-op PMC + Scav",
+        "x": 0.5505,
+        "y": 0.7638
+      },
+      {
+        "name": "Path to Shoreline",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.8299,
+        "y": 0.5088
+      }
+    ],
+    "boss_pins": [
+      {
+        "boss": "Zryachiy",
+        "zone": "Lighthouse Island (Faro)",
+        "chance": "100%",
+        "x": 0.13,
+        "y": 0.855
+      },
+      {
+        "boss": "The Goons",
+        "zone": "Water Treatment Plant",
+        "chance": "20%",
+        "x": 0.55,
+        "y": 0.22
+      },
+      {
+        "boss": "The Goons",
+        "zone": "Upper Chalet",
+        "chance": "20%",
+        "x": 0.565,
+        "y": 0.535
+      }
+    ],
+    "locks": [
+      {
+        "name": "Cold storage room key",
+        "short_name": "Cold",
+        "label": "Cold storage room key",
+        "key_id": "61a6446f4b5f8b70f451b166",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.6038,
+        "y": 0.5035
+      },
+      {
+        "name": "Conference room key",
+        "short_name": "Conf.",
+        "label": "Conference room key",
+        "key_id": "62987cb98081af308d7558c8",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.171,
+        "y": 0.8805
+      },
+      {
+        "name": "Convenience store storage room key",
+        "short_name": "Store",
+        "label": "Store",
+        "key_id": "61a64428a8c6aa1b795f0ba1",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5413,
+        "y": 0.4092
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.2915,
+        "y": 0.8821
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.4507,
+        "y": 0.0644
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.4653,
+        "y": 0.5277
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.4798,
+        "y": 0.4272
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.4845,
+        "y": 0.4818
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.5676,
+        "y": 0.3226
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.5703,
+        "y": 0.4155
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.6646,
+        "y": 0.3262
+      },
+      {
+        "name": "Hillside house key",
+        "short_name": "House",
+        "label": "Hillside house key",
+        "key_id": "61a6444b8c141d68246e2d2f",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.6247,
+        "y": 0.438
+      },
+      {
+        "name": "Leon's hideout key",
+        "short_name": "Leon",
+        "label": "Leon's hideout key",
+        "key_id": "664d3de85f2355673b09aed5",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5572,
+        "y": 0.4105
+      },
+      {
+        "name": "Lighthouse island stash key",
+        "short_name": "Lighthouse",
+        "label": "Lighthouse",
+        "key_id": "6a8d581fe74010bf70069d83",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.1759,
+        "y": 0.862
+      },
+      {
+        "name": "Merin car trunk key",
+        "short_name": "Merin",
+        "label": "Merin car trunk key",
+        "key_id": "61aa5b518f5e7a39b41416e2",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.4,
+        "y": 0.5032
+      },
+      {
+        "name": "Operating room key",
+        "short_name": "OR",
+        "label": "Operating room key",
+        "key_id": "62987da96188c076bc0d8c51",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.455,
+        "y": 0.21
+      },
+      {
+        "name": "Police truck cabin key",
+        "short_name": "Police",
+        "label": "Police truck cabin key",
+        "key_id": "61aa5aed32a4743c3453d319",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.4069,
+        "y": 0.2581
+      },
+      {
+        "name": "Radar station commandant room key",
+        "short_name": "Radar",
+        "label": "Radar",
+        "key_id": "62987c658081af308d7558c6",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.1508,
+        "y": 0.8981
+      },
+      {
+        "name": "Rogue USEC barrack key",
+        "short_name": "Barrack",
+        "label": "Rogue USEC barrack key",
+        "key_id": "62a9cb937377a65d7b070cef",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.6526,
+        "y": 0.1996
+      },
+      {
+        "name": "Rogue USEC stash key",
+        "short_name": "Stash",
+        "label": "Rogue USEC stash key",
+        "key_id": "61a64492ba05ef10d62adcc1",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4413,
+        "y": 0.258
+      },
+      {
+        "name": "Rogue USEC workshop key",
+        "short_name": "Workshop",
+        "label": "Workshop",
+        "key_id": "61aa81fcb225ac1ead7957c3",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.6452,
+        "y": 0.2906
+      },
+      {
+        "name": "Substation marked key",
+        "short_name": "Substation",
+        "label": "Substation marked key",
+        "key_id": "62987dfc402c7f69bf010923",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5338,
+        "y": 0.2039
+      },
+      {
+        "name": "USEC cottage first safe key",
+        "short_name": "USEC 1",
+        "label": "USEC 1",
+        "key_id": "61aa5b7db225ac1ead7957c1",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.5628,
+        "y": 0.5266
+      },
+      {
+        "name": "USEC cottage room key",
+        "short_name": "USEC cott.",
+        "label": "USEC cottage room key",
+        "key_id": "66265d7be65f224b2e17c6aa",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.59,
+        "y": 0.5709
+      },
+      {
+        "name": "USEC cottage second safe key",
+        "short_name": "USEC 2",
+        "label": "USEC 2",
+        "key_id": "61aa5ba8018e9821b7368da9",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.5628,
+        "y": 0.5459
+      },
+      {
+        "name": "Water treatment plant storage room key",
+        "short_name": "WTP store",
+        "label": "WTP store",
+        "key_id": "62987e26a77ec735f90a2995",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.6001,
+        "y": 0.1518
+      }
+    ]
+  },
+  "shoreline": {
+    "image_url": "/cache/route_maps/shoreline.jpg",
+    "extracts": [
+      {
+        "name": "Climber's Trail",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.4604,
+        "y": 0.0515
+      },
+      {
+        "name": "Admin Basement",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.4877,
+        "y": 0.2568
+      },
+      {
+        "name": "Tunnel",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.0818,
+        "y": 0.7109
+      },
+      {
+        "name": "Rock Passage",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.4518,
+        "y": 0.0549
+      },
+      {
+        "name": "Lighthouse",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.6168,
+        "y": 0.951
+      },
+      {
+        "name": "Smugglers' Path (Co-op)",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Co-op PMC + Scav",
+        "x": 0.7906,
+        "y": 0.1548
+      },
+      {
+        "name": "Svetliy Dead End",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.0273,
+        "y": 0.5186
+      },
+      {
+        "name": "Path to Lighthouse",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.0353,
+        "y": 0.1553
+      },
+      {
+        "name": "Ruined Road",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.0881,
+        "y": 0.7237
+      },
+      {
+        "name": "CCP Temporary",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.8717,
+        "y": 0.8635
+      },
+      {
+        "name": "Road to Customs",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.8738,
+        "y": 0.4023
+      },
+      {
+        "name": "East Wing Gym Entrance",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.5134,
+        "y": 0.3041
+      },
+      {
+        "name": "Road to Customs",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.8738,
+        "y": 0.4023
+      },
+      {
+        "name": "Railway Bridge",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.9802,
+        "y": 0.69
+      },
+      {
+        "name": "Ruined House Fence",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.0168,
+        "y": 0.3371
+      },
+      {
+        "name": "Pier Boat",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.5384,
+        "y": 0.948
+      },
+      {
+        "name": "Mountain Bunker",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Secreto (requiere código)",
+        "x": 0.5737,
+        "y": 0.0283
+      },
+      {
+        "name": "Road to North V-Ex",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Vehículo (Rublos)",
+        "x": 0.6712,
+        "y": 0.0353
+      },
+      {
+        "name": "Cliff Descent",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.4488,
+        "y": 0.0532
+      }
+    ],
+    "boss_pins": [
+      {
+        "boss": "Sanitar",
+        "zone": "Health Resort (West Wing)",
+        "chance": "60%",
+        "x": 0.445,
+        "y": 0.315
+      },
+      {
+        "boss": "Sanitar",
+        "zone": "Health Resort (East Wing)",
+        "chance": "60%",
+        "x": 0.53,
+        "y": 0.315
+      },
+      {
+        "boss": "Sanitar",
+        "zone": "Cottages (Villas)",
+        "chance": "60%",
+        "x": 0.24,
+        "y": 0.485
+      },
+      {
+        "boss": "Sanitar",
+        "zone": "Pier",
+        "chance": "60%",
+        "x": 0.535,
+        "y": 0.895
+      },
+      {
+        "boss": "The Goons",
+        "zone": "Weather Station",
+        "chance": "20%",
+        "x": 0.64,
+        "y": 0.645
+      },
+      {
+        "boss": "Cultists",
+        "zone": "Health Resort (Noche)",
+        "chance": "25%",
+        "x": 0.485,
+        "y": 0.285
+      },
+      {
+        "boss": "Cultists",
+        "zone": "Spine / Swamp (Noche)",
+        "chance": "25%",
+        "x": 0.22,
+        "y": 0.37
+      }
+    ],
+    "locks": [
+      {
+        "name": "Cottage back door key",
+        "short_name": "Cottage",
+        "label": "Cottage back door key",
+        "key_id": "5a0eb6ac86f7743124037a28",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.2574,
+        "y": 0.5013
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.7134,
+        "y": 0.8656
+      },
+      {
+        "name": "HEP station storage room key",
+        "short_name": "HEPS",
+        "label": "HEPS",
+        "key_id": "5d8e15b686f774445103b190",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4643,
+        "y": 0.5818
+      },
+      {
+        "name": "HEP station storage room key",
+        "short_name": "HEPS",
+        "label": "HEPS",
+        "key_id": "5d8e15b686f774445103b190",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4645,
+        "y": 0.5893
+      },
+      {
+        "name": "Health Resort east wing office room 107 key",
+        "short_name": "E107 San",
+        "label": "E107 San",
+        "key_id": "5a0ea64786f7741707720468",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.537,
+        "y": 0.3244
+      },
+      {
+        "name": "Health Resort east wing room 205 key",
+        "short_name": "E205 San",
+        "label": "E205 San",
+        "key_id": "5a144bdb86f7741d374bbde0",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5036,
+        "y": 0.3119
+      },
+      {
+        "name": "Health Resort east wing room 206 key",
+        "short_name": "E206 San",
+        "label": "E206 San",
+        "key_id": "5a0ee4b586f7743698200d22",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5063,
+        "y": 0.3119
+      },
+      {
+        "name": "Health Resort east wing room 222 key",
+        "short_name": "E222 San",
+        "label": "E222 San",
+        "key_id": "5a13f24186f77410e57c5626",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5432,
+        "y": 0.32
+      },
+      {
+        "name": "Health Resort east wing room 226 key",
+        "short_name": "E226 San",
+        "label": "E226 San",
+        "key_id": "5a13f35286f77413ef1436b0",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5487,
+        "y": 0.32
+      },
+      {
+        "name": "Health Resort east wing room 306 key",
+        "short_name": "E306 San",
+        "label": "E306 San",
+        "key_id": "5a145d4786f7744cbb6f4a12",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5063,
+        "y": 0.3119
+      },
+      {
+        "name": "Health Resort east wing room 308 key",
+        "short_name": "E308 San",
+        "label": "E308 San",
+        "key_id": "5a145d7b86f7744cbb6f4a13",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5118,
+        "y": 0.3119
+      },
+      {
+        "name": "Health Resort east wing room 310 key",
+        "short_name": "E310 San",
+        "label": "E310 San",
+        "key_id": "5a0eec9686f77402ac5c39f2",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5176,
+        "y": 0.3229
+      },
+      {
+        "name": "Health Resort east wing room 313 key",
+        "short_name": "E313 San",
+        "label": "E313 San",
+        "key_id": "5a0eecf686f7740350630097",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5243,
+        "y": 0.32
+      },
+      {
+        "name": "Health Resort east wing room 314 key",
+        "short_name": "E314 San",
+        "label": "E314 San",
+        "key_id": "5a0eed4386f77405112912aa",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5269,
+        "y": 0.32
+      },
+      {
+        "name": "Health Resort east wing room 316 key",
+        "short_name": "E316 San",
+        "label": "E316 San",
+        "key_id": "5a145ebb86f77458f1796f05",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5304,
+        "y": 0.3235
+      },
+      {
+        "name": "Health Resort east wing room 328 key",
+        "short_name": "E328 San",
+        "label": "E328 San",
+        "key_id": "5a0eee1486f77402aa773226",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5521,
+        "y": 0.3244
+      },
+      {
+        "name": "Health Resort office key with a blue tape",
+        "short_name": "San tape",
+        "label": "San tape",
+        "key_id": "5eff09cd30a7dc22fd1ddfed",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5305,
+        "y": 0.3244
+      },
+      {
+        "name": "Health Resort universal utility room key",
+        "short_name": "San util.",
+        "label": "San util.",
+        "key_id": "5a0ea79b86f7741d4a35298e",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4145,
+        "y": 0.3244
+      },
+      {
+        "name": "Health Resort universal utility room key",
+        "short_name": "San util.",
+        "label": "San util.",
+        "key_id": "5a0ea79b86f7741d4a35298e",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4145,
+        "y": 0.3244
+      },
+      {
+        "name": "Health Resort west wing office room 104 key",
+        "short_name": "W104 San",
+        "label": "W104 San",
+        "key_id": "5a0dc45586f7742f6b0b73e3",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.424,
+        "y": 0.3191
+      },
+      {
+        "name": "Health Resort west wing office room 112 key",
+        "short_name": "W112 San",
+        "label": "W112 San",
+        "key_id": "5a0dc95c86f77452440fc675",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4443,
+        "y": 0.3191
+      },
+      {
+        "name": "Health Resort west wing room 203 key",
+        "short_name": "W203 San",
+        "label": "W203 San",
+        "key_id": "5a144dfd86f77445cb5a0982",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4702,
+        "y": 0.3118
+      },
+      {
+        "name": "Health Resort west wing room 205 key",
+        "short_name": "W205 San",
+        "label": "W205 San",
+        "key_id": "5a0ec6d286f7742c0b518fb5",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4648,
+        "y": 0.3118
+      },
+      {
+        "name": "Health Resort west wing room 216 key",
+        "short_name": "W216 San",
+        "label": "W216 San",
+        "key_id": "5a0ee30786f774023b6ee08f",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4381,
+        "y": 0.3235
+      },
+      {
+        "name": "Health Resort west wing room 218 key",
+        "short_name": "W218 San",
+        "label": "W218 San",
+        "key_id": "5a13eebd86f7746fd639aa93",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4346,
+        "y": 0.32
+      },
+      {
+        "name": "Health Resort west wing room 219 key",
+        "short_name": "W219 San",
+        "label": "W219 San",
+        "key_id": "5a13ef0686f7746e5a411744",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4326,
+        "y": 0.3235
+      },
+      {
+        "name": "Health Resort west wing room 220 key",
+        "short_name": "W220 San",
+        "label": "W220 San",
+        "key_id": "5a0ee34586f774023b6ee092",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4299,
+        "y": 0.3235
+      },
+      {
+        "name": "Health Resort west wing room 221 key",
+        "short_name": "W221 San",
+        "label": "W221 San",
+        "key_id": "5a0ee37f86f774023657a86f",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4291,
+        "y": 0.32
+      },
+      {
+        "name": "Health Resort west wing room 222 key",
+        "short_name": "W222 San",
+        "label": "W222 San",
+        "key_id": "5a1452ee86f7746f33111763",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4265,
+        "y": 0.32
+      },
+      {
+        "name": "Health Resort west wing room 301 key",
+        "short_name": "W301 San",
+        "label": "W301 San",
+        "key_id": "5a13ef7e86f7741290491063",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.47,
+        "y": 0.3048
+      },
+      {
+        "name": "Health Resort west wing room 306 key",
+        "short_name": "W306 San",
+        "label": "W306 San",
+        "key_id": "5a13f46386f7741dd7384b04",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4621,
+        "y": 0.3118
+      },
+      {
+        "name": "Knossos LLC facility key",
+        "short_name": "Knossos",
+        "label": "Knossos",
+        "key_id": "679b9716597ba2ed120c3d3f",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4494,
+        "y": 0.3244
+      },
+      {
+        "name": "SMW car key",
+        "short_name": "SMW",
+        "label": "SMW car key",
+        "key_id": "5a0eb38b86f774153b320eb0",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.2222,
+        "y": 0.5314
+      },
+      {
+        "name": "Voron's hideout key",
+        "short_name": "Voron",
+        "label": "Voron's hideout key",
+        "key_id": "664d3ddfdda2e85aca370d75",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4768,
+        "y": 0.5926
+      }
+    ]
+  },
+  "reserve": {
+    "image_url": "/cache/route_maps/reserve.jpg",
+    "extracts": [
+      {
+        "name": "Armored Train",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Extracción PMC",
+        "x": 0.2503,
+        "y": 0.2339
+      },
+      {
+        "name": "Heating Pipe",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.5477,
+        "y": 0.1719
+      },
+      {
+        "name": "Exit to Woods",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Secreto (requiere código)",
+        "x": 0.4265,
+        "y": 0.096
+      },
+      {
+        "name": "Hole in the Wall by the Mountains",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.9298,
+        "y": 0.5906
+      },
+      {
+        "name": "Cliff Descent",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.5038,
+        "y": 0.8834
+      },
+      {
+        "name": "Sewer Manhole",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Extracción PMC",
+        "x": 0.4203,
+        "y": 0.6417
+      },
+      {
+        "name": "D-2",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.6934,
+        "y": 0.8171
+      },
+      {
+        "name": "Checkpoint Fence",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.3835,
+        "y": 0.7477
+      },
+      {
+        "name": "Bunker Hermetic Door",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Extracción PMC",
+        "x": 0.3836,
+        "y": 0.1528
+      },
+      {
+        "name": "Scav Lands (Co-Op)",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Co-op PMC + Scav",
+        "x": 0.7042,
+        "y": 0.2406
+      },
+      {
+        "name": "Depot Hermetic Door",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.2842,
+        "y": 0.2813
+      }
+    ],
+    "boss_pins": [
+      {
+        "boss": "Glukhar",
+        "zone": "Train Station",
+        "chance": "60%",
+        "x": 0.21,
+        "y": 0.2258
+      },
+      {
+        "boss": "Glukhar",
+        "zone": "K-Buildings",
+        "chance": "60%",
+        "x": 0.425,
+        "y": 0.3045
+      },
+      {
+        "boss": "Glukhar",
+        "zone": "White Knight",
+        "chance": "60%",
+        "x": 0.35,
+        "y": 0.4668
+      },
+      {
+        "boss": "Glukhar",
+        "zone": "Black Knight",
+        "chance": "60%",
+        "x": 0.46,
+        "y": 0.4865
+      },
+      {
+        "boss": "Glukhar",
+        "zone": "White Pawn (Barracks)",
+        "chance": "60%",
+        "x": 0.725,
+        "y": 0.4766
+      },
+      {
+        "boss": "Glukhar",
+        "zone": "Black Pawn (Barracks)",
+        "chance": "60%",
+        "x": 0.765,
+        "y": 0.5947
+      },
+      {
+        "boss": "Glukhar",
+        "zone": "Black Bishop (School)",
+        "chance": "60%",
+        "x": 0.68,
+        "y": 0.6733
+      },
+      {
+        "boss": "Glukhar",
+        "zone": "Bunker Subterráneo",
+        "chance": "60%",
+        "x": 0.56,
+        "y": 0.5209
+      }
+    ],
+    "locks": [
+      {
+        "name": "RB-AK key",
+        "short_name": "RB-AK",
+        "label": "RB-AK key",
+        "key_id": "5d80c78786f774403a401e3e",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.7156,
+        "y": 0.4782
+      },
+      {
+        "name": "RB-AM key",
+        "short_name": "RB-AM",
+        "label": "RB-AM key",
+        "key_id": "5d80c88d86f77440556dbf07",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.7133,
+        "y": 0.4723
+      },
+      {
+        "name": "RB-AO key",
+        "short_name": "RB-AO",
+        "label": "RB-AO key",
+        "key_id": "5d80c66d86f774405611c7d6",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.1592,
+        "y": 0.129
+      },
+      {
+        "name": "RB-BK marked key",
+        "short_name": "RB-BK",
+        "label": "RB-BK marked key",
+        "key_id": "5d80c60f86f77440373c4ece",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.7549,
+        "y": 0.6352
+      },
+      {
+        "name": "RB-GN key",
+        "short_name": "RB-GN",
+        "label": "RB-GN key",
+        "key_id": "5d8e3ecc86f774414c78d05e",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5944,
+        "y": 0.5593
+      },
+      {
+        "name": "RB-KORL key",
+        "short_name": "RB-KORL",
+        "label": "RB-KORL key",
+        "key_id": "5d8e0db586f7744450412a42",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4924,
+        "y": 0.822
+      },
+      {
+        "name": "RB-KPRL key",
+        "short_name": "RB-KPRL",
+        "label": "RB-KPRL key",
+        "key_id": "5d8e0e0e86f774321140eb56",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5565,
+        "y": 0.8201
+      },
+      {
+        "name": "RB-KPRL key",
+        "short_name": "RB-KPRL",
+        "label": "RB-KPRL key",
+        "key_id": "5d8e0e0e86f774321140eb56",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.563,
+        "y": 0.816
+      },
+      {
+        "name": "RB-KSM key",
+        "short_name": "RB-KSM",
+        "label": "RB-KSM key",
+        "key_id": "5d947d4e86f774447b415895",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5895,
+        "y": 0.4385
+      },
+      {
+        "name": "RB-MP11 key",
+        "short_name": "RB-MP11",
+        "label": "RB-MP11 key",
+        "key_id": "5d80c93086f7744036212b41",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4742,
+        "y": 0.4697
+      },
+      {
+        "name": "RB-MP12 key",
+        "short_name": "RB-MP12",
+        "label": "RB-MP12 key",
+        "key_id": "5d80c95986f77440351beef3",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4742,
+        "y": 0.4696
+      },
+      {
+        "name": "RB-MP13 key",
+        "short_name": "RB-MP13",
+        "label": "RB-MP13 key",
+        "key_id": "5d80cbd886f77470855c26c2",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3402,
+        "y": 0.4339
+      },
+      {
+        "name": "RB-MP21 key",
+        "short_name": "RB-MP21",
+        "label": "RB-MP21 key",
+        "key_id": "5d80ca9086f774403a401e40",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4696,
+        "y": 0.4882
+      },
+      {
+        "name": "RB-MP22 key",
+        "short_name": "RB-MP22",
+        "label": "RB-MP22 key",
+        "key_id": "5d80cab086f77440535be201",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3402,
+        "y": 0.434
+      },
+      {
+        "name": "RB-OB key",
+        "short_name": "RB-OB",
+        "label": "RB-OB key",
+        "key_id": "5d80c6c586f77440351beef1",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.7716,
+        "y": 0.5649
+      },
+      {
+        "name": "RB-OP key",
+        "short_name": "RB-OP",
+        "label": "RB-OP key",
+        "key_id": "5d80c8f586f77440373c4ed0",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.6039,
+        "y": 0.5428
+      },
+      {
+        "name": "RB-ORB1 key",
+        "short_name": "RB-ORB1",
+        "label": "RB-ORB1 key",
+        "key_id": "5d80ccac86f77470841ff452",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.6957,
+        "y": 0.6803
+      },
+      {
+        "name": "RB-ORB2 key",
+        "short_name": "RB-ORB2",
+        "label": "RB-ORB2 key",
+        "key_id": "5d80ccdd86f77474f7575e02",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.696,
+        "y": 0.6822
+      },
+      {
+        "name": "RB-ORB3 key",
+        "short_name": "RB-ORB3",
+        "label": "RB-ORB3 key",
+        "key_id": "5d80cd1a86f77402aa362f42",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.7757,
+        "y": 0.5639
+      },
+      {
+        "name": "RB-PKPM marked key",
+        "short_name": "RB-PKPM",
+        "label": "RB-PKPM marked key",
+        "key_id": "5ede7a8229445733cb4c18e2",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.6913,
+        "y": 0.5524
+      },
+      {
+        "name": "RB-PKPTS key",
+        "short_name": "RB-PKPTS",
+        "label": "RB-PKPTS key",
+        "key_id": "68e9654d72488961110dbf69",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.6564,
+        "y": 0.532
+      },
+      {
+        "name": "RB-PSP1 key",
+        "short_name": "RB-PSP1",
+        "label": "RB-PSP1 key",
+        "key_id": "5d80cb3886f77440556dbf09",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3515,
+        "y": 0.2742
+      },
+      {
+        "name": "RB-PSP1 key",
+        "short_name": "RB-PSP1",
+        "label": "RB-PSP1 key",
+        "key_id": "5d80cb3886f77440556dbf09",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3681,
+        "y": 0.2326
+      },
+      {
+        "name": "RB-PSP2 key",
+        "short_name": "RB-PSP2",
+        "label": "RB-PSP2 key",
+        "key_id": "5d95d6fa86f77424484aa5e9",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3471,
+        "y": 0.3175
+      },
+      {
+        "name": "RB-PSV1 key",
+        "short_name": "RB-PSV1",
+        "label": "RB-PSV1 key",
+        "key_id": "5d80cb5686f77440545d1286",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4023,
+        "y": 0.3335
+      },
+      {
+        "name": "RB-PSV2 key",
+        "short_name": "RB-PSV2",
+        "label": "RB-PSV2 key",
+        "key_id": "5d95d6be86f77424444eb3a7",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4155,
+        "y": 0.2928
+      },
+      {
+        "name": "RB-PSV2 key",
+        "short_name": "RB-PSV2",
+        "label": "RB-PSV2 key",
+        "key_id": "5d95d6be86f77424444eb3a7",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4233,
+        "y": 0.2487
+      },
+      {
+        "name": "RB-RH key",
+        "short_name": "RB-RH",
+        "label": "RB-RH key",
+        "key_id": "5da5cdcd86f774529238fb9b",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5751,
+        "y": 0.5378
+      },
+      {
+        "name": "RB-RLSA key",
+        "short_name": "RB-RLSA",
+        "label": "RB-RLSA key",
+        "key_id": "5ede7b0c6d23e5473e6e8c66",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5067,
+        "y": 0.8325
+      },
+      {
+        "name": "RB-RS key",
+        "short_name": "RB-RS",
+        "label": "RB-RS key",
+        "key_id": "5da46e3886f774653b7a83fe",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4894,
+        "y": 0.8354
+      },
+      {
+        "name": "RB-SMP key",
+        "short_name": "RB-SMP",
+        "label": "RB-SMP key",
+        "key_id": "5d947d3886f774447b415893",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.6212,
+        "y": 0.4478
+      },
+      {
+        "name": "RB-ST key",
+        "short_name": "RB-ST",
+        "label": "RB-ST key",
+        "key_id": "5d9f1fa686f774726974a992",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3179,
+        "y": 0.5817
+      },
+      {
+        "name": "RB-TB key",
+        "short_name": "RB-TB",
+        "label": "RB-TB key",
+        "key_id": "5d80c6fc86f774403a401e3c",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.7631,
+        "y": 0.6221
+      },
+      {
+        "name": "RB-VO marked key",
+        "short_name": "RB-VO",
+        "label": "RB-VO marked key",
+        "key_id": "5d80c62a86f7744036212b3f",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.1678,
+        "y": 0.0901
+      }
+    ]
+  },
+  "interchange": {
+    "image_url": "/cache/route_maps/interchange.jpg",
+    "extracts": [
+      {
+        "name": "Railway Exfil",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.1197,
+        "y": 0.01
+      },
+      {
+        "name": "Saferoom Exfil",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.6263,
+        "y": 0.5599
+      },
+      {
+        "name": "Railway Exfil",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.1195,
+        "y": 0.01
+      },
+      {
+        "name": "Emercom Checkpoint",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.8919,
+        "y": 0.8163
+      },
+      {
+        "name": "Scav Camp (Co-Op)",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Co-op PMC + Scav",
+        "x": 0.6746,
+        "y": 0.4249
+      },
+      {
+        "name": "Path to River (Flare)",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción con bengala verde",
+        "x": 0.01,
+        "y": 0.5912
+      },
+      {
+        "name": "Emercom Checkpoint",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.8919,
+        "y": 0.8163
+      },
+      {
+        "name": "Power Station V-Ex",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Vehículo (Rublos)",
+        "x": 0.8738,
+        "y": 0.0855
+      },
+      {
+        "name": "Hole in the Fence",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.7933,
+        "y": 0.4665
+      }
+    ],
+    "boss_pins": [
+      {
+        "boss": "Killa",
+        "zone": "IDEA (Interior Norte)",
+        "chance": "60%",
+        "x": 0.56,
+        "y": 0.22
+      },
+      {
+        "boss": "Killa",
+        "zone": "Centro Mall / KIBA / Brutal",
+        "chance": "60%",
+        "x": 0.555,
+        "y": 0.45
+      },
+      {
+        "boss": "Killa",
+        "zone": "Goshan (Interior Este)",
+        "chance": "60%",
+        "x": 0.735,
+        "y": 0.44
+      },
+      {
+        "boss": "Killa",
+        "zone": "OLI (Interior Sur)",
+        "chance": "60%",
+        "x": 0.565,
+        "y": 0.645
+      },
+      {
+        "boss": "Tagilla",
+        "zone": "Parking Subterráneo (Centro)",
+        "chance": "75%",
+        "x": 0.525,
+        "y": 0.485
+      },
+      {
+        "boss": "Tagilla",
+        "zone": "Parking Subterráneo (Norte)",
+        "chance": "75%",
+        "x": 0.525,
+        "y": 0.34
+      }
+    ],
+    "locks": [
+      {
+        "name": "EMERCOM medical unit key",
+        "short_name": "EMC",
+        "label": "EMC",
+        "key_id": "5ad5db3786f7743568421cce",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5469,
+        "y": 0.3844
+      },
+      {
+        "name": "EMERCOM medical unit key",
+        "short_name": "EMC",
+        "label": "EMC",
+        "key_id": "5ad5db3786f7743568421cce",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5566,
+        "y": 0.3791
+      },
+      {
+        "name": "EMERCOM medical unit key",
+        "short_name": "EMC",
+        "label": "EMC",
+        "key_id": "5ad5db3786f7743568421cce",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5735,
+        "y": 0.3855
+      },
+      {
+        "name": "Grumpy's hideout key",
+        "short_name": "Grumpy",
+        "label": "Grumpy's hideout key",
+        "key_id": "664d3dd590294949fe2d81b7",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.7738,
+        "y": 0.108
+      },
+      {
+        "name": "Kiba Arms inner grate door key",
+        "short_name": "KIBA inner",
+        "label": "KIBA inner",
+        "key_id": "5addaffe86f77470b455f900",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5896,
+        "y": 0.4702
+      },
+      {
+        "name": "Kiba Arms outer door key",
+        "short_name": "KIBA outer",
+        "label": "KIBA outer",
+        "key_id": "5ad5d7d286f77450166e0a89",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5892,
+        "y": 0.4703
+      },
+      {
+        "name": "NecrusPharm pharmacy key",
+        "short_name": "Pharmacy",
+        "label": "Pharmacy",
+        "key_id": "5ad5d64486f774079b080af8",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5135,
+        "y": 0.2149
+      },
+      {
+        "name": "OLI administration office key",
+        "short_name": "OLI office",
+        "label": "OLI office",
+        "key_id": "5ad5ccd186f774446d5706e9",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4974,
+        "y": 0.6296
+      },
+      {
+        "name": "OLI logistics department office key",
+        "short_name": "OLI Log.",
+        "label": "OLI Log.",
+        "key_id": "5ad5cfbd86f7742c825d6104",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4993,
+        "y": 0.6423
+      },
+      {
+        "name": "OLI outlet utility room key",
+        "short_name": "OLI util.",
+        "label": "OLI util.",
+        "key_id": "5ad5d20586f77449be26d877",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.6797,
+        "y": 0.6018
+      },
+      {
+        "name": "Object #11SR keycard",
+        "short_name": "#11SR",
+        "label": "Object #11SR keycard",
+        "key_id": "5e42c81886f7742a01529f57",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.6304,
+        "y": 0.5619
+      },
+      {
+        "name": "Object #21WS keycard",
+        "short_name": "#21WS",
+        "label": "Object #21WS keycard",
+        "key_id": "5e42c83786f7742a021fdf3c",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.444,
+        "y": 0.8124
+      },
+      {
+        "name": "Power substation utility cabin key",
+        "short_name": "Power",
+        "label": "Power",
+        "key_id": "5ad5d49886f77455f9731921",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.7964,
+        "y": 0.1966
+      },
+      {
+        "name": "Station 14-4 KORD Arshavin K. pass (Restored)",
+        "short_name": "14-4 rst.",
+        "label": "14-4 rst.",
+        "key_id": "68cc09872bdcc15c010c2668",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.7778,
+        "y": 0.0998
+      },
+      {
+        "name": "ULTRA medical storage key",
+        "short_name": "ULTRA med.",
+        "label": "ULTRA med.",
+        "key_id": "5e42c71586f7747f245e1343",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5145,
+        "y": 0.5562
+      }
+    ]
+  },
+  "streetsoftarkov": {
+    "image_url": "/cache/route_maps/streetsoftarkov.jpg",
+    "extracts": [
+      {
+        "name": "Collapsed Crane",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.1772,
+        "y": 0.6865
+      },
+      {
+        "name": "Crash Site",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.017,
+        "y": 0.8476
+      },
+      {
+        "name": "Damaged House",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.9426,
+        "y": 0.7737
+      },
+      {
+        "name": "Cardinal Apartment Complex Parking",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.3618,
+        "y": 0.1618
+      },
+      {
+        "name": "Entrance to Catacombs",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.9486,
+        "y": 0.6515
+      },
+      {
+        "name": "Pinewood Basement (Co-Op)",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Co-op PMC + Scav",
+        "x": 0.7251,
+        "y": 0.4352
+      },
+      {
+        "name": "Klimov Shopping Mall Exfil",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.8073,
+        "y": 0.3499
+      },
+      {
+        "name": "Stylobate Building Elevator",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.6098,
+        "y": 0.2695
+      },
+      {
+        "name": "Klimov Street (Flare)",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción con bengala verde",
+        "x": 0.9725,
+        "y": 0.4089
+      },
+      {
+        "name": "Near Kamchatskaya Arch",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.1052,
+        "y": 0.4156
+      },
+      {
+        "name": "Courtyard",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.7852,
+        "y": 0.9615
+      },
+      {
+        "name": "Ventilation Shaft",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.7415,
+        "y": 0.8693
+      },
+      {
+        "name": "Expo Checkpoint",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.1822,
+        "y": 0.2298
+      },
+      {
+        "name": "Smugglers' Basement",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Secreto (requiere código)",
+        "x": 0.4096,
+        "y": 0.4172
+      },
+      {
+        "name": "Sewer River",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.9785,
+        "y": 0.6221
+      },
+      {
+        "name": "Scav Checkpoint",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.1852,
+        "y": 0.4562
+      },
+      {
+        "name": "Primorsky Ave Taxi V-Ex",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Vehículo (Rublos)",
+        "x": 0.5393,
+        "y": 0.9144
+      },
+      {
+        "name": "Sewer Manhole",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.0778,
+        "y": 0.7744
+      },
+      {
+        "name": "Basement Entrance",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.9486,
+        "y": 0.6515
+      }
+    ],
+    "boss_pins": [
+      {
+        "boss": "Kaban",
+        "zone": "LexOs Car Dealership",
+        "chance": "60%",
+        "x": 0.445,
+        "y": 0.715
+      },
+      {
+        "boss": "Kollontay",
+        "zone": "Klimov Shopping Mall",
+        "chance": "60%",
+        "x": 0.21,
+        "y": 0.815
+      },
+      {
+        "boss": "Kollontay",
+        "zone": "MVD Academy",
+        "chance": "60%",
+        "x": 0.725,
+        "y": 0.68
+      }
+    ],
+    "locks": [
+      {
+        "name": "\"Negotiation\" room key",
+        "short_name": "Negotiations",
+        "label": "\"Negotiation\" room key",
+        "key_id": "6582dbe43a2e5248357dbe9a",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.2617,
+        "y": 0.5563
+      },
+      {
+        "name": "Abandoned factory marked key",
+        "short_name": "Aband.",
+        "label": "Aband.",
+        "key_id": "63a3a93f8a56922e82001f5d",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.757,
+        "y": 0.6867
+      },
+      {
+        "name": "Archive room key",
+        "short_name": "Archives",
+        "label": "Archive room key",
+        "key_id": "63a39e49cd6db0635c1975fc",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4028,
+        "y": 0.5242
+      },
+      {
+        "name": "Aspect company office key",
+        "short_name": "Aspect",
+        "label": "Aspect",
+        "key_id": "64ce572331dd890873175115",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4444,
+        "y": 0.7589
+      },
+      {
+        "name": "Backup hideout key",
+        "short_name": "Hideout",
+        "label": "Backup hideout key",
+        "key_id": "6398fd8ad3de3849057f5128",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.7524,
+        "y": 0.8303
+      },
+      {
+        "name": "Beluga restaurant director key",
+        "short_name": "Beluga",
+        "label": "Beluga",
+        "key_id": "64ccc1fe088064307e14a6f7",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5682,
+        "y": 0.2791
+      },
+      {
+        "name": "Beluga restaurant director key",
+        "short_name": "Beluga",
+        "label": "Beluga",
+        "key_id": "64ccc1fe088064307e14a6f7",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5818,
+        "y": 0.2833
+      },
+      {
+        "name": "Car dealership closed section key",
+        "short_name": "LexOs sect.",
+        "label": "LexOs sect.",
+        "key_id": "63a397d3af870e651d58e65b",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4304,
+        "y": 0.7207
+      },
+      {
+        "name": "Car dealership director's office room key",
+        "short_name": "LexOs",
+        "label": "LexOs",
+        "key_id": "63a399193901f439517cafb6",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4248,
+        "y": 0.7324
+      },
+      {
+        "name": "Cardinal apartment key",
+        "short_name": "Cardinal",
+        "label": "Cardinal apartment key",
+        "key_id": "68c165f1903341d88b092b2a",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3342,
+        "y": 0.3144
+      },
+      {
+        "name": "Cardinal apartment key",
+        "short_name": "Cardinal",
+        "label": "Cardinal apartment key",
+        "key_id": "68c165f1903341d88b092b2a",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3585,
+        "y": 0.3275
+      },
+      {
+        "name": "Cargo container mesh door key",
+        "short_name": "Container",
+        "label": "Container",
+        "key_id": "63a39fdf1e21260da44a0256",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3977,
+        "y": 0.7153
+      },
+      {
+        "name": "Chekannaya 15 apartment key",
+        "short_name": "Chek. 15",
+        "label": "Chek. 15",
+        "key_id": "63a39fc0af870e651d58e6ae",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3581,
+        "y": 0.632
+      },
+      {
+        "name": "Concordia apartment 34 room key",
+        "short_name": "Conc 34",
+        "label": "Conc 34",
+        "key_id": "64ccc1d4a0f13c24561edf27",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.1576,
+        "y": 0.8477
+      },
+      {
+        "name": "Concordia apartment 63 room key",
+        "short_name": "Conc 63",
+        "label": "Conc 63",
+        "key_id": "64ccc1f4ff54fb38131acf27",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.0904,
+        "y": 0.8253
+      },
+      {
+        "name": "Concordia apartment 64 key",
+        "short_name": "Conc 64",
+        "label": "Conc 64",
+        "key_id": "63a71e922b25f7513905ca20",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.0834,
+        "y": 0.8149
+      },
+      {
+        "name": "Concordia apartment 64 office room key",
+        "short_name": "Conc off.",
+        "label": "Conc off.",
+        "key_id": "63a71e86b7f4570d3a293169",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.0803,
+        "y": 0.8207
+      },
+      {
+        "name": "Concordia apartment 8 home cinema key",
+        "short_name": "Cinema",
+        "label": "Cinema",
+        "key_id": "64ccc1ec1779ad6ba200a137",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.1742,
+        "y": 0.8411
+      },
+      {
+        "name": "Concordia apartment 8 room key",
+        "short_name": "Conc 8",
+        "label": "Conc 8",
+        "key_id": "63a71e781031ac76fe773c7d",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.1636,
+        "y": 0.8411
+      },
+      {
+        "name": "Concordia security room key",
+        "short_name": "Conc sec.",
+        "label": "Conc sec.",
+        "key_id": "63a39c7964283b5e9c56b280",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.1857,
+        "y": 0.8485
+      },
+      {
+        "name": "Construction site bunkhouse key",
+        "short_name": "Construct.",
+        "label": "Construct.",
+        "key_id": "63a39cb1c9b3aa4b61683ee2",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.234,
+        "y": 0.7341
+      },
+      {
+        "name": "Cult victim's apartment key",
+        "short_name": "Cult victim",
+        "label": "Cult victim",
+        "key_id": "68e96180901b9b10270f1eed",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.631,
+        "y": 0.1806
+      },
+      {
+        "name": "Elektronik's key",
+        "short_name": "Elektronik",
+        "label": "Elektronik's key",
+        "key_id": "68e95d71a3d110355b03e529",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.1596,
+        "y": 0.4389
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.2145,
+        "y": 0.9114
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.2167,
+        "y": 0.9169
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.2286,
+        "y": 0.7279
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.3688,
+        "y": 0.7645
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.3718,
+        "y": 0.7593
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.7842,
+        "y": 0.8587
+      },
+      {
+        "name": "Financial institution office key",
+        "short_name": "Finance",
+        "label": "Finance",
+        "key_id": "63a39667c9b3aa4b61683e98",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.8144,
+        "y": 0.6349
+      },
+      {
+        "name": "Financial institution small office key",
+        "short_name": "Finance s",
+        "label": "Finance s",
+        "key_id": "63a71ed21031ac76fe773c7f",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.8447,
+        "y": 0.6339
+      },
+      {
+        "name": "Iron gate key",
+        "short_name": "Iron gate",
+        "label": "Iron gate key",
+        "key_id": "63a39f6e64283b5e9c56b289",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3159,
+        "y": 0.6289
+      },
+      {
+        "name": "Iron gate key",
+        "short_name": "Iron gate",
+        "label": "Iron gate key",
+        "key_id": "63a39f6e64283b5e9c56b289",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3181,
+        "y": 0.632
+      },
+      {
+        "name": "Iron gate key",
+        "short_name": "Iron gate",
+        "label": "Iron gate key",
+        "key_id": "63a39f6e64283b5e9c56b289",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3261,
+        "y": 0.632
+      },
+      {
+        "name": "MVD academy entrance hall guard room key",
+        "short_name": "MVD",
+        "label": "MVD",
+        "key_id": "6582dc4b6ba9e979af6b79f4",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.951,
+        "y": 0.5158
+      },
+      {
+        "name": "Mysterious room marked key",
+        "short_name": "Chek. 13",
+        "label": "Chek. 13",
+        "key_id": "64ccc25f95763a1ae376e447",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.2269,
+        "y": 0.6317
+      },
+      {
+        "name": "PE teacher's office key",
+        "short_name": "PE",
+        "label": "PE",
+        "key_id": "64ccc268c41e91416064ebc7",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.1908,
+        "y": 0.5269
+      },
+      {
+        "name": "Pinewood hotel room 215 key",
+        "short_name": "Pnwd 215",
+        "label": "Pnwd 215",
+        "key_id": "63a39f08cd6db0635c197600",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.6468,
+        "y": 0.4284
+      },
+      {
+        "name": "Primorsky 46-48 skybridge key",
+        "short_name": "Skybridge 46-48",
+        "label": "Skybridge 46-48",
+        "key_id": "63a39e1d234195315d4020bd",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4535,
+        "y": 0.5354
+      },
+      {
+        "name": "Primorsky 48 apartment key",
+        "short_name": "Prim 48",
+        "label": "Prim 48",
+        "key_id": "63a71eb5b7f4570d3a29316b",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4604,
+        "y": 0.5393
+      },
+      {
+        "name": "Real estate agency office room key",
+        "short_name": "REA",
+        "label": "REA",
+        "key_id": "6582dc5740562727a654ebb1",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.6391,
+        "y": 0.9133
+      },
+      {
+        "name": "Relaxation room key",
+        "short_name": "Relax",
+        "label": "Relaxation room key",
+        "key_id": "6582dbf0b8d7830efc45016f",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.8808,
+        "y": 0.7141
+      },
+      {
+        "name": "Reprogrammed keycard for A.P.'s apartment lock (Green)",
+        "short_name": "A.P. Green",
+        "label": "A.P. Green",
+        "key_id": "68c14b734a7e0bada00f8fd4",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.2949,
+        "y": 0.313
+      },
+      {
+        "name": "Rus Post car key",
+        "short_name": "Rus Post",
+        "label": "Rus Post car key",
+        "key_id": "68e63b56ad8cba49190ea529",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.4968,
+        "y": 0.4847
+      },
+      {
+        "name": "Rus Post car key",
+        "short_name": "Rus Post",
+        "label": "Rus Post car key",
+        "key_id": "68e63b56ad8cba49190ea529",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.4975,
+        "y": 0.4887
+      },
+      {
+        "name": "Rusted bloody key",
+        "short_name": "Rusted",
+        "label": "Rusted bloody key",
+        "key_id": "64d4b23dc1b37504b41ac2b6",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.2409,
+        "y": 0.4521
+      },
+      {
+        "name": "Stair landing key",
+        "short_name": "Stairs",
+        "label": "Stair landing key",
+        "key_id": "63a39fd1c9b3aa4b61683efb",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3559,
+        "y": 0.6283
+      },
+      {
+        "name": "Store manager's key",
+        "short_name": "Store",
+        "label": "Store manager's key",
+        "key_id": "63a39c69af870e651d58e6aa",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3367,
+        "y": 0.7084
+      },
+      {
+        "name": "Supply department director's office key",
+        "short_name": "Supp.",
+        "label": "Supp.",
+        "key_id": "63a39ce4cd6db0635c1975fa",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4401,
+        "y": 0.7614
+      },
+      {
+        "name": "Tarbank cash register department key",
+        "short_name": "Tarbank",
+        "label": "Tarbank",
+        "key_id": "64ccc2111779ad6ba200a139",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4214,
+        "y": 0.6367
+      },
+      {
+        "name": "Tarbank cash register department key",
+        "short_name": "Tarbank",
+        "label": "Tarbank",
+        "key_id": "64ccc2111779ad6ba200a139",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4246,
+        "y": 0.6367
+      },
+      {
+        "name": "TerraGroup corporate apartment key",
+        "short_name": "TG apt.",
+        "label": "TG apt.",
+        "key_id": "67ee7680562d5057e60ccc3a",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3167,
+        "y": 0.3269
+      },
+      {
+        "name": "TerraGroup meeting room key",
+        "short_name": "TG meeting",
+        "label": "TG meeting",
+        "key_id": "64ccc206793ca11c8f450a38",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4582,
+        "y": 0.2849
+      },
+      {
+        "name": "TerraGroup security armory key",
+        "short_name": "TG arm.",
+        "label": "TG arm.",
+        "key_id": "64ccc24de61ea448b507d34d",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.435,
+        "y": 0.26
+      },
+      {
+        "name": "USEC cottage second safe key",
+        "short_name": "USEC 2",
+        "label": "USEC 2",
+        "key_id": "61aa5ba8018e9821b7368da9",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.2471,
+        "y": 0.5544
+      },
+      {
+        "name": "USEC cottage second safe key",
+        "short_name": "USEC 2",
+        "label": "USEC 2",
+        "key_id": "61aa5ba8018e9821b7368da9",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.2917,
+        "y": 0.3145
+      },
+      {
+        "name": "USEC cottage second safe key",
+        "short_name": "USEC 2",
+        "label": "USEC 2",
+        "key_id": "61aa5ba8018e9821b7368da9",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.6176,
+        "y": 0.4341
+      },
+      {
+        "name": "USEC cottage second safe key",
+        "short_name": "USEC 2",
+        "label": "USEC 2",
+        "key_id": "61aa5ba8018e9821b7368da9",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.6483,
+        "y": 0.4214
+      },
+      {
+        "name": "USEC cottage second safe key",
+        "short_name": "USEC 2",
+        "label": "USEC 2",
+        "key_id": "61aa5ba8018e9821b7368da9",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.6642,
+        "y": 0.421
+      },
+      {
+        "name": "X-ray room key",
+        "short_name": "X-ray",
+        "label": "X-ray room key",
+        "key_id": "64ccc246ff54fb38131acf29",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.2288,
+        "y": 0.4785
+      },
+      {
+        "name": "Zmeisky 3 apartment 8 key",
+        "short_name": "Zm apt. 8",
+        "label": "Zm apt. 8",
+        "key_id": "63a39dfe3901f439517cafba",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3627,
+        "y": 0.513
+      },
+      {
+        "name": "Zmeisky 3 apartment key",
+        "short_name": "Zm. 3",
+        "label": "Zm. 3",
+        "key_id": "68e960db934bf7b02d005dab",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3678,
+        "y": 0.5132
+      },
+      {
+        "name": "Zmeisky 5 apartment 20 key",
+        "short_name": "Zm apt. 20",
+        "label": "Zm apt. 20",
+        "key_id": "63a39df18a56922e82001f25",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3296,
+        "y": 0.5301
+      }
+    ]
+  },
+  "lab": {
+    "image_url": "/cache/route_maps/lab.jpg",
+    "extracts": [
+      {
+        "name": "Hangar Gate",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.9088,
+        "y": 0.5628
+      },
+      {
+        "name": "Medical Block Elevator",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Extracción PMC",
+        "x": 0.4683,
+        "y": 0.8437
+      },
+      {
+        "name": "Ventilation Shaft",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.2825,
+        "y": 0.6855
+      },
+      {
+        "name": "Cargo Elevator",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Extracción PMC",
+        "x": 0.2412,
+        "y": 0.8461
+      },
+      {
+        "name": "Main Elevator",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Extracción PMC",
+        "x": 0.501,
+        "y": 0.0212
+      },
+      {
+        "name": "Parking Gate",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.068,
+        "y": 0.2685
+      },
+      {
+        "name": "Sewage Conduit",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción PMC",
+        "x": 0.77,
+        "y": 0.7926
+      }
+    ],
+    "boss_pins": [],
+    "locks": [
+      {
+        "name": "Admin's key",
+        "short_name": "Admin",
+        "label": "Admin's key",
+        "key_id": "6a33c17933cff6b88c08902e",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4934,
+        "y": 0.7301
+      },
+      {
+        "name": "Keycard with a blue marking",
+        "short_name": "Keycard",
+        "label": "Keycard",
+        "key_id": "5efde6b4f5448336730dbd61",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4827,
+        "y": 0.7569
+      },
+      {
+        "name": "TerraGroup Labs arsenal storage room key",
+        "short_name": "TGL ASR",
+        "label": "TGL ASR",
+        "key_id": "5c1f79a086f7746ed066fb8f",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5291,
+        "y": 0.175
+      },
+      {
+        "name": "TerraGroup Labs keycard (Black)",
+        "short_name": "Black",
+        "label": "Black",
+        "key_id": "5c1d0f4986f7744bb01837fa",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3669,
+        "y": 0.124
+      },
+      {
+        "name": "TerraGroup Labs keycard (Black)",
+        "short_name": "Black",
+        "label": "Black",
+        "key_id": "5c1d0f4986f7744bb01837fa",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3681,
+        "y": 0.088
+      },
+      {
+        "name": "TerraGroup Labs keycard (Black)",
+        "short_name": "Black",
+        "label": "Black",
+        "key_id": "5c1d0f4986f7744bb01837fa",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4476,
+        "y": 0.7641
+      },
+      {
+        "name": "TerraGroup Labs keycard (Black)",
+        "short_name": "Black",
+        "label": "Black",
+        "key_id": "5c1d0f4986f7744bb01837fa",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4518,
+        "y": 0.7443
+      },
+      {
+        "name": "TerraGroup Labs keycard (Blue)",
+        "short_name": "Blue",
+        "label": "Blue",
+        "key_id": "5c1d0c5f86f7744bb2683cf0",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.2484,
+        "y": 0.7909
+      },
+      {
+        "name": "TerraGroup Labs keycard (Green)",
+        "short_name": "Green",
+        "label": "Green",
+        "key_id": "5c1d0dc586f7744baf2e7b79",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4579,
+        "y": 0.7298
+      },
+      {
+        "name": "TerraGroup Labs keycard (Red)",
+        "short_name": "Red",
+        "label": "Red",
+        "key_id": "5c1d0efb86f7744baf2e7b7b",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5426,
+        "y": 0.1442
+      },
+      {
+        "name": "TerraGroup Labs keycard (Violet)",
+        "short_name": "Violet",
+        "label": "Violet",
+        "key_id": "5c1e495a86f7743109743dfb",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5626,
+        "y": 0.1211
+      },
+      {
+        "name": "TerraGroup Labs keycard (Yellow)",
+        "short_name": "Yellow",
+        "label": "Yellow",
+        "key_id": "5c1d0d6d86f7744bb2683e1f",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3539,
+        "y": 0.3591
+      },
+      {
+        "name": "TerraGroup Labs manager's office room key",
+        "short_name": "TGL MO",
+        "label": "TGL MO",
+        "key_id": "5c1e2a1e86f77431ea0ea84c",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.45,
+        "y": 0.5881
+      },
+      {
+        "name": "TerraGroup Labs manager's office room key",
+        "short_name": "TGL MO",
+        "label": "TGL MO",
+        "key_id": "5c1e2a1e86f77431ea0ea84c",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.4892,
+        "y": 0.5881
+      },
+      {
+        "name": "TerraGroup Labs residential unit keycard",
+        "short_name": "Res. unit",
+        "label": "Res. unit",
+        "key_id": "6711039f9e648049e50b3307",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.1321,
+        "y": 0.8194
+      },
+      {
+        "name": "TerraGroup Labs weapon testing area key",
+        "short_name": "TGL WT",
+        "label": "TGL WT",
+        "key_id": "5c1e2d1f86f77431e9280bee",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5592,
+        "y": 0.5074
+      },
+      {
+        "name": "TerraGroup Labs weapon testing area key",
+        "short_name": "TGL WT",
+        "label": "TGL WT",
+        "key_id": "5c1e2d1f86f77431e9280bee",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5869,
+        "y": 0.5176
+      }
+    ]
+  },
+  "groundzero": {
+    "image_url": "/cache/route_maps/groundzero.jpg",
+    "extracts": [
+      {
+        "name": "Nakatani Basement Stairs",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Extracción PMC",
+        "x": 0.7621,
+        "y": 0.9407
+      },
+      {
+        "name": "Scav Checkpoint (Co-op)",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Co-op PMC + Scav",
+        "x": 0.6432,
+        "y": 0.0911
+      },
+      {
+        "name": "Tartowers Sales Office",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Secreto (requiere código)",
+        "x": 0.1673,
+        "y": 0.5274
+      },
+      {
+        "name": "Mira Ave (Flare)",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Extracción con bengala verde",
+        "x": 0.0884,
+        "y": 0.1752
+      },
+      {
+        "name": "Emercom Checkpoint",
+        "faction": "PMC / Scav",
+        "is_pmc": true,
+        "is_scav": true,
+        "req": "Extracción PMC",
+        "x": 0.2799,
+        "y": 0.0544
+      },
+      {
+        "name": "Scav Bunker",
+        "faction": "Scav",
+        "is_pmc": false,
+        "is_scav": true,
+        "req": "Extracción Scav",
+        "x": 0.0821,
+        "y": -1.1922
+      },
+      {
+        "name": "Police Cordon V-Ex",
+        "faction": "PMC",
+        "is_pmc": true,
+        "is_scav": false,
+        "req": "Vehículo (Rublos)",
+        "x": 0.7718,
+        "y": 0.4896
+      }
+    ],
+    "boss_pins": [
+      {
+        "boss": "Kollontay",
+        "zone": "TerraGroup / Empire (21+)",
+        "chance": "30%",
+        "x": 0.5,
+        "y": 0.48
+      },
+      {
+        "boss": "Cultists",
+        "zone": "Centro Nocturno (21+)",
+        "chance": "15%",
+        "x": 0.53,
+        "y": 0.54
+      }
+    ],
+    "locks": [
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.01,
+        "y": 0.3691
+      },
+      {
+        "name": "Factory emergency exit key",
+        "short_name": "Factory",
+        "label": "Factory",
+        "key_id": "5448ba0b4bdc2d02308b456c",
+        "type": "key",
+        "lock_type": "trunk",
+        "desc": "Maletero / contenedor con llave",
+        "x": 0.4857,
+        "y": 0.557
+      },
+      {
+        "name": "Horse restaurant toilet key",
+        "short_name": "Toilet",
+        "label": "Toilet",
+        "key_id": "658199a0490414548c0fa83b",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.3706,
+        "y": 0.5602
+      },
+      {
+        "name": "TerraGroup science office key",
+        "short_name": "Science",
+        "label": "Science",
+        "key_id": "658199aa38c79576a2569e13",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.7674,
+        "y": 0.3741
+      },
+      {
+        "name": "Underground parking utility room key",
+        "short_name": "Utility",
+        "label": "Utility",
+        "key_id": "658199972dc4e60f6d556a2f",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.408,
+        "y": 0.3579
+      },
+      {
+        "name": "Unity Credit Bank cash register key",
+        "short_name": "UC reg.",
+        "label": "UC reg.",
+        "key_id": "6581998038c79576a2569e11",
+        "type": "key",
+        "lock_type": "door",
+        "desc": "Puerta con llave",
+        "x": 0.5483,
+        "y": 0.6075
+      }
+    ]
+  }
 }

@@ -8,9 +8,14 @@ from typing import Callable, Dict, List, Optional
 
 APP_NAME = "TTC (Tactical Tarkov Companion)"
 APP_FULL_NAME = "TTC (Tactical Tarkov Companion)"
-APP_VERSION = "2.1.0"
+APP_VERSION = "3.0.0"
 APP_AUTHOR = "Patoma89"
 GITHUB_REPO = "Patoma89/TarkovScope"
+SOCIAL_LINKS = {
+    "twitch": "https://www.twitch.tv/patoma89",
+    "youtube": "https://www.youtube.com/@Patoma89",
+    "discord": "https://discord.gg/Zbc7n7PgKb",
+}
 
 
 def _is_dir_writable(dir_path: str) -> bool:
@@ -159,6 +164,8 @@ DATA_FILES = {
 TARKOV_DEV_GRAPHQL_URL = "https://api.tarkov.dev/graphql"
 
 THEME_SKIN_META = {
+    "tarkov_index_dark": {"label": "TarkovIndex Dark", "use_tarkov_font": False},
+    "tarkov_index_light": {"label": "TarkovIndex Light", "use_tarkov_font": False},
     "tarkov_classic": {"label": "EFT Hideout", "use_tarkov_font": True},
     "labs_nvg": {"label": "Labs NVG", "use_tarkov_font": True},
     "tactical_slate": {"label": "Tactical Slate", "use_tarkov_font": False},
@@ -167,8 +174,78 @@ THEME_SKIN_META = {
     "halloween_cultist": {"label": "🎃 Halloween", "use_tarkov_font": True},
 }
 
-# Paletas tácticas (6 Skins seleccionables, solo valores hex #RRGGBB)
+# Paletas tácticas (8 Skins seleccionables, solo valores hex #RRGGBB)
 THEME_SKINS = {
+    "tarkov_index_dark": {
+        "bg_dark": "#101210",          # Canvas principal oliva-carbón
+        "bg_darkest": "#0B0D0B",
+        "bg_inset": "#121612",
+        "bg_deep": "#161916",          # Shell fijo (sidebar & top banner)
+        "bg_card": "#191E19",          # Tarjetas principales
+        "bg_panel_alt": "#1C221C",
+        "bg_panel_alt2": "#202720",
+        "bg_card_hover": "#242C21",    # Hover oliva táctico
+        "bg_row": "#222822",           # Contenedor elevado / KPI
+        "bg_row_alt": "#2B3427",
+        "bg_row_done": "#1D281D",
+        "active_tab_bg": "#242C21",
+        "btn_surface": "#1E241E",
+        "btn_hover": "#30382A",
+        "slate_800": "#252D25",
+        "slate_700": "#394237",
+        "border": "#2D342C",
+        "border_soft": "#292E29",      # Divisores del shell
+        "border_alt": "#333B30",
+        "text_main": "#E4E5DF",        # Blanco hueso cálido
+        "text_soft": "#CBD2C5",
+        "text_muted": "#B0BAAA",
+        "text_dim": "#9DA79B",
+        "accent_gold": "#D7B981",      # Dorado arena principal
+        "accent_orange": "#C2B28B",    # Khaki secundario
+        "accent_olive": "#516148",
+        "accent_blue": "#A9C8DF",      # Azul acero informativo
+        "accent_red": "#D96B6B",
+        "red_dark": "#A94747",
+        "accent_yellow": "#DED0AF",
+        "accent_green": "#91AD7B",     # Verde salvia táctico
+        "green_light": "#A8C68B",
+        "emerald": "#7E9F6A",
+    },
+    "tarkov_index_light": {
+        "bg_dark": "#F4F3EE",
+        "bg_darkest": "#E5E3DA",
+        "bg_inset": "#ECEAE2",
+        "bg_deep": "#EAE8DF",
+        "bg_card": "#FCFBF8",
+        "bg_panel_alt": "#F7F5EE",
+        "bg_panel_alt2": "#F1EFE7",
+        "bg_card_hover": "#EFECE1",
+        "bg_row": "#F2F0E8",
+        "bg_row_alt": "#E7E4D8",
+        "bg_row_done": "#E6F0E4",
+        "active_tab_bg": "#E8E4D5",
+        "btn_surface": "#F5F3EC",
+        "btn_hover": "#E4E0D2",
+        "slate_800": "#DCD8CA",
+        "slate_700": "#C9C4B4",
+        "border": "#D6D2C4",
+        "border_soft": "#E0DDD1",
+        "border_alt": "#C5C0B0",
+        "text_main": "#1D211C",
+        "text_soft": "#2D332B",
+        "text_muted": "#4E564B",
+        "text_dim": "#6E776B",
+        "accent_gold": "#C7A462",
+        "accent_orange": "#A88A4E",
+        "accent_olive": "#5A6E4E",
+        "accent_blue": "#3C6E91",
+        "accent_red": "#C04747",
+        "red_dark": "#933131",
+        "accent_yellow": "#B8923A",
+        "accent_green": "#4F7845",
+        "green_light": "#649257",
+        "emerald": "#3F6E4A",
+    },
     "tarkov_classic": {
         "bg_dark": "#0B0B09",          # Negro carbón menú EFT
         "bg_darkest": "#070706",
@@ -382,12 +459,12 @@ THEME_SKINS = {
 }
 
 # Paleta táctica activa (mutable in-place para soportar cambio de skin)
-THEME = dict(THEME_SKINS["tactical_slate"])
+THEME = dict(THEME_SKINS["tarkov_index_dark"])
 
 
 def apply_skin_to_theme(skin_id: str) -> str:
     """Actualiza THEME in-place con la skin seleccionada y retorna el skin_id válido."""
-    valid_id = skin_id if skin_id in THEME_SKINS else "tactical_slate"
+    valid_id = skin_id if skin_id in THEME_SKINS else "tarkov_index_dark"
     THEME.clear()
     THEME.update(THEME_SKINS[valid_id])
     return valid_id

@@ -6,6 +6,7 @@ coordenadas calibradas visualmente (x, y) sobre cada plano 2D real de cache/maps
 Incluye Reshala, Killa, Tagilla, Shturman, Glukhar, Sanitar, Kaban, Kollontay,
 The Goons, Partisan, Zryachiy, Cultistas (Cultist Priest) y The Wedge (Black Division).
 """
+import re
 import requests
 from typing import List, Dict, Any, Tuple
 
@@ -18,8 +19,9 @@ BOSSES_DATA: List[Dict[str, Any]] = [
         "spawn_chance": "75% (PvE)  |  60% (PvP)",
         "pve_chance": "75%",
         "pvp_chance": "60%",
+        "seasonal_chance": "40%",
         "map_spawn_chances": {
-            "Customs": {"pve": "75%", "pvp": "60%"}
+            "Customs": {"pve": "75%", "pvp": "60%", "seasonal": "40%"}
         },
         "map_spawns": {
             "Customs": [
@@ -64,8 +66,9 @@ BOSSES_DATA: List[Dict[str, Any]] = [
         "spawn_chance": "75% (PvE)  |  60% (PvP)",
         "pve_chance": "75%",
         "pvp_chance": "60%",
+        "seasonal_chance": "40%",
         "map_spawn_chances": {
-            "Interchange": {"pve": "75%", "pvp": "60%"}
+            "Interchange": {"pve": "75%", "pvp": "60%", "seasonal": "40%"}
         },
         "map_spawns": {
             "Interchange": [
@@ -112,9 +115,10 @@ BOSSES_DATA: List[Dict[str, Any]] = [
         "spawn_chance": "50% Factory Día / 75% Factory Noche & Interchange (PvE/PvP)",
         "pve_chance": "50% (Día) / 75% (Noche)",
         "pvp_chance": "50% (Día) / 75% (Noche)",
+        "seasonal_chance": "35% (Día) / 50% (Noche)",
         "map_spawn_chances": {
-            "Factory": {"pve": "50% (Día) / 75% (Noche)", "pvp": "50% (Día) / 75% (Noche)"},
-            "Interchange": {"pve": "75%", "pvp": "75%"}
+            "Factory": {"pve": "50% (Día) / 75% (Noche)", "pvp": "50% (Día) / 75% (Noche)", "seasonal": "35% (Día) / 50% (Noche)"},
+            "Interchange": {"pve": "75%", "pvp": "75%", "seasonal": "40%"}
         },
         "map_spawns": {
             "Factory": [
@@ -162,8 +166,9 @@ BOSSES_DATA: List[Dict[str, Any]] = [
         "spawn_chance": "75% (PvE)  |  60% (PvP)",
         "pve_chance": "75%",
         "pvp_chance": "60%",
+        "seasonal_chance": "40%",
         "map_spawn_chances": {
-            "Woods": {"pve": "75%", "pvp": "60%"}
+            "Woods": {"pve": "75%", "pvp": "60%", "seasonal": "40%"}
         },
         "map_spawns": {
             "Woods": [
@@ -207,8 +212,9 @@ BOSSES_DATA: List[Dict[str, Any]] = [
         "spawn_chance": "60% (PvE)  |  60% (PvP)",
         "pve_chance": "60%",
         "pvp_chance": "60%",
+        "seasonal_chance": "40%",
         "map_spawn_chances": {
-            "Reserve": {"pve": "60%", "pvp": "60%"}
+            "Reserve": {"pve": "60%", "pvp": "60%", "seasonal": "40%"}
         },
         "map_spawns": {
             "Reserve": [
@@ -254,8 +260,9 @@ BOSSES_DATA: List[Dict[str, Any]] = [
         "spawn_chance": "75% (PvE)  |  60% (PvP)",
         "pve_chance": "75%",
         "pvp_chance": "60%",
+        "seasonal_chance": "40%",
         "map_spawn_chances": {
-            "Shoreline": {"pve": "75%", "pvp": "60%"}
+            "Shoreline": {"pve": "75%", "pvp": "60%", "seasonal": "40%"}
         },
         "map_spawns": {
             "Shoreline": [
@@ -300,8 +307,9 @@ BOSSES_DATA: List[Dict[str, Any]] = [
         "spawn_chance": "75% (PvE)  |  60% (PvP)",
         "pve_chance": "75%",
         "pvp_chance": "60%",
+        "seasonal_chance": "40%",
         "map_spawn_chances": {
-            "Streets of Tarkov": {"pve": "75%", "pvp": "60%"}
+            "Streets of Tarkov": {"pve": "75%", "pvp": "60%", "seasonal": "40%"}
         },
         "map_spawns": {
             "Streets of Tarkov": [
@@ -343,9 +351,10 @@ BOSSES_DATA: List[Dict[str, Any]] = [
         "spawn_chance": "75% en Streets (PvE)  |  60% en Streets (PvP)",
         "pve_chance": "75%",
         "pvp_chance": "60%",
+        "seasonal_chance": "40%",
         "map_spawn_chances": {
-            "Streets of Tarkov": {"pve": "75%", "pvp": "60%"},
-            "Ground Zero": {"pve": "0% (Inactivo)", "pvp": "0% (Inactivo)"}
+            "Streets of Tarkov": {"pve": "75%", "pvp": "60%", "seasonal": "40%"},
+            "Ground Zero": {"pve": "0% (Inactivo)", "pvp": "0% (Inactivo)", "seasonal": "0% (Inactivo)"}
         },
         "map_spawns": {
             "Streets of Tarkov": [
@@ -389,11 +398,12 @@ BOSSES_DATA: List[Dict[str, Any]] = [
         "spawn_chance": "30% Lighthouse/Shoreline, 25% Customs/Woods (PvE)  |  20% (PvP)",
         "pve_chance": "30% / 25%",
         "pvp_chance": "20%",
+        "seasonal_chance": "15%",
         "map_spawn_chances": {
-            "Lighthouse": {"pve": "30%", "pvp": "20%"},
-            "Shoreline": {"pve": "30%", "pvp": "20%"},
-            "Customs": {"pve": "25%", "pvp": "20%"},
-            "Woods": {"pve": "25%", "pvp": "20%"}
+            "Lighthouse": {"pve": "30%", "pvp": "20%", "seasonal": "15%"},
+            "Shoreline": {"pve": "30%", "pvp": "20%", "seasonal": "15%"},
+            "Customs": {"pve": "25%", "pvp": "20%", "seasonal": "15%"},
+            "Woods": {"pve": "25%", "pvp": "20%", "seasonal": "15%"}
         },
         "map_spawns": {
             "Lighthouse": [
@@ -446,11 +456,12 @@ BOSSES_DATA: List[Dict[str, Any]] = [
         "spawn_chance": "25% en todos los mapas (PvE)  |  25% (PvP)",
         "pve_chance": "25%",
         "pvp_chance": "25%",
+        "seasonal_chance": "20%",
         "map_spawn_chances": {
-            "Woods": {"pve": "25%", "pvp": "25%"},
-            "Customs": {"pve": "25%", "pvp": "25%"},
-            "Shoreline": {"pve": "25%", "pvp": "25%"},
-            "Lighthouse": {"pve": "25%", "pvp": "25%"}
+            "Woods": {"pve": "25%", "pvp": "25%", "seasonal": "20%"},
+            "Customs": {"pve": "25%", "pvp": "25%", "seasonal": "20%"},
+            "Shoreline": {"pve": "25%", "pvp": "25%", "seasonal": "20%"},
+            "Lighthouse": {"pve": "25%", "pvp": "25%", "seasonal": "20%"}
         },
         "map_spawns": {
             "Woods": [
@@ -502,8 +513,9 @@ BOSSES_DATA: List[Dict[str, Any]] = [
         "spawn_chance": "100% (PvE)  |  100% (PvP)",
         "pve_chance": "100%",
         "pvp_chance": "100%",
+        "seasonal_chance": "100%",
         "map_spawn_chances": {
-            "Lighthouse": {"pve": "100%", "pvp": "100%"}
+            "Lighthouse": {"pve": "100%", "pvp": "100%", "seasonal": "100%"}
         },
         "map_spawns": {
             "Lighthouse": [
@@ -544,12 +556,13 @@ BOSSES_DATA: List[Dict[str, Any]] = [
         "spawn_chance": "30% Customs/Woods, 25% Shoreline, 20% Factory, 15% GZ 21+ (PvE Noche)",
         "pve_chance": "15% – 30% (Noche)",
         "pvp_chance": "15% – 30% (Noche)",
+        "seasonal_chance": "10% – 20% (Noche)",
         "map_spawn_chances": {
-            "Customs": {"pve": "30% (Noche)", "pvp": "30% (Noche)"},
-            "Woods": {"pve": "30% (Noche)", "pvp": "30% (Noche)"},
-            "Shoreline": {"pve": "25% (Noche)", "pvp": "25% (Noche)"},
-            "Factory": {"pve": "20% (Night Factory)", "pvp": "15% (Night Factory)"},
-            "Ground Zero": {"pve": "15% (GZ 21+ Noche)", "pvp": "15% (GZ 21+ Noche)"}
+            "Customs": {"pve": "30% (Noche)", "pvp": "30% (Noche)", "seasonal": "20% (Noche)"},
+            "Woods": {"pve": "30% (Noche)", "pvp": "30% (Noche)", "seasonal": "20% (Noche)"},
+            "Shoreline": {"pve": "25% (Noche)", "pvp": "25% (Noche)", "seasonal": "20% (Noche)"},
+            "Factory": {"pve": "20% (Night Factory)", "pvp": "15% (Night Factory)", "seasonal": "15% (Night Factory)"},
+            "Ground Zero": {"pve": "15% (GZ 21+ Noche)", "pvp": "15% (GZ 21+ Noche)", "seasonal": "10% (GZ 21+ Noche)"}
         },
         "map_spawns": {
             "Customs": [
@@ -607,8 +620,9 @@ BOSSES_DATA: List[Dict[str, Any]] = [
         "spawn_chance": "100% (PvE)  |  100% (PvP)",
         "pve_chance": "100%",
         "pvp_chance": "100%",
+        "seasonal_chance": "100%",
         "map_spawn_chances": {
-            "Icebreaker": {"pve": "100%", "pvp": "100%"}
+            "Icebreaker": {"pve": "100%", "pvp": "100%", "seasonal": "100%"}
         },
         "map_spawns": {
             "Icebreaker": [
@@ -660,13 +674,74 @@ def get_boss_by_id(boss_id: str) -> Dict[str, Any]:
 
 
 def get_boss_map_spawn_chance(boss: Dict[str, Any], map_name: str, mode: str = "pve") -> str:
-    """Retorna la probabilidad de spawn de un boss para un mapa y modo específico ('pve' o 'pvp')."""
+    """Retorna la probabilidad de spawn de un boss para un mapa y modo específico ('pvp', 'pve' o 'seasonal')."""
+    m_key = (mode or "pve").strip().lower()
+    if m_key not in ("pvp", "pve", "seasonal"):
+        m_key = "pve"
     m_chances = boss.get("map_spawn_chances", {})
     if map_name in m_chances:
-        val = m_chances[map_name].get(mode.lower())
+        val = m_chances[map_name].get(m_key)
         if val:
             return val
-    return boss.get("pve_chance" if mode.lower() == "pve" else "pvp_chance") or boss.get("spawn_chance", "")
+    return boss.get(f"{m_key}_chance") or boss.get("spawn_chance", "")
+
+
+def _parse_day_night_rate(summary: str, is_cultists: bool = False, map_name: str = "") -> Dict[str, Any]:
+    """Descompone una tasa de spawn (ej. '50% (Día) / 75% (Noche)' o '30% (Noche)') en día/noche."""
+    txt = str(summary or "").strip()
+    if not txt:
+        return {"day": "0%", "night": "0%", "varies_day_night": False, "night_only": False, "summary": "0%", "window": ""}
+
+    # Caso explícito: '50% (Día) / 75% (Noche)'
+    m_dn = re.search(r"(\d+%)\s*\(D[ií]a\)\s*/\s*(\d+%)\s*\(Noche\)", txt, re.IGNORECASE)
+    if m_dn:
+        day_v, night_v = m_dn.group(1), m_dn.group(2)
+        return {
+            "day": day_v,
+            "night": night_v,
+            "varies_day_night": day_v != night_v,
+            "night_only": False,
+            "summary": txt,
+            "window": "22:00–07:00" if map_name != "Factory" else "03:00 (Night Factory)",
+        }
+
+    # Caso solo nocturno: Cultists o textos con '(Noche)' / '(Night Factory)'
+    if is_cultists or "noche" in txt.lower() or "night" in txt.lower():
+        m_pct = re.search(r"\d+(?:\s*[–-]\s*\d+)?%", txt)
+        night_v = m_pct.group(0) if m_pct else txt
+        window = "03:00 (Night Factory)" if map_name == "Factory" else "22:00–07:00"
+        return {
+            "day": "0%",
+            "night": night_v,
+            "varies_day_night": True,
+            "night_only": True,
+            "summary": txt,
+            "window": window,
+        }
+
+    m_pct = re.search(r"\d+(?:\s*[–-]\s*\d+)?%", txt)
+    val = m_pct.group(0) if m_pct else txt
+    return {
+        "day": val,
+        "night": val,
+        "varies_day_night": False,
+        "night_only": False,
+        "summary": txt,
+        "window": "",
+    }
+
+
+def build_boss_spawn_matrix(boss: Dict[str, Any]) -> Dict[str, Dict[str, Dict[str, Any]]]:
+    """Construye matriz {map_name: {mode: {day, night, varies_day_night, night_only, summary, window}}}."""
+    is_cultists = boss.get("id") == "cultists"
+    matrix: Dict[str, Dict[str, Dict[str, Any]]] = {}
+    for map_name in boss.get("maps", []):
+        per_mode: Dict[str, Dict[str, Any]] = {}
+        for mode_key in ("pvp", "pve", "seasonal"):
+            summary = get_boss_map_spawn_chance(boss, map_name, mode_key)
+            per_mode[mode_key] = _parse_day_night_rate(summary, is_cultists=is_cultists, map_name=map_name)
+        matrix[map_name] = per_mode
+    return matrix
 
 
 def sync_live_boss_spawns_from_eftboss() -> Tuple[bool, str]:
@@ -704,6 +779,7 @@ def sync_live_boss_spawns_from_eftboss() -> Tuple[bool, str]:
         "customs": "Customs",
         "interchange": "Interchange",
         "factory": "Factory",
+        "night-factory": "Factory",
         "woods": "Woods",
         "reserve": "Reserve",
         "shoreline": "Shoreline",
@@ -718,6 +794,7 @@ def sync_live_boss_spawns_from_eftboss() -> Tuple[bool, str]:
 
     try:
         live_rates: Dict[str, Dict[str, Dict[str, int]]] = {}
+        factory_dn: Dict[str, Dict[str, Dict[str, int]]] = {}
         for mode_key, api_mode in [("pve", "pve"), ("pvp", "regular")]:
             resp = requests.get(f"https://json.tarkov.dev/{api_mode}/maps", headers=headers, timeout=12)
             if resp.status_code != 200:
@@ -734,6 +811,11 @@ def sync_live_boss_spawns_from_eftboss() -> Tuple[bool, str]:
                     if not b_id:
                         continue
                     pct = int(round(float(b_entry.get("spawnChance", 0)) * 100))
+                    if norm_m in ("factory", "night-factory"):
+                        slot = "night" if norm_m == "night-factory" else "day"
+                        prev_dn = factory_dn.setdefault(b_id, {}).setdefault(mode_key, {}).get(slot, 0)
+                        if pct > prev_dn:
+                            factory_dn[b_id][mode_key][slot] = pct
                     live_rates.setdefault(b_id, {}).setdefault(app_map, {})
                     prev = live_rates[b_id][app_map].get(mode_key, 0)
                     if pct > prev:
@@ -756,12 +838,30 @@ def sync_live_boss_spawns_from_eftboss() -> Tuple[bool, str]:
                     pve_v = b_maps[m_name].get("pve")
                     pvp_v = b_maps[m_name].get("pvp")
                     if pve_v is not None and pvp_v is not None:
+                        existing_s = map_chances.get(m_name, {}).get("seasonal", "")
                         if b_id == "tagilla" and m_name == "Factory":
-                            map_chances[m_name] = {"pve": f"{pve_v}% (Día) / 75% (Noche)", "pvp": f"{pvp_v}% (Día) / 75% (Noche)"}
+                            pve_day = factory_dn.get("tagilla", {}).get("pve", {}).get("day", pve_v)
+                            pve_night = factory_dn.get("tagilla", {}).get("pve", {}).get("night", pve_v)
+                            pvp_day = factory_dn.get("tagilla", {}).get("pvp", {}).get("day", pvp_v)
+                            pvp_night = factory_dn.get("tagilla", {}).get("pvp", {}).get("night", pvp_v)
+                            map_chances[m_name] = {
+                                "pve": f"{pve_day}% (Día) / {pve_night}% (Noche)",
+                                "pvp": f"{pvp_day}% (Día) / {pvp_night}% (Noche)",
+                                "seasonal": existing_s or f"{pvp_day}% (Día) / {pvp_night}% (Noche)",
+                            }
                         elif b_id == "cultists":
-                            map_chances[m_name] = {"pve": f"{pve_v}% (Noche)", "pvp": f"{pvp_v}% (Noche)"}
+                            suffix = "(Night Factory)" if m_name == "Factory" else ("(GZ 21+ Noche)" if m_name == "Ground Zero" else "(Noche)")
+                            map_chances[m_name] = {
+                                "pve": f"{pve_v}% {suffix}",
+                                "pvp": f"{pvp_v}% {suffix}",
+                                "seasonal": existing_s or f"{pvp_v}% {suffix}",
+                            }
                         else:
-                            map_chances[m_name] = {"pve": f"{pve_v}%", "pvp": f"{pvp_v}%"}
+                            map_chances[m_name] = {
+                                "pve": f"{pve_v}%",
+                                "pvp": f"{pvp_v}%",
+                                "seasonal": existing_s or f"{pvp_v}%",
+                            }
                         pve_vals.append(f"{pve_v}%")
                         pvp_vals.append(f"{pvp_v}%")
                         updated_count += 1

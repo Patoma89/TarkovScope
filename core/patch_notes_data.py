@@ -6,6 +6,29 @@ from typing import Any, Dict, List
 
 PATCH_NOTES: List[Dict[str, Any]] = [
     {
+        "version": "3.0.0",
+        "tag": "Major Release",
+        "title_es": "Icebreaker & Terminal Modulares, Bosses PvP/PvE/Seasonal + Día/Noche, Reloj Cultistas, Lightkeeper & Discord",
+        "title_en": "Modular Icebreaker & Terminal, Bosses PvP/PvE/Seasonal + Day/Night, Cultist Clock, Lightkeeper & Discord",
+        "items": [
+            {
+                "kind": "NEW",
+                "es": "Rediseño modular de Icebreaker (Boreas) y Terminal con 4 submenús sticky, checklists interactivas, 4 finales dedicados con objetivo activo y Master-Detail Stepper (6 fases Boreas / Etapas 01–12 Terminal).",
+                "en": "Modular redesign of Icebreaker (Boreas) and Terminal with 4 sticky sub-tabs, interactive checklists, 4 dedicated endings with active target route and Master-Detail Stepper (6 Boreas phases / Terminal Stages 01–12).",
+            },
+            {
+                "kind": "NEW",
+                "es": "Bosses & Enemies v3.0 con tasas comparativas PvP / PvE / Seasonal, filtro y variaciones Día/Noche, reloj dual de Tarkov en barra superior y en Bosses con indicador Cultistas ON/OFF y cuenta regresiva, y corrección del spawn único de The Wedge en Deck 3 de Icebreaker.",
+                "en": "Bosses & Enemies v3.0 featuring PvP / PvE / Seasonal spawn comparisons, Day/Night variations & filter, live dual Tarkov clock in header and Bosses with Cultists ON/OFF countdown, plus fixed single Deck 3 Icebreaker spawn for The Wedge.",
+            },
+            {
+                "kind": "NEW",
+                "es": "Perfiles independientes por modo (PvP / PvE / Seasonal), guía completa de Lightkeeper (To the Light 01–09), Quest Planner, 8 skins oficiales (incluyendo TarkovIndex Dark/Light) e invitación oficial de Discord.",
+                "en": "Independent mode profiles (PvP / PvE / Seasonal), complete Lightkeeper guide (To the Light 01–09), Quest Planner, 8 official skins (including TarkovIndex Dark/Light) and official Discord server invite.",
+            },
+        ],
+    },
+    {
         "version": "2.1.0",
         "tag": "Quality of Life Release",
         "title_es": "Checklist Pre-Raid Persistente, Atajo Global Ctrl+Alt+T & Aislamiento de Tests",

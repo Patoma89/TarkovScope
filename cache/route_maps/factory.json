@@ -1,11 +1,10 @@
 {
- "zoom": 3,
+ "zoom": 3.370013977580346,
  "origin_px": [
-  80,
-  110
+  104.47895059933447,
+  143.3698426545185
  ],
- "source": "tiles",
- "tiles": "64/64",
+ "source": "svg",
  "map": "factory",
  "transform": [
   1.629,
@@ -14,7 +13,7 @@
   139.3
  ],
  "coordinateRotation": 90,
- "width": 1720,
- "height": 1858,
+ "width": 2221,
+ "height": 2400,
  "image": "factory.jpg"
 }

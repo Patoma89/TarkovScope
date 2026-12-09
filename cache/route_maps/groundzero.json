@@ -1,11 +1,10 @@
 {
- "zoom": 3,
+ "zoom": 3.230442636057631,
  "origin_px": [
-  294,
-  0
+  345.6138155424853,
+  1.1638092854459485
  ],
- "source": "tiles",
- "tiles": "48/48",
+ "source": "svg",
  "map": "groundzero",
  "transform": [
   0.524,
@@ -14,7 +13,7 @@
   65.1
  ],
  "coordinateRotation": 180,
- "width": 1460,
- "height": 2047,
+ "width": 1711,
+ "height": 2400,
  "image": "groundzero.jpg"
 }

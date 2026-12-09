@@ -1,483 +1,557 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-skin="tarkov_index_dark" data-theme-mode="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TTC v2.0 — Tactical Tarkov Companion</title>
+  <title>TTC — Tactical Tarkov Companion</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <div class="app-shell" id="app-shell">
-    <!-- ==================== SIDEBAR ==================== -->
+    <!-- ==================== SIDEBAR TTC ==================== -->
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <div class="brand-mark">
-          <div class="brand-emblem" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+        <button class="brand-home-btn" data-tab="command_center" type="button" aria-label="TTC Overview">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
               <circle cx="12" cy="12" r="8"/>
               <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
               <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
             </svg>
-          </div>
-          <div class="brand-titles">
-            <span class="brand-name">TTC</span>
-            <span class="brand-sub">TACTICAL COMPANION</span>
-          </div>
-        </div>
-        <button class="icon-btn" id="btn-collapse" title="Colapsar barra lateral">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M15 18l-6-6 6-6"/>
-          </svg>
+          </span>
+          <span class="brand-titles">
+            <span class="brand-name"><span>TTC</span> Companion</span>
+            <span class="brand-sub" data-i18n="brand_sub">TACTICAL TARKOV COMPANION</span>
+          </span>
         </button>
       </div>
 
       <nav class="sidebar-nav" id="sidebar-nav">
-        <div class="nav-section-label" data-i18n="nav_overview">Vista General</div>
-        <button class="nav-item active" data-tab="command_center">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          <span class="nav-label" data-i18n="tab_cc">Centro de Mando</span>
-          <span class="nav-badge live">LIVE</span>
+        <div class="nav-section-label" data-i18n="nav_kb">KNOWLEDGE BASE</div>
+        <button class="nav-item active" data-tab="command_center" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+          <span class="nav-label" data-i18n="tab_cc">Overview</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
         </button>
 
-        <div class="nav-section-label" data-i18n="nav_raid">Incursión &amp; Mapas</div>
-        <button class="nav-item" data-tab="maps">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
-          <span class="nav-label" data-i18n="tab_maps">Mapas 2D</span>
+        <div class="nav-section-label" data-i18n="nav_prog">PROGRESSION</div>
+        <button class="nav-item" data-tab="quests" data-subtab="quests" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          <span class="nav-label" data-i18n="tab_quests">Quests</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
         </button>
-        <button class="nav-item" data-tab="bosses">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="6"/><path d="M9 15v4M15 15v4M9 10h.01M15 10h.01M10 19h4"/></svg>
-          <span class="nav-label" data-i18n="tab_bosses">Bosses &amp; IA</span>
+        <button class="nav-item" data-tab="raid_planner" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+          <span class="nav-label" data-i18n="tab_raid_planner">Quest Planner</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
         </button>
-        <button class="nav-item" data-tab="keys">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3"/></svg>
-          <span class="nav-label" data-i18n="tab_keys">Llaves &amp; Intel</span>
+        <button class="nav-item" data-tab="story_quests" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 6a2 2 0 0 1 2-2h7v16H4a2 2 0 0 0-2 2V6z"/><path d="M22 6a2 2 0 0 0-2-2h-7v16h7a2 2 0 0 1 2 2V6z"/></svg>
+          <span class="nav-label" data-i18n="tab_story">Main Story</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
+        </button>
+        <button class="nav-item" data-tab="road_to_kappa" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+          <span class="nav-label" data-i18n="tab_kappa">Road to Kappa</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
+        </button>
+        <button class="nav-item" data-tab="lightkeeper" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2L9 8h6l-3-6z"/><path d="M9 8l-2 14h10l-2-14"/><path d="M5 22h14"/></svg>
+          <span class="nav-label" data-i18n="tab_lightkeeper">Lightkeeper</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
+        </button>
+        <button class="nav-item" data-tab="icebreaker" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>
+          <span class="nav-label" data-i18n="tab_icebreaker">Icebreaker</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
+        </button>
+        <button class="nav-item" data-tab="terminal" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
+          <span class="nav-label" data-i18n="tab_terminal">Terminal</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
+        </button>
+        <button class="nav-item" data-tab="season_docs" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span class="nav-label" data-i18n="tab_kord_breach">Kord Breach</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
+        </button>
+        <button class="nav-item" data-tab="pmc_systems" data-subtab="skills" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span class="nav-label" data-i18n="tab_skills">Skills &amp; Mastery</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
+        </button>
+        <button class="nav-item" data-tab="pmc_systems" data-subtab="achievements" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+          <span class="nav-label" data-i18n="tab_ach">Achievements</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
         </button>
 
-        <div class="nav-section-label" data-i18n="nav_prog">Progresión</div>
-        <button class="nav-item" data-tab="quests">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          <span class="nav-label" data-i18n="tab_quests">Quests &amp; Rutas</span>
+        <div class="nav-section-label" data-i18n="nav_items_combat">ITEMS &amp; COMBAT</div>
+        <button class="nav-item" data-tab="flea" data-subtab="fir" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+          <span class="nav-label" data-i18n="tab_items">Items</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
         </button>
-        <button class="nav-item" data-tab="season_docs">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          <span class="nav-label" data-i18n="tab_season_docs">Kord Breach</span>
-          <span class="nav-badge" style="background:rgba(16,185,129,.18);color:var(--accent-emerald);border:1px solid rgba(16,185,129,.4)">S1</span>
+        <button class="nav-item" data-tab="containers" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="nav-label" data-i18n="tab_containers">Secure Containers</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
         </button>
-
-        <div class="nav-section-label" data-i18n="nav_combat">Combate</div>
-        <button class="nav-item" data-tab="weapons">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h14l4-2v4l-4 2H9l-2 5H4l1.5-5H3z"/></svg>
-          <span class="nav-label" data-i18n="tab_weapons">Armería &amp; Gunsmith</span>
+        <button class="nav-item" data-tab="weapons" data-subtab="arsenal" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>
+          <span class="nav-label" data-i18n="tab_weapons">Weapons</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
         </button>
-        <button class="nav-item" data-tab="ballistics">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          <span class="nav-label" data-i18n="tab_ballistics">Balística &amp; Blindaje</span>
+        <button class="nav-item" data-tab="weapons" data-subtab="builder" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+          <span class="nav-label" data-i18n="tab_builder">Weapon Builder</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
         </button>
-
-        <div class="nav-section-label" data-i18n="nav_econ">Economía &amp; PMC</div>
-        <button class="nav-item" data-tab="flea">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-          <span class="nav-label" data-i18n="tab_flea">Hideout &amp; Flea</span>
+        <button class="nav-item" data-tab="ballistics" data-subtab="matrix" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span class="nav-label" data-i18n="tab_ammo">Ammunition</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
         </button>
-        <button class="nav-item" data-tab="containers">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>
-          <span class="nav-label" data-i18n="tab_containers">Contenedores &amp; Rigs</span>
+        <button class="nav-item" data-tab="ballistics" data-subtab="armor" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="nav-label" data-i18n="tab_armour">Armour</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
         </button>
-        <button class="nav-item" data-tab="medical">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
-          <span class="nav-label" data-i18n="tab_medical">Médico &amp; Comida</span>
-        </button>
-        <button class="nav-item" data-tab="pmc_systems">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span class="nav-label" data-i18n="tab_pmc">PMC, Skills &amp; Logros</span>
+        <button class="nav-item" data-tab="ballistics" data-subtab="duel" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/></svg>
+          <span class="nav-label" data-i18n="tab_duel">Ammo vs Armour</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
         </button>
 
-        <div class="nav-section-label" data-i18n="nav_extras">Extras</div>
-        <button class="nav-item" data-tab="lore">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          <span class="nav-label" data-i18n="tab_lore">Lore &amp; Universo</span>
+        <div class="nav-section-label" data-i18n="nav_raid">LOCATIONS &amp; ENCOUNTERS</div>
+        <button class="nav-item" data-tab="maps" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          <span class="nav-label" data-i18n="tab_maps">Maps</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
+        </button>
+        <button class="nav-item" data-tab="bosses" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="10" r="6"/><path d="M9 15v4M15 15v4M9 10h.01M15 10h.01M10 19h4"/></svg>
+          <span class="nav-label" data-i18n="tab_bosses">Bosses &amp; Enemies</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
+        </button>
+
+        <div class="nav-section-label" data-i18n="nav_eco">ECONOMY &amp; HIDEOUT</div>
+        <button class="nav-item" data-tab="quests" data-subtab="traders" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          <span class="nav-label" data-i18n="tab_traders">Traders</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
+        </button>
+        <button class="nav-item" data-tab="flea" data-subtab="hideout" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 20h18"/><path d="M5 20V8l7-4 7 4v12"/><path d="M9 20v-6h6v6"/></svg>
+          <span class="nav-label" data-i18n="tab_hideout">Hideout</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
+        </button>
+        <button class="nav-item" data-tab="flea" data-subtab="crafts" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 3h6v4l4 8a3 3 0 0 1-2.7 4.3H7.7A3 3 0 0 1 5 15l4-8V3z"/></svg>
+          <span class="nav-label" data-i18n="tab_crafting">Crafting</span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
+        </button>
+
+        <div class="nav-section-label muted" data-i18n="nav_info">GAME INFORMATION</div>
+        <button class="nav-item nav-item-tall" id="btn-nav-patch-notes" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="nav-text-stack">
+            <span class="nav-label" data-i18n="tab_patch_notes">Patch Notes</span>
+            <span class="nav-sublabel" data-i18n="tab_patch_sub">Historial TTC y novedades</span>
+          </span>
+          <span class="nav-chevron" aria-hidden="true">›</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <div class="footer-controls" style="justify-content:space-between">
-          <button class="skin-select-btn" id="btn-socials" title="Mis Redes — Twitch & YouTube (@Patoma89)" style="flex:1;justify-content:center;gap:6px">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.2"><path d="M21 2H3v16h5v4l4-4h5l4-4V2zm-10 9V7m5 4V7"/></svg>
-            <span class="footer-text" data-i18n="btn_socials">Redes</span>
-          </button>
-          <button class="icon-btn" id="btn-github-update" title="Buscar actualización en GitHub">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-          </button>
-          <button class="icon-btn" id="btn-export-profile" title="Exportar Perfil (perfil_ttc.json)">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          </button>
-          <button class="icon-btn" id="btn-patch-notes" title="Notas de Versión">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          </button>
-        </div>
-        <div class="footer-status">
-          <span class="status-pill"><span class="pulse-dot"></span><span class="footer-text">RAM Zero-Lag</span></span>
-          <span class="footer-text" id="app-ver-lbl">v2.1.0</span>
+        <div class="sidebar-footer-card">
+          <div class="footer-status-row">
+            <span class="pulse-dot"></span>
+            <span class="footer-status-green" data-i18n="footer_status">Offline en cada PC</span>
+          </div>
+          <div class="footer-sub" data-i18n="footer_sub">Sin cuentas ni registro · SQLite local</div>
+          <div class="sidebar-social-row">
+            <button class="sidebar-social-btn is-twitch" data-social="twitch" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2L2 6v14h5v2h3l2-2h4l6-6V2H4zm16 11l-3 3h-5l-3 3v-3H5V4h15v9z"/><path d="M11 7h2v5h-2zm5 0h2v5h-2z"/></svg>
+              <span>Twitch</span>
+            </button>
+            <button class="sidebar-social-btn is-youtube" data-social="youtube" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="var(--ti-shell)"/></svg>
+              <span>YouTube</span>
+            </button>
+            <button class="sidebar-social-btn is-discord" data-social="discord" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19.54 5.33A16.2 16.2 0 0 0 15.5 4l-.2.4a14.4 14.4 0 0 1 3.46 1.72 12.2 12.2 0 0 0-13.52 0A14.4 14.4 0 0 1 8.7 4.4L8.5 4a16.2 16.2 0 0 0-4.04 1.33C2 9.1 1.33 12.78 1.66 16.4a16.4 16.4 0 0 0 4.96 2.52l.6-1a10.7 10.7 0 0 1-1.66-.8l.4-.32a11.7 11.7 0 0 0 12.08 0l.4.32a10.7 10.7 0 0 1-1.66.8l.6 1a16.4 16.4 0 0 0 4.96-2.52c.4-4.2-.68-7.84-2.8-11.07zM9.2 14.2c-.86 0-1.58-.8-1.58-1.78s.7-1.78 1.58-1.78c.88 0 1.6.8 1.58 1.78 0 .98-.7 1.78-1.58 1.78zm5.6 0c-.86 0-1.58-.8-1.58-1.78s.7-1.78 1.58-1.78c.88 0 1.6.8 1.58 1.78 0 .98-.7 1.78-1.58 1.78z"/></svg>
+              <span>Discord</span>
+            </button>
+          </div>
         </div>
       </div>
     </aside>
 
-    <!-- ==================== MAIN AREA ==================== -->
-    <div class="main-area">
-      <header class="top-hud">
-        <button class="hud-search-trigger" id="btn-open-search">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-          <span data-i18n="hud_search">Buscar quests, munición, llaves, bosses...</span>
-          <span class="kbd-badge">Ctrl+K</span>
-        </button>
+    <!-- ==================== ESCENARIO PRINCIPAL ==================== -->
+    <div class="main-stage">
+      <header class="top-header">
+        <div class="top-header-left">
+          <button class="hud-pill-btn" id="btn-open-search" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <span data-i18n="hud_search_short">Buscar</span>
+            <span class="hud-kbd">Ctrl+K</span>
+          </button>
+          <div class="ti-breadcrumb"><strong>TTC</strong><span id="ti-breadcrumb-trail"></span></div>
+        </div>
 
-        <div class="hud-right">
-          <div class="hud-clock-pill" id="hud-clock-pill">
-            <span id="hud-clock-left">--:--:--</span>
-            <span style="opacity:0.4">|</span>
-            <span id="hud-clock-right">--:--:--</span>
-            <span class="cultist-tag" id="hud-cultist-tag">CULTISTS</span>
-          </div>
-          <select class="t-select" id="hud-skin-select" title="Cambiar Skin (6 temas oficiales)" style="height:32px;border-radius:999px;font-size:11.5px;font-weight:700;padding:0 10px;border-color:rgba(var(--accent-gold-rgb),0.4)"></select>
-          <button class="icon-btn" id="btn-pin-top" title="Siempre encima · Atajo global: Ctrl+Alt+T">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-              <path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
-            </svg>
+        <div class="top-header-right">
+          <button class="hud-pill-btn hud-clock-btn" id="hud-raid-clock" type="button" title="Horario In-Raid de Tarkov y ventana de Cultistas (22:00–07:00)">
+            <span id="hud-clock-slots">--:-- · --:--</span>
+            <span class="hud-cultist-badge is-off" id="hud-cultist-badge">🕯️ --</span>
           </button>
-          <button class="hud-chip sync-ok" id="btn-sync" title="Sincronizar datos">
-            <span class="pulse-dot"></span>
-            <span id="sync-lbl">SYNC OK</span>
+          <button class="hud-pill-btn" id="btn-lang-quick" type="button" title="ES / EN">ES</button>
+          <button class="hud-pill-btn" id="btn-update-gh" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="btn_update">Actualizar</span>
           </button>
-          <button class="hud-chip" id="btn-lang-toggle" title="Cambiar Idioma (ES / EN)">ES</button>
-          <div class="hud-pmc-pill" title="Nivel actual de tu PMC (1-79)">
-            <span data-i18n="hud_pmc_lvl">PMC Nv.</span>
-            <input type="number" id="hud-pmc-level" min="1" max="79" value="1" />
-            <span style="opacity:0.35">·</span>
-            <span id="hud-prestige-chip" style="color:var(--accent-amber);font-weight:800">P0</span>
-          </div>
+          <button class="hud-pill-btn" id="btn-theme-toggle" type="button" title="Claro / Oscuro">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span id="theme-toggle-lbl">Dark</span>
+          </button>
+          <button class="hud-pill-btn" id="btn-open-profile" type="button">
+            <span id="btn-profile-lbl">Perfil · Nv.1</span>
+          </button>
         </div>
       </header>
 
-      <main class="content-scroll" id="content-scroll">
-        <!-- VISTA: CENTRO DE MANDO -->
-        <section id="view-command_center">
-          <div class="hero-strip">
-            <div>
-              <h1 class="hero-title" id="cc-hero-title">CENTRO DE MANDO <span>TÁCTICO</span></h1>
-              <p class="hero-sub" data-i18n="cc_hero_sub">Estado operativo de incursión, progreso Kappa y logística de refugio en tiempo real.</p>
-            </div>
-            <button class="btn-primary-gold" id="btn-plan-raid">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-              <span data-i18n="btn_plan_raid">Planear Raid Óptima</span>
-            </button>
+      <div class="content-scroll" id="content-scroll">
+        <div class="content-inner">
+          <div class="ti-back-row" id="ti-back-row" style="display:none">
+            <button class="ti-return-btn" id="btn-nav-back" type="button">← Overview</button>
           </div>
 
-          <!-- 4 KPI CARDS (CLICKEABLES HACIA SU SECCIÓN) -->
-          <div class="kpi-grid">
-            <div class="glass-card kpi-card clickable-card" data-goto="quests" title="Ir a Quests & Rutas">
-              <div class="kpi-card-title"><span>Quests</span><span id="kpi-q-unlocked" style="color:var(--text-muted);font-size:11px">0 listas</span></div>
-              <div class="kpi-card-body">
-                <div class="ring-wrap">
-                  <svg class="ring-svg" viewBox="0 0 72 72">
-                    <circle class="ring-track" cx="36" cy="36" r="29"/>
-                    <circle class="ring-fill" id="ring-quests" cx="36" cy="36" r="29" stroke-dasharray="182.2" stroke-dashoffset="182.2"/>
-                  </svg>
-                  <div class="ring-center" id="ring-quests-pct">0%</div>
-                </div>
-                <div class="kpi-metrics">
-                  <div class="kpi-big-num" id="kpi-quests-num">0/459</div>
-                  <svg class="kpi-spark" viewBox="0 0 120 20" preserveAspectRatio="none"><polyline fill="none" stroke="var(--accent-gold)" stroke-width="1.8" points="0,16 18,14 36,15 54,10 72,11 90,7 108,5 120,3"/></svg>
-                  <span class="kpi-pill" id="kpi-q-pill">Abrir Quests →</span>
+          <!-- ==================== OVERVIEW TTC ==================== -->
+          <section id="view-command_center">
+            <div class="ti-mode-strip">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <div class="ti-eyebrow" style="margin:0" data-i18n="mode_select_title">SELECT GAME MODE</div>
+                <div style="font-size:12px;color:var(--ti-text-muted)" data-i18n="mode_select_sub">Cambiá entre perfiles de progresión independientes.</div>
+              </div>
+              <div class="ti-mode-grid">
+                <button class="ti-mode-card active" data-game-mode="pvp" type="button">
+                  <span class="ti-mode-card-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></span>
+                  <span class="ti-mode-card-txt">
+                    <span class="ti-mode-card-name">PvP</span>
+                    <span class="ti-mode-card-desc" data-i18n="mode_pvp_sub">PvP Permanente</span>
+                  </span>
+                  <span class="ti-mode-radio"></span>
+                </button>
+                <button class="ti-mode-card" data-game-mode="pve" type="button">
+                  <span class="ti-mode-card-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                  <span class="ti-mode-card-txt">
+                    <span class="ti-mode-card-name">PvE</span>
+                    <span class="ti-mode-card-desc" data-i18n="mode_pve_sub">PvE Permanente</span>
+                  </span>
+                  <span class="ti-mode-radio"></span>
+                </button>
+                <button class="ti-mode-card" data-game-mode="seasonal" type="button">
+                  <span class="ti-mode-card-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+                  <span class="ti-mode-card-txt">
+                    <span class="ti-mode-card-name">Seasonal</span>
+                    <span class="ti-mode-card-desc">Kord Breach</span>
+                  </span>
+                  <span class="ti-mode-radio"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ti-home-hero">
+              <img class="ti-home-hero-img" src="/cache/story_chapters/the_ticket_banner.png" alt="" />
+              <div class="ti-home-hero-scrim"></div>
+              <div class="ti-home-hero-body">
+                <div class="ti-eyebrow" style="color:var(--ti-gold)" data-i18n="ref_library">BASE DE DATOS TÁCTICA OFFLINE</div>
+                <h1 class="ti-home-title" data-i18n-html="cc_hero_html">TACTICAL TARKOV<br><span>COMPANION.</span></h1>
+                <p class="ti-home-sub" data-i18n="cc_hero_sub">Quests con pines exactos en mapa, Quest Planner, mapa interactivo Kord Breach, Lightkeeper, Skills 0–51, armas, munición y refugio en tu PC.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                  <button class="ti-btn-gold" data-goto="raid_planner" type="button" data-i18n="btn_plan_raid">Abrir Quest Planner →</button>
+                  <button class="ti-btn-dark" data-goto="season_docs" type="button" data-i18n="btn_open_kord">Abrir Kord Breach →</button>
+                  <button class="ti-btn-dark" id="btn-scroll-browse" type="button" data-i18n="btn_explore_db">Explorar la base de datos ↓</button>
                 </div>
               </div>
             </div>
 
-            <div class="glass-card kpi-card clickable-card" data-goto="flea" title="Ir a Hideout, FiR & Collector">
-              <div class="kpi-card-title"><span>Kappa Collector</span><span id="kpi-k-missing" style="color:var(--text-muted);font-size:11px">44 FiR</span></div>
-              <div class="kpi-card-body">
-                <div class="ring-wrap">
-                  <svg class="ring-svg" viewBox="0 0 72 72">
-                    <circle class="ring-track" cx="36" cy="36" r="29"/>
-                    <circle class="ring-fill emerald" id="ring-kappa" cx="36" cy="36" r="29" stroke-dasharray="182.2" stroke-dashoffset="182.2"/>
-                  </svg>
-                  <div class="ring-center" id="ring-kappa-pct">0%</div>
-                </div>
-                <div class="kpi-metrics">
-                  <div class="kpi-big-num" id="kpi-kappa-num">0/44</div>
-                  <svg class="kpi-spark" viewBox="0 0 120 20" preserveAspectRatio="none"><polyline fill="none" stroke="var(--accent-emerald)" stroke-width="1.8" points="0,17 20,15 40,13 60,14 80,9 100,6 120,4"/></svg>
-                  <span class="kpi-pill" style="color:var(--accent-emerald);border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.12)">Collector →</span>
-                </div>
+            <div id="ti-browse-section">
+              <h2 class="ti-section-title" data-i18n="browse_db">Explorar la base de datos</h2>
+              <p class="ti-page-sub" data-i18n="browse_db_sub">Todo lo que necesitás, organizado en un solo lugar.</p>
+
+              <div class="ti-db-grid">
+                <button class="ti-db-card" data-goto="quests" data-subtab="quests" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_quests_t">Quests</h3>
+                  <p class="ti-db-desc" data-i18n="card_quests_d">Objetivos con pines marcados en mapa, recompensas y guías de los 11 traders.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="raid_planner" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_planner_t">Quest Planner</h3>
+                  <p class="ti-db-desc" data-i18n="card_planner_d">Secuencia óptima de raids según tus metas y ruta mínima desde el spawn.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="season_docs" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_kord_t">Kord Breach</h3>
+                  <p class="ti-db-desc" data-i18n="card_kord_d">Mapa interactivo de documentos Season 1 (kordmap.wiki) y guía offline.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="lightkeeper" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L9 8h6l-3-6z"/><path d="M9 8l-2 14h10l-2-14"/><path d="M5 22h14"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_lk_t">Lightkeeper</h3>
+                  <p class="ti-db-desc" data-i18n="card_lk_d">Guía completa de acceso a la isla (To the Light 01–09), DSP y recompensas.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="icebreaker" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_icebreaker_t">Icebreaker</h3>
+                  <p class="ti-db-desc" data-i18n="card_icebreaker_d">Expedición al rompehielos Boreas, tarifas, escalado Solo/Duo/Trio y tarjetas.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="terminal" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><line x1="9" y1="11" x2="15" y2="11"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_terminal_t">Terminal</h3>
+                  <p class="ti-db-desc" data-i18n="card_terminal_d">Incursión final en el puerto Terminal, 4 finales, Black Division y RUAF.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="story_quests" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6a2 2 0 0 1 2-2h7v16H4a2 2 0 0 0-2 2V6z"/><path d="M22 6a2 2 0 0 0-2-2h-7v16h7a2 2 0 0 1 2 2V6z"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_story_t">Main Story</h3>
+                  <p class="ti-db-desc" data-i18n="card_story_d">Los 10 capítulos de la campaña principal, investigaciones, finales y galerías.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="road_to_kappa" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_kappa_t">Road to Kappa</h3>
+                  <p class="ti-db-desc" data-i18n="card_kappa_d">Misiones obligatorias de Collector y los 44 ítems Found in Raid del alijo Kappa.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="pmc_systems" data-subtab="skills" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_skills_t">Skills &amp; Mastery</h3>
+                  <p class="ti-db-desc" data-i18n="card_skills_d">Simulador interactivo 0–51, efectos por nivel, Perks Élite y Prestige 1–6.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="pmc_systems" data-subtab="achievements" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_ach_t">Achievements</h3>
+                  <p class="ti-db-desc" data-i18n="card_ach_d">Requisitos, rareza, emblemas oficiales y seguimiento de los 235 logros.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="flea" data-subtab="fir" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_items_t">Items</h3>
+                  <p class="ti-db-desc" data-i18n="card_items_d">Ítems FiR, Collector Kappa, Llaves, Medicina y Trueques con miniaturas reales.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="containers" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_cont_t">Secure Containers</h3>
+                  <p class="ti-db-desc" data-i18n="card_cont_d">Contenedores seguros, rigs, mochilas y comparativa SICC vs Docs.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="weapons" data-subtab="arsenal" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_weapons_t">Weapons</h3>
+                  <p class="ti-db-desc" data-i18n="card_weapons_d">Las 118 armas con calibre, cadencia RPM, ergonomía y builds meta.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="weapons" data-subtab="builder" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_builder_t">Weapon Builder</h3>
+                  <p class="ti-db-desc" data-i18n="card_builder_d">Workbench interactivo de accesorios por ranura con stats y miniaturas reales.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="ballistics" data-subtab="matrix" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_ammo_t">Ammunition</h3>
+                  <p class="ti-db-desc" data-i18n="card_ammo_d">Compará daño, penetración, daño de armadura y velocidad de 203 proyectiles.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="ballistics" data-subtab="armor" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_armour_t">Armour</h3>
+                  <p class="ti-db-desc" data-i18n="card_armour_d">261 chalecos, placas balísticas Clases 1–6, cascos, visores y auriculares.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="ballistics" data-subtab="duel" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_duel_t">Ammo vs Armour</h3>
+                  <p class="ti-db-desc" data-i18n="card_duel_d">Simulador de penetración por clase, STK, TTK y enfrentamiento contra Bosses.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="maps" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_maps_t">Maps</h3>
+                  <p class="ti-db-desc" data-i18n="card_maps_d">Ubicaciones, extracciones PMC/Scav, zonas de bosses y marcadores propios.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="bosses" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="10" r="6"/><path d="M9 15v4M15 15v4"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_bosses_t">Bosses &amp; Enemies</h3>
+                  <p class="ti-db-desc" data-i18n="card_bosses_d">Bosses con tasas PvP/PvE, escoltas, vida total y las 6 facciones enemigas.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="quests" data-subtab="traders" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_traders_t">Traders</h3>
+                  <p class="ti-db-desc" data-i18n="card_traders_d">Comerciantes, inventario por nivel LL1–LL4, requisitos y desbloqueos.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="flea" data-subtab="hideout" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18"/><path d="M5 20V8l7-4 7 4v12"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_hideout_t">Hideout</h3>
+                  <p class="ti-db-desc" data-i18n="card_hideout_d">26 estaciones del Refugio, niveles, requisitos y seguimiento visual.</p>
+                </button>
+
+                <button class="ti-db-card" data-goto="flea" data-subtab="crafts" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3h6v4l4 8a3 3 0 0 1-2.7 4.3H7.7A3 3 0 0 1 5 15l4-8V3z"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_crafting_t">Crafting</h3>
+                  <p class="ti-db-desc" data-i18n="card_crafting_d">Recetas, materiales y estaciones de crafteo para ítems FiR y equipo.</p>
+                </button>
+
+                <button class="ti-db-card" id="card-patch-notes" type="button">
+                  <div class="ti-db-card-top"><span class="ti-db-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span><span class="ti-db-arrow">↗</span></div>
+                  <h3 class="ti-db-title" data-i18n="card_notes_t">Patch Notes</h3>
+                  <p class="ti-db-desc" data-i18n="card_notes_d">Historial de versiones y novedades de TTC — Tactical Tarkov Companion.</p>
+                </button>
               </div>
             </div>
 
-            <div class="glass-card kpi-card clickable-card" data-goto="flea" title="Ir a Refugio & Hideout">
-              <div class="kpi-card-title"><span>Refugio</span><span id="kpi-h-ready" style="color:var(--text-muted);font-size:11px">0 mejoras</span></div>
-              <div class="kpi-card-body">
-                <div class="ring-wrap">
-                  <svg class="ring-svg" viewBox="0 0 72 72">
-                    <circle class="ring-track" cx="36" cy="36" r="29"/>
-                    <circle class="ring-fill blue" id="ring-hideout" cx="36" cy="36" r="29" stroke-dasharray="182.2" stroke-dashoffset="182.2"/>
-                  </svg>
-                  <div class="ring-center" id="ring-hideout-pct">0%</div>
-                </div>
-                <div class="kpi-metrics">
-                  <div class="kpi-big-num" id="kpi-hideout-num">0/68</div>
-                  <svg class="kpi-spark" viewBox="0 0 120 20" preserveAspectRatio="none"><polyline fill="none" stroke="var(--accent-blue)" stroke-width="1.8" points="0,15 24,14 48,12 72,10 96,8 120,4"/></svg>
-                  <span class="kpi-pill" style="color:var(--accent-blue);border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.12)">Hideout →</span>
-                </div>
-              </div>
-            </div>
+            <footer class="ti-main-footer">
+              TTC — Tactical Tarkov Companion · Offline SQLite WAL Desktop Database.
+            </footer>
+          </section>
 
-            <div class="glass-card kpi-card clickable-card" data-goto="pmc_systems" title="Ir a PMC, Logros & Prestigio">
-              <div class="kpi-card-title"><span>Logros &amp; Prestigio</span><span id="kpi-p-lvl" style="color:var(--accent-amber);font-size:11px;font-weight:800">P0</span></div>
-              <div class="kpi-card-body">
-                <div class="ring-wrap">
-                  <svg class="ring-svg" viewBox="0 0 72 72">
-                    <circle class="ring-track" cx="36" cy="36" r="29"/>
-                    <circle class="ring-fill amber" id="ring-ach" cx="36" cy="36" r="29" stroke-dasharray="182.2" stroke-dashoffset="182.2"/>
-                  </svg>
-                  <div class="ring-center" id="ring-ach-pct">0%</div>
-                </div>
-                <div class="kpi-metrics">
-                  <div class="kpi-big-num" id="kpi-ach-num">0/32</div>
-                  <svg class="kpi-spark" viewBox="0 0 120 20" preserveAspectRatio="none"><polyline fill="none" stroke="var(--accent-amber)" stroke-width="1.8" points="0,16 25,13 50,15 75,11 100,7 120,5"/></svg>
-                  <span class="kpi-pill" style="color:var(--accent-amber);border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.12)">PMC &amp; Lore →</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- BENTO GRID 3 COLUMNAS -->
-          <div class="bento-main">
-            <!-- Col 1: Próximas Misiones -->
-            <div class="glass-card panel-card">
-              <div class="panel-header">
-                <span class="panel-title clickable-link" data-goto="quests">Próximas Misiones Disponibles →</span>
-                <span style="font-size:11px;color:var(--text-muted)">1-clic para completar</span>
-              </div>
-              <div class="quests-list" id="next-quests-list"></div>
-            </div>
-
-            <!-- Col 2: Ítems Kappa -->
-            <div class="glass-card panel-card">
-              <div class="panel-header">
-                <span class="panel-title clickable-link" data-goto="flea">Ítems Kappa Pendientes →</span>
-                <div class="filter-pills">
-                  <button class="filter-pill-btn active" id="kappa-filter-pending">Pendientes</button>
-                  <button class="filter-pill-btn" id="kappa-filter-all">Todos (44)</button>
-                </div>
-              </div>
-              <div class="kappa-grid" id="kappa-items-grid"></div>
-            </div>
-
-            <!-- Col 3: Raid Clock + Accesos Rápidos -->
-            <div class="right-col">
-              <div class="glass-card panel-card clickable-card" data-goto="bosses" title="Ir a Bosses & Cultists">
-                <div class="panel-header">
-                  <span class="panel-title">Raid Clock (7x)</span>
-                  <span style="font-size:10.5px;color:var(--text-dim);font-family:var(--font-mono)">+12h DUAL</span>
-                </div>
-                <div class="clock-display">
-                  <span class="clock-left" id="card-clock-left">--:--:--</span>
-                  <span class="clock-sep">|</span>
-                  <span class="clock-right" id="card-clock-right">--:--:--</span>
-                </div>
-                <div class="daynight-track-wrap">
-                  <span style="font-size:13px">🌙</span>
-                  <div class="daynight-track">
-                    <div class="daynight-thumb" id="daynight-thumb" style="left:50%"></div>
-                  </div>
-                  <span style="font-size:13px">☀️</span>
-                </div>
-                <div class="cultist-banner" id="card-cultist-banner">Calculando ventana Cultists…</div>
-              </div>
-
-              <div class="glass-card panel-card">
-                <div class="panel-header">
-                  <span class="panel-title">Accesos Rápidos de Incursión</span>
-                </div>
-                <div class="quick-grid">
-                  <button class="quick-tile gold" data-goto="maps">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>
-                    Mapas 2D
-                  </button>
-                  <button class="quick-tile blue" data-goto="ballistics">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
-                    Balística
-                  </button>
-                  <button class="quick-tile emerald" data-goto="keys">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3"/></svg>
-                    Llaves
-                  </button>
-                  <button class="quick-tile amber" data-goto="weapons">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h14l4-2v4l-4 2H9l-2 5H4l1.5-5H3z"/></svg>
-                    Armería
-                  </button>
-                </div>
-              </div>
-
-              <div class="glass-card panel-card preraid-card" id="cc-preraid-card">
-                <div class="panel-header">
-                  <span class="panel-title" data-i18n="cc_preraid_title">✅ Checklist Pre-Raid</span>
-                  <div style="display:flex;align-items:center;gap:6px">
-                    <span class="preraid-badge" id="cc-preraid-count">0/6</span>
-                    <button class="btn-ghost-sm preraid-reset-btn" id="btn-preraid-reset" title="Desmarcar todo">↺</button>
-                  </div>
-                </div>
-                <div class="preraid-list" id="cc-preraid-list"></div>
-                <div class="preraid-add-row">
-                  <input type="text" class="preraid-input" id="preraid-add-input" maxlength="80" placeholder="Añadir ítem rápido…" />
-                  <button class="btn-ghost-sm" id="btn-preraid-add" title="Agregar ítem">+</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- SEGUNDA FILA BENTO: 4 PANELES OPERATIVOS CLICKEABLES -->
-          <div class="bento-secondary">
-            <!-- Panel 1: Radar de Bosses -->
-            <div class="glass-card panel-card clickable-card" data-goto="bosses" title="Ir a Bosses & Facciones IA">
-              <div class="panel-header">
-                <span class="panel-title">💀 Radar de Bosses</span>
-                <span class="cc-panel-cta">Ver mapas →</span>
-              </div>
-              <div class="cc-mini-list" id="cc-bosses-list"></div>
-            </div>
-
-            <!-- Panel 2: Hideout Listo para Mejorar -->
-            <div class="glass-card panel-card clickable-card" data-goto="flea" title="Ir a Hideout & Flea">
-              <div class="panel-header">
-                <span class="panel-title">🏗️ Refugio Disponible</span>
-                <span class="cc-panel-cta">Mejorar →</span>
-              </div>
-              <div class="cc-mini-list" id="cc-hideout-list"></div>
-            </div>
-
-            <!-- Panel 3: Llaves de Quest Faltantes -->
-            <div class="glass-card panel-card clickable-card" data-goto="keys" title="Ir a Llaves & Keycards">
-              <div class="panel-header">
-                <span class="panel-title">🔑 Llaves de Quest</span>
-                <span class="cc-panel-cta" id="cc-keys-badge">Abrir →</span>
-              </div>
-              <div class="cc-mini-list" id="cc-keys-list"></div>
-            </div>
-
-            <!-- Panel 4: Campaña Historia & Gunsmith -->
-            <div class="glass-card panel-card">
-              <div class="panel-header">
-                <span class="panel-title">📖 Campaña &amp; Gunsmith</span>
-                <span class="cc-panel-cta clickable-link" data-goto="quests">Progreso →</span>
-              </div>
-              <div class="cc-mini-list" id="cc-campaign-box"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- CONTENEDOR PERSISTENTE PARA KORD BREACH (0 ms AL VOLVER, NO RECARGA EL IFRAME) -->
-        <section id="view-kord_breach" style="display:none"></section>
-
-        <!-- CONTENEDOR DINÁMICO PARA TODOS LOS MÓDULOS GPU (FASES 2-5) -->
-        <section id="view-dynamic" style="display:none"></section>
-      </main>
+          <section id="view-kord_breach" style="display:none"></section>
+          <section id="view-dynamic" style="display:none"></section>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- MODAL: SPOTLIGHT CTRL+K -->
+  <!-- ==================== MODAL SPOTLIGHT CTRL+K ==================== -->
   <div class="modal-backdrop" id="modal-spotlight">
     <div class="modal-box">
-      <div class="spotlight-input-wrap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2.2">
-          <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-        <input type="text" class="spotlight-input" id="spotlight-input" placeholder="Buscar quests, balas (M80A1, BP), llaves, bosses, barters..." autocomplete="off" />
-        <span class="kbd-badge">ESC</span>
+      <div class="modal-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input class="spotlight-input" id="spotlight-input" data-i18n-ph="hud_search" placeholder="Buscar quests, ítems, skills, mapas..." />
+        <button class="hud-pill-btn" id="spotlight-close" type="button">ESC</button>
       </div>
-      <div class="spotlight-results" id="spotlight-results">
-        <div style="padding:20px;text-align:center;color:var(--text-muted);font-size:12.5px">Escribe al menos 2 caracteres para buscar en todo el catálogo offline…</div>
+      <div class="spotlight-results" id="spotlight-results"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PERFIL & AJUSTES ==================== -->
+  <div class="modal-backdrop" id="modal-profile">
+    <div class="modal-box" style="width:540px">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:15.5px;color:var(--ti-text)" data-i18n="profile_modal_title">Perfil PMC y Configuración</strong>
+          <div style="font-size:12px;color:var(--ti-text-muted)" data-i18n="footer_sub">Sin cuentas ni Sign in · SQLite local</div>
+        </div>
+        <button class="hud-pill-btn" id="profile-close" type="button">✕</button>
+      </div>
+      <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <label for="prof-pmc-lvl" style="font-size:13px;font-weight:600;color:var(--ti-text-soft)" data-i18n="hud_pmc_lvl">Nivel PMC (1–79)</label>
+          <input class="ti-input" id="prof-pmc-lvl" type="number" min="1" max="79" value="1" style="width:90px;text-align:center" />
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span style="font-size:13px;font-weight:600;color:var(--ti-text-soft)" data-i18n="profile_lang_lbl">Idioma de interfaz</span>
+          <div class="ti-pill-row">
+            <button class="ti-pill active" data-prof-lang="es" type="button">Español</button>
+            <button class="ti-pill" data-prof-lang="en" type="button">English</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <label for="prof-skin-sel" style="font-size:13px;font-weight:600;color:var(--ti-text-soft)" data-i18n="profile_skin_lbl">Tema / Skin</label>
+          <select class="ti-select" id="prof-skin-sel" style="min-width:210px"></select>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span style="font-size:13px;font-weight:600;color:var(--ti-text-soft)" data-i18n="profile_ontop_lbl">Ventana siempre encima (Ctrl+Alt+T)</span>
+          <button class="hud-pill-btn" id="prof-ontop" type="button">OFF</button>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--ti-divider);margin:2px 0" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="ti-btn-gold" id="prof-sync" type="button" data-i18n="btn_sync_cache">Sincronizar Caché Local</button>
+          <button class="ti-btn-dark" id="prof-export" type="button" data-i18n="btn_export_json">Exportar Respaldo JSON</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:12px;font-weight:700;color:var(--ti-text-muted)" data-i18n="btn_socials">Redes de Patoma89</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="ti-btn-dark" data-social="twitch" type="button">Twitch ↗</button>
+            <button class="ti-btn-dark" data-social="youtube" type="button">YouTube ↗</button>
+            <button class="ti-btn-dark" data-social="discord" type="button">Discord ↗</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: LIGHTBOX ZOOM DE IMAGEN (STOCK TRADERS, MAPAS, GALERÍA) -->
-  <div class="modal-backdrop" id="modal-lightbox">
+  <!-- ==================== MODAL PATCH NOTES ==================== -->
+  <div class="modal-backdrop" id="modal-patch-notes">
+    <div class="modal-box" style="width:760px">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:16px;color:var(--ti-text)" data-i18n="pn_modal_title">Notas de Versión — TTC</strong>
+          <div style="font-size:12px;color:var(--ti-text-muted)" data-i18n="pn_modal_sub">Historial de actualizaciones de Tactical Tarkov Companion</div>
+        </div>
+        <button class="hud-pill-btn" id="pn-close" type="button">✕</button>
+      </div>
+      <div id="pn-body" style="padding:18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ACTUALIZADOR GITHUB ==================== -->
+  <div class="modal-backdrop" id="modal-update">
+    <div class="modal-box" style="width:580px">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:16px;color:var(--ti-text)" data-i18n="upd_modal_title">Actualizador GitHub — TTC</strong>
+          <div style="font-size:12px;color:var(--ti-text-muted)">github.com/Patoma89/TarkovScope</div>
+        </div>
+        <button class="hud-pill-btn" id="upd-close" type="button">✕</button>
+      </div>
+      <div id="upd-body" style="padding:18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX DE MAPAS ==================== -->
+  <div class="modal-backdrop" id="modal-lightbox" style="padding-top:4vh">
     <div class="lightbox-modal">
       <div class="lightbox-header">
         <div>
-          <strong id="lightbox-title" style="font-family:var(--font-display);letter-spacing:0.8px;font-size:15px;color:var(--accent-gold)">VISOR TÁCTICO</strong>
-          <div id="lightbox-sub" style="font-size:11.5px;color:var(--text-muted)">Rueda del mouse para hacer zoom · Arrastra para mover</div>
+          <strong id="lightbox-title" style="color:var(--ti-text)">Mapa</strong>
+          <div id="lightbox-sub" style="font-size:12px;color:var(--ti-text-muted)"></div>
         </div>
-        <div style="display:flex;align-items:center;gap:6px">
-          <button class="btn-ghost-sm" id="lb-zoom-out">−</button>
-          <span id="lb-zoom-lbl" style="font-family:var(--font-mono);font-size:12px;min-width:46px;text-align:center;color:var(--text-soft)">100%</span>
-          <button class="btn-ghost-sm" id="lb-zoom-in">+</button>
-          <button class="btn-ghost-sm" id="lb-zoom-reset">Ajustar</button>
-          <button class="icon-btn" id="btn-close-lightbox" title="Cerrar (ESC)">✕</button>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button class="hud-pill-btn" id="lightbox-zoom-in" type="button">+</button>
+          <button class="hud-pill-btn" id="lightbox-zoom-out" type="button">−</button>
+          <button class="hud-pill-btn" id="lightbox-zoom-reset" type="button">Reset</button>
+          <button class="hud-pill-btn" id="lightbox-close" type="button">✕</button>
         </div>
       </div>
       <div class="lightbox-stage" id="lightbox-stage">
-        <img id="lightbox-img" src="" alt="" draggable="false" />
+        <div class="lightbox-canvas" id="lightbox-canvas">
+          <img id="lightbox-img" src="" alt="" draggable="false" />
+          <div class="lightbox-overlay" id="lightbox-overlay"></div>
+        </div>
       </div>
-    </div>
-  </div>
-
-  <!-- MODAL: REDES SOCIALES (TWITCH & YOUTUBE) -->
-  <div class="modal-backdrop" id="modal-socials">
-    <div class="modal-box" style="width:460px">
-      <div class="spotlight-input-wrap" style="justify-content:space-between">
-        <strong style="font-family:var(--font-display);letter-spacing:1px;font-size:15px;color:var(--accent-gold)">REDES OFICIALES — PATOMA89</strong>
-        <button class="icon-btn" id="btn-close-socials">✕</button>
-      </div>
-      <div style="padding:16px;display:flex;flex-direction:column;gap:12px">
-        <button class="social-card twitch" data-ext-url="https://www.twitch.tv/patoma89">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="#a855f7"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
-          <div style="flex:1;text-align:left">
-            <div style="font-weight:800;font-size:14.5px;color:#fff">Twitch — patoma89</div>
-            <div style="font-size:12px;color:var(--text-muted)">https://www.twitch.tv/patoma89</div>
-          </div>
-          <span style="color:#c084fc;font-weight:800;font-size:12px">Abrir ↗</span>
-        </button>
-        <button class="social-card youtube" data-ext-url="https://www.youtube.com/@Patoma89">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="#ef4444"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-          <div style="flex:1;text-align:left">
-            <div style="font-weight:800;font-size:14.5px;color:#fff">YouTube — @Patoma89</div>
-            <div style="font-size:12px;color:var(--text-muted)">https://www.youtube.com/@Patoma89</div>
-          </div>
-          <span style="color:#fca5a5;font-weight:800;font-size:12px">Abrir ↗</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: ACTUALIZADOR GITHUB -->
-  <div class="modal-backdrop" id="modal-update">
-    <div class="modal-box" style="width:520px">
-      <div class="spotlight-input-wrap" style="justify-content:space-between">
-        <strong style="font-family:var(--font-display);letter-spacing:1px;font-size:15px;color:var(--accent-gold)">ACTUALIZACIÓN VÍA GITHUB</strong>
-        <button class="icon-btn" id="btn-close-update">✕</button>
-      </div>
-      <div id="update-body" style="padding:18px;display:flex;flex-direction:column;gap:12px;color:var(--text-soft);font-size:13px"></div>
-    </div>
-  </div>
-
-  <!-- MODAL: PATCH NOTES -->
-  <div class="modal-backdrop" id="modal-notes">
-    <div class="modal-box">
-      <div class="spotlight-input-wrap" style="justify-content:space-between">
-        <strong id="notes-modal-title" style="font-family:var(--font-display);letter-spacing:1px;font-size:15px;color:var(--accent-gold)">NOTAS DE VERSIÓN — TTC</strong>
-        <button class="icon-btn" id="btn-close-notes">✕</button>
-      </div>
-      <div class="spotlight-results" id="notes-body" style="padding:14px 16px;gap:10px"></div>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
-  <script src="/views_incursion.js"></script>
+  <script src="/app.js"></script>
   <script src="/views_progression.js"></script>
+  <script src="/views_expeditions.js"></script>
+  <script src="/views_incursion.js"></script>
   <script src="/views_combat.js"></script>
   <script src="/views_economy.js"></script>
-  <script src="/app.js"></script>
+  <script src="/views_raid_planner.js"></script>
 </body>
 </html>

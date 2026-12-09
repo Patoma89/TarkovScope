@@ -1,11 +1,10 @@
 {
- "zoom": 3,
+ "zoom": 3.200920985300632,
  "origin_px": [
-  -56,
-  -14
+  -63.29231777194105,
+  -15.60468738326111
  ],
- "source": "tiles",
- "tiles": "64/81",
+ "source": "svg",
  "map": "woods",
  "transform": [
   0.1855,
@@ -14,7 +13,7 @@
   167.85
  ],
  "coordinateRotation": 180,
- "width": 2089,
- "height": 2013,
+ "width": 2400,
+ "height": 2313,
  "image": "woods.jpg"
 }
