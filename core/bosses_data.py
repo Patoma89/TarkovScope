@@ -769,6 +769,7 @@ def sync_live_boss_spawns_from_eftboss() -> Tuple[bool, str]:
         "bossSanitar": "sanitar",
         "bossBoar": "kaban",
         "bossKolontay": "kollontay",
+        "bossKollontay": "kollontay",
         "bossKnight": "the_goons",
         "bossPartisan": "partisan",
         "bossZryachiy": "zryachiy",

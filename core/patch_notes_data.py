@@ -29,6 +29,29 @@ PATCH_NOTES: List[Dict[str, Any]] = [
         ],
     },
     {
+        "version": "2.1.1",
+        "tag": "Live Spawns & Polish Update",
+        "title_es": "Spawns Live Automáticos de Bosses, Tasas por Mapa & Base de Datos Limpia",
+        "title_en": "Automatic Live Boss Spawns, Per-Map Rates & Clean Database",
+        "items": [
+            {
+                "kind": "NEW",
+                "es": "Auto-sincronización LIVE en segundo plano de spawns de Bosses (PvE y PvP vía eftboss.com) al abrir la app o entrar a Bosses, con soporte completo para night-factory y reflejo real de 0% cuando un boss está desactivado (ej. Kollontay).",
+                "en": "Background LIVE auto-sync of Boss spawns (PvE & PvP via eftboss.com) at startup and on opening Bosses, including full night-factory support and accurate 0% reporting when a boss is inactive (e.g. Kollontay).",
+            },
+            {
+                "kind": "IMPROVED",
+                "es": "Vista de Bosses & Mapas 2D actualizada con tasas exactas por mapa, indicador de estado Live y formateo limpio de escoltas y tácticas.",
+                "en": "Updated Bosses & 2D Maps views with per-map spawn chances, Live sync badge, and clean formatting for guards and combat tactics.",
+            },
+            {
+                "kind": "IMPROVED",
+                "es": "Limpieza de UTF-8 BOM en requirements.txt, base SQLite inicial sin progreso residual y suite ampliada a 157 pruebas unitarias aisladas.",
+                "en": "Removed UTF-8 BOM from requirements.txt, clean initial SQLite database without residual progress, and 157 isolated unit tests.",
+            },
+        ],
+    },
+    {
         "version": "2.1.0",
         "tag": "Quality of Life Release",
         "title_es": "Checklist Pre-Raid Persistente, Atajo Global Ctrl+Alt+T & Aislamiento de Tests",
