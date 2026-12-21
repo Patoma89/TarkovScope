@@ -7,8 +7,8 @@ Incluye Reshala, Killa, Tagilla, Shturman, Glukhar, Sanitar, Kaban, Kollontay,
 The Goons, Partisan, Zryachiy, Cultistas (Cultist Priest) y The Wedge (Black Division).
 """
 import re
-import requests
 from typing import List, Dict, Any, Tuple
+from core.http_client import get_http_session
 
 BOSSES_DATA: List[Dict[str, Any]] = [
     {
@@ -797,7 +797,7 @@ def sync_live_boss_spawns_from_eftboss() -> Tuple[bool, str]:
         live_rates: Dict[str, Dict[str, Dict[str, int]]] = {}
         factory_dn: Dict[str, Dict[str, Dict[str, int]]] = {}
         for mode_key, api_mode in [("pve", "pve"), ("pvp", "regular")]:
-            resp = requests.get(f"https://json.tarkov.dev/{api_mode}/maps", headers=headers, timeout=12)
+            resp = get_http_session().get(f"https://json.tarkov.dev/{api_mode}/maps", headers=headers, timeout=12)
             if resp.status_code != 200:
                 continue
             maps_dict = resp.json().get("data", {}).get("maps", {})

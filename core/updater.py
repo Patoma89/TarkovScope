@@ -7,9 +7,9 @@ import re
 import subprocess
 import tempfile
 from typing import Any, Callable, Dict, Mapping, Optional, Tuple
-import requests
 
 from core.config import APP_VERSION, GITHUB_REPO
+from core.http_client import get_http_session
 
 _PYI_ENV_PREFIXES = ("_PYI_", "_MEIPASS")
 _PYI_TEMP_PATH_VARS = ("TCL_LIBRARY", "TK_LIBRARY")
@@ -70,7 +70,7 @@ def _check_github_release_web_fallback(
     latest_web_url = f"https://github.com/{repo}/releases/latest"
     headers = {"User-Agent": "TTC-TacticalTarkovCompanion-Updater"}
     try:
-        resp = requests.get(latest_web_url, headers=headers, timeout=timeout, allow_redirects=True)
+        resp = get_http_session().get(latest_web_url, headers=headers, timeout=timeout, allow_redirects=True)
         resp.raise_for_status()
         final_url = str(resp.url or "")
         match = re.search(r"/releases/tag/([^/?#]+)", final_url)
@@ -108,7 +108,7 @@ def check_github_release(
     }
 
     try:
-        resp = requests.get(api_url, headers=headers, timeout=timeout)
+        resp = get_http_session().get(api_url, headers=headers, timeout=timeout)
         if resp.status_code == 404:
             return {
                 "ok": True,
@@ -179,23 +179,37 @@ def download_installer(
     progress_cb: Optional[Callable[[int], None]] = None,
     timeout: float = 60.0,
 ) -> str:
-    """Descarga el instalador .exe a una carpeta temporal y devuelve su ruta local."""
-    safe_name = os.path.basename(filename) or "TTC_Setup.exe"
-    dest_path = os.path.join(tempfile.gettempdir(), safe_name)
+    """Descarga el instalador .exe de forma atómica a una carpeta temporal y devuelve su ruta local."""
+    raw_name = os.path.basename(str(filename or "")).strip()
+    safe_name = raw_name if raw_name.lower().endswith(".exe") else "TTC_Setup.exe"
+    tmp_dir = tempfile.gettempdir()
+    dest_path = os.path.join(tmp_dir, safe_name)
+    fd, tmp_path = tempfile.mkstemp(prefix="ttc_upd_", suffix=".part", dir=tmp_dir)
+    os.close(fd)
 
-    with requests.get(url, stream=True, timeout=timeout) as resp:
-        resp.raise_for_status()
-        total = int(resp.headers.get("content-length") or 0)
-        downloaded = 0
-        with open(dest_path, "wb") as f:
-            for chunk in resp.iter_content(chunk_size=65536):
-                if not chunk:
-                    continue
-                f.write(chunk)
-                downloaded += len(chunk)
-                if progress_cb and total > 0:
-                    pct = min(100, int((downloaded * 100) / total))
-                    progress_cb(pct)
+    try:
+        with get_http_session().get(url, stream=True, timeout=timeout) as resp:
+            resp.raise_for_status()
+            total = int(resp.headers.get("content-length") or 0)
+            downloaded = 0
+            with open(tmp_path, "wb") as f:
+                for chunk in resp.iter_content(chunk_size=65536):
+                    if not chunk:
+                        continue
+                    f.write(chunk)
+                    downloaded += len(chunk)
+                    if progress_cb and total > 0:
+                        pct = min(100, int((downloaded * 100) / total))
+                        progress_cb(pct)
+                f.flush()
+                os.fsync(f.fileno())
+        os.replace(tmp_path, dest_path)
+    except Exception:
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
+        raise
 
     return dest_path
 

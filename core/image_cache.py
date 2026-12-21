@@ -5,11 +5,11 @@ y mapas tácticos con zonas de spawn de Bosses superpuestas (cache/boss_maps/).
 """
 import os
 import sys
-import requests
 import logging
 from typing import Dict, Optional, Tuple, Any
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from core.config import CACHE_DIR, resolve_cache_read_path
+from core.http_client import get_http_session
 from core.maps_data import normalize_map_key, get_map_extractions_with_coords, get_map_tactical_pois
 
 logger = logging.getLogger("TarkovScope.ImageCache")
@@ -137,7 +137,7 @@ def download_and_save_image(url: str, save_path: str) -> bool:
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) TarkovScope/2.0",
             "Referer": "https://escapefromtarkov.fandom.com/"
         }
-        resp = requests.get(url, headers=headers, timeout=12)
+        resp = get_http_session().get(url, headers=headers, timeout=12)
         if resp.status_code == 200 and len(resp.content) > 1000:
             with open(save_path, "wb") as f:
                 f.write(resp.content)

@@ -39,11 +39,21 @@ class TestSyncService(unittest.TestCase):
     def _cb(self, pct, msg):
         self.events.append((pct, msg))
 
+    def _mock_session(self, get_kwargs=None, post_kwargs=None):
+        sess = mock.MagicMock()
+        sess.get = mock.MagicMock(**(get_kwargs or {}))
+        sess.post = mock.MagicMock(**(post_kwargs or {}))
+        return sess
+
+    @mock.patch("core.sync_service.refresh_route_dataset", return_value=False)
     @mock.patch("core.sync_service.get_datastore")
     @mock.patch("core.sync_service.prebake_all_assets")
-    @mock.patch("core.sync_service.requests.get", side_effect=ConnectionError("sin red"))
-    @mock.patch("core.sync_service.requests.post", side_effect=ConnectionError("sin red"))
-    def test_offline_with_empty_db_reports_failure(self, _post, _get, _prebake, _ds):
+    @mock.patch("core.sync_service.get_http_session")
+    def test_offline_with_empty_db_reports_failure(self, mock_sess, _prebake, _ds, _routes):
+        mock_sess.return_value = self._mock_session(
+            get_kwargs={"side_effect": ConnectionError("sin red")},
+            post_kwargs={"side_effect": ConnectionError("sin red")},
+        )
         service = SyncService(self.db)
         with mock.patch("core.sync_service.is_db_populated", return_value=False):
             ok = service.sync_all(self._cb)
@@ -51,11 +61,15 @@ class TestSyncService(unittest.TestCase):
         self.assertEqual(self.events[-1][0], 0)
         self.assertIn("Error de conexión", self.events[-1][1])
 
+    @mock.patch("core.sync_service.refresh_route_dataset", return_value=False)
     @mock.patch("core.sync_service.get_datastore")
     @mock.patch("core.sync_service.prebake_all_assets")
-    @mock.patch("core.sync_service.requests.get", side_effect=ConnectionError("sin red"))
-    @mock.patch("core.sync_service.requests.post", side_effect=ConnectionError("sin red"))
-    def test_offline_with_populated_db_falls_back_to_local(self, _post, _get, _prebake, ds):
+    @mock.patch("core.sync_service.get_http_session")
+    def test_offline_with_populated_db_falls_back_to_local(self, mock_sess, _prebake, ds, _routes):
+        mock_sess.return_value = self._mock_session(
+            get_kwargs={"side_effect": ConnectionError("sin red")},
+            post_kwargs={"side_effect": ConnectionError("sin red")},
+        )
         service = SyncService(self.db)
         with mock.patch("core.sync_service.is_db_populated", return_value=True):
             ok = service.sync_all(self._cb)
@@ -64,11 +78,15 @@ class TestSyncService(unittest.TestCase):
         self.assertIn("sin conexión", self.events[-1][1])
         ds.return_value.refresh.assert_called()
 
+    @mock.patch("core.sync_service.refresh_route_dataset", return_value=False)
     @mock.patch("core.sync_service.get_datastore")
     @mock.patch("core.sync_service.prebake_all_assets")
-    @mock.patch("core.sync_service.requests.get", return_value=_Resp(404))
-    @mock.patch("core.sync_service.requests.post", return_value=_Resp(500))
-    def test_http_errors_use_seeded_fallback_and_complete(self, _post, _get, prebake, ds):
+    @mock.patch("core.sync_service.get_http_session")
+    def test_http_errors_use_seeded_fallback_and_complete(self, mock_sess, prebake, ds, _routes):
+        mock_sess.return_value = self._mock_session(
+            get_kwargs={"return_value": _Resp(404)},
+            post_kwargs={"return_value": _Resp(500)},
+        )
         service = SyncService(self.db)
         ok = service.sync_all(self._cb)
         self.assertTrue(ok)
@@ -78,11 +96,15 @@ class TestSyncService(unittest.TestCase):
         prebake.assert_called_once()
         ds.return_value.refresh.assert_called()
 
+    @mock.patch("core.sync_service.refresh_route_dataset", return_value=False)
     @mock.patch("core.sync_service.get_datastore")
     @mock.patch("core.sync_service.prebake_all_assets")
-    @mock.patch("core.sync_service.requests.get", return_value=_Resp(404))
-    @mock.patch("core.sync_service.requests.post", return_value=_Resp(500))
-    def test_callback_is_optional(self, _post, _get, _prebake, _ds):
+    @mock.patch("core.sync_service.get_http_session")
+    def test_callback_is_optional(self, mock_sess, _prebake, _ds, _routes):
+        mock_sess.return_value = self._mock_session(
+            get_kwargs={"return_value": _Resp(404)},
+            post_kwargs={"return_value": _Resp(500)},
+        )
         self.assertTrue(SyncService(self.db).sync_all())
 
 

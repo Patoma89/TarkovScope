@@ -3,9 +3,9 @@ TarkovScope - Servicio de Sincronización de Datos y Pre-Baking
 Descarga los datasets oficiales de Tarkov, actualiza SQLite WAL, refresca el DataStore en RAM
 y pre-genera miniaturas de mapas y spawns para operación Zero-Lag.
 """
-import requests
 import logging
 from typing import Callable, Optional
+from core.http_client import get_http_session
 from core.config import TARKOV_DATA_BASE_URL, DATA_FILES, DB_PATH, TARKOV_DEV_GRAPHQL_URL
 from core.database import (
     init_db,
@@ -63,7 +63,7 @@ class SyncService:
                     }
                     """
                 }
-                dev_resp = requests.post(TARKOV_DEV_GRAPHQL_URL, json=graphql_payload, timeout=10)
+                dev_resp = get_http_session().post(TARKOV_DEV_GRAPHQL_URL, json=graphql_payload, timeout=10)
                 if dev_resp.status_code == 200:
                     dev_data = dev_resp.json()
                     raw_ammo = dev_data.get("data", {}).get("ammo", [])
@@ -84,7 +84,7 @@ class SyncService:
             # 2. Mapas y Extracciones
             update_progress(40, "Sincronizando mapas tácticos y salidas...")
             maps_url = TARKOV_DATA_BASE_URL + DATA_FILES["maps"]
-            maps_resp = requests.get(maps_url, timeout=12)
+            maps_resp = get_http_session().get(maps_url, timeout=12)
             if maps_resp.status_code == 200:
                 maps_dict = maps_resp.json()
                 insert_maps_batch(maps_dict, self.db_path)
@@ -94,17 +94,17 @@ class SyncService:
             # 3. Comerciantes (Traders) e Items para traducción de IDs
             update_progress(60, "Sincronizando Comerciantes y catálogo de Ítems...")
             traders_url = TARKOV_DATA_BASE_URL + DATA_FILES["traders"]
-            traders_resp = requests.get(traders_url, timeout=12)
+            traders_resp = get_http_session().get(traders_url, timeout=12)
             traders_dict = traders_resp.json() if traders_resp.status_code == 200 else {}
 
             items_url = TARKOV_DATA_BASE_URL + DATA_FILES["items"]
-            items_resp = requests.get(items_url, timeout=15)
+            items_resp = get_http_session().get(items_url, timeout=15)
             items_dict = items_resp.json() if items_resp.status_code == 200 else {}
 
             # 4. Quests & Items Found in Raid
             update_progress(78, "Indexando Misiones, Mapas y requerimientos FiR...")
             quests_url = TARKOV_DATA_BASE_URL + DATA_FILES["quests"]
-            quests_resp = requests.get(quests_url, timeout=12)
+            quests_resp = get_http_session().get(quests_url, timeout=12)
             if quests_resp.status_code == 200:
                 quests_list = quests_resp.json()
                 insert_quests_and_fir(quests_list, traders_dict, items_dict, self.db_path)

@@ -7,6 +7,7 @@ from unittest.mock import MagicMock, patch
 from core.updater import (
     build_clean_subprocess_env,
     check_github_release,
+    download_installer,
     is_newer_version,
     launch_installer,
     parse_version,
@@ -27,8 +28,8 @@ class TestUpdater(unittest.TestCase):
         self.assertFalse(is_newer_version("v1.1", "1.1.0"))
         self.assertFalse(is_newer_version("v1.0.9", "1.1.0"))
 
-    @patch("core.updater.requests.get")
-    def test_check_github_release_finds_update_and_installer(self, mock_get):
+    @patch("core.updater.get_http_session")
+    def test_check_github_release_finds_update_and_installer(self, mock_session):
         mock_resp = MagicMock()
         mock_resp.status_code = 200
         mock_resp.json.return_value = {
@@ -42,7 +43,7 @@ class TestUpdater(unittest.TestCase):
                 }
             ],
         }
-        mock_get.return_value = mock_resp
+        mock_session.return_value.get.return_value = mock_resp
 
         res = check_github_release(repo="Patoma89/TarkovScope", current_version="1.1.0")
         self.assertTrue(res["ok"])
@@ -50,8 +51,8 @@ class TestUpdater(unittest.TestCase):
         self.assertEqual(res["latest_version"], "v1.2.0")
         self.assertEqual(res["installer_name"], "TTC_Setup_v1.2.exe")
 
-    @patch("core.updater.requests.get")
-    def test_check_github_release_prefers_setup_exe_over_portable(self, mock_get):
+    @patch("core.updater.get_http_session")
+    def test_check_github_release_prefers_setup_exe_over_portable(self, mock_session):
         mock_resp = MagicMock()
         mock_resp.status_code = 200
         mock_resp.json.return_value = {
@@ -69,16 +70,16 @@ class TestUpdater(unittest.TestCase):
                 },
             ],
         }
-        mock_get.return_value = mock_resp
+        mock_session.return_value.get.return_value = mock_resp
 
         res = check_github_release(repo="Patoma89/TarkovScope", current_version="1.4.0")
         self.assertEqual(res["installer_name"], "TTC_Setup_v1.4.1.exe")
 
-    @patch("core.updater.requests.get")
-    def test_check_github_release_handles_404_gracefully(self, mock_get):
+    @patch("core.updater.get_http_session")
+    def test_check_github_release_handles_404_gracefully(self, mock_session):
         mock_resp = MagicMock()
         mock_resp.status_code = 404
-        mock_get.return_value = mock_resp
+        mock_session.return_value.get.return_value = mock_resp
 
         res = check_github_release(repo="Patoma89/TarkovScope", current_version="1.1.0")
         self.assertTrue(res["ok"])
@@ -128,6 +129,46 @@ class TestUpdater(unittest.TestCase):
         self.assertTrue(kwargs["close_fds"])
         self.assertNotIn("_PYI_APPLICATION_HOME_DIR", kwargs["env"])
         self.assertNotIn("_PYI_PARENT_PROCESS_LEVEL", kwargs["env"])
+
+    def test_download_installer_atomic_and_sanitizes_name(self):
+        import os
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            mock_resp = MagicMock()
+            mock_resp.__enter__.return_value = mock_resp
+            mock_resp.headers = {"content-length": "8"}
+            mock_resp.iter_content.return_value = [b"MZ12", b"3456"]
+            mock_sess = MagicMock()
+            mock_sess.get.return_value = mock_resp
+
+            with patch("core.updater.tempfile.gettempdir", return_value=tmp), patch(
+                "core.updater.get_http_session", return_value=mock_sess
+            ):
+                out = download_installer("https://github.com/Patoma89/TarkovScope/releases/download/v2/x.exe", "../evil.txt")
+                self.assertEqual(os.path.basename(out), "TTC_Setup.exe")
+                with open(out, "rb") as fh:
+                    self.assertEqual(fh.read(), b"MZ123456")
+                self.assertEqual([f for f in os.listdir(tmp) if f.endswith(".part")], [])
+
+    def test_download_installer_cleans_part_file_on_error(self):
+        import os
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            mock_resp = MagicMock()
+            mock_resp.__enter__.return_value = mock_resp
+            mock_resp.headers = {"content-length": "100"}
+            mock_resp.iter_content.side_effect = ConnectionError("cut")
+            mock_sess = MagicMock()
+            mock_sess.get.return_value = mock_resp
+
+            with patch("core.updater.tempfile.gettempdir", return_value=tmp), patch(
+                "core.updater.get_http_session", return_value=mock_sess
+            ):
+                with self.assertRaises(ConnectionError):
+                    download_installer("https://github.com/Patoma89/TarkovScope/releases/download/v2/a.exe", "TTC_Setup.exe")
+                self.assertEqual(os.listdir(tmp), [])
 
 
 if __name__ == "__main__":

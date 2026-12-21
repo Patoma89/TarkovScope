@@ -8,9 +8,10 @@ Lógica pura de renderizado gráfico desacoplada de la interfaz (Clean Architect
 import os
 import sys
 import threading
-import requests
 from typing import Dict, Any, Tuple, Optional, List, Set, Callable
 from PIL import Image, ImageDraw
+
+from core.http_client import get_http_session
 
 from core.image_cache import _get_font, WEAPONS_DIR
 from core.config import TARKOV_DEV_GRAPHQL_URL
@@ -103,7 +104,7 @@ def ensure_factory_weapon_image_async(
                 'name image512pxLink properties { ... on ItemPropertiesWeapon { '
                 'defaultPreset { image512pxLink inspectImageLink } } } } }'
             )
-            resp = requests.post(
+            resp = get_http_session().post(
                 TARKOV_DEV_GRAPHQL_URL,
                 json={"query": q, "variables": {"n": raw_name}},
                 timeout=8,
@@ -122,7 +123,7 @@ def ensure_factory_weapon_image_async(
             if not img_url:
                 _FACTORY_FETCH_FAILED.add(weapon_id)
                 return
-            img_resp = requests.get(img_url, timeout=10)
+            img_resp = get_http_session().get(img_url, timeout=10)
             if img_resp.status_code == 200 and len(img_resp.content) > 500:
                 with open(dst_path, "wb") as fh:
                     fh.write(img_resp.content)

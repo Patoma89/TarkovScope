@@ -404,6 +404,61 @@ class TestWebApiLayer(unittest.TestCase):
             self.assertIn("quest_pins", qd)
             self.assertIsInstance(qd["quest_pins"], list)
 
+    def test_download_and_launch_update_blocks_untrusted_hosts(self):
+        res = self.api.download_and_launch_update(
+            "https://evil.example.com/TTC_Setup.exe",
+            "TTC_Setup.exe",
+        )
+        self.assertFalse(res["ok"])
+        self.assertIn("no autorizada", res["error"].lower())
+
+        res_http = self.api.download_and_launch_update(
+            "http://github.com/Patoma89/TarkovScope/releases/download/v2/TTC_Setup.exe",
+            "TTC_Setup.exe",
+        )
+        self.assertFalse(res_http["ok"])
+
+    def test_always_on_top_property_tracks_toggle(self):
+        self.assertFalse(self.api.always_on_top)
+        t1 = self.api.toggle_always_on_top()
+        self.assertTrue(t1["always_on_top"])
+        self.assertTrue(self.api.always_on_top)
+        t2 = self.api.toggle_always_on_top()
+        self.assertFalse(t2["always_on_top"])
+        self.assertFalse(self.api.always_on_top)
+
+    def test_web_ui_accessibility_and_css_guardrails(self):
+        import re
+
+        root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "web_ui"))
+        with open(os.path.join(root, "styles.css"), encoding="utf-8") as fh:
+            css = fh.read()
+        self.assertIn("prefers-reduced-motion", css)
+        self.assertIn(":focus-visible", css)
+        self.assertIn("tabular-nums", css)
+
+        with open(os.path.join(root, "index.html"), encoding="utf-8") as fh:
+            html = fh.read()
+        self.assertEqual(len(re.findall(r'role="dialog"', html)), 5)
+        self.assertEqual(len(re.findall(r'aria-modal="true"', html)), 5)
+        self.assertIn('aria-live="polite"', html)
+
+        for js_name in (
+            "app.js",
+            "views_combat.js",
+            "views_economy.js",
+            "views_expeditions.js",
+            "views_incursion.js",
+            "views_progression.js",
+            "views_raid_planner.js",
+        ):
+            with open(os.path.join(root, js_name), encoding="utf-8") as fh:
+                js = fh.read()
+            missing_alt = [
+                m.group(0) for m in re.finditer(r"<img\b[^>]*>", js) if "alt=" not in m.group(0)
+            ]
+            self.assertEqual(missing_alt, [], f"Imágenes sin alt en {js_name}: {missing_alt}")
+
 
 if __name__ == "__main__":
     unittest.main()

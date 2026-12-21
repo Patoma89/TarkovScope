@@ -665,10 +665,10 @@ def load_route_dataset(path: Optional[str] = None, force: bool = False) -> Dict[
 
 def download_route_dataset(timeout: int = 60) -> Dict[str, Any]:
     """Descarga los dumps de tarkov.dev y devuelve el dataset compacto (no lo guarda)."""
-    import requests  # import diferido: el resto del módulo es testeable sin red
+    from core.http_client import get_http_session
 
     def get_json(url: str):
-        resp = requests.get(url, timeout=timeout)
+        resp = get_http_session().get(url, timeout=timeout)
         if resp.status_code != 200:
             raise RuntimeError(f"{url} respondió {resp.status_code}")
         return resp.json()

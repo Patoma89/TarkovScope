@@ -376,7 +376,9 @@ class TestWikiFetch(unittest.TestCase):
             return Resp({"query": {"pages": {t: {"title": t, "revisions": [{"slots": {"main": {"*": f"txt {t}"}}}]}
                                              for t in chunk}}})
 
-        with mock.patch("requests.get", side_effect=fake_get):
+        fake_session = mock.MagicMock()
+        fake_session.get.side_effect = fake_get
+        with mock.patch("core.http_client.get_http_session", return_value=fake_session):
             pages = wiki_progression.fetch_quest_pages(timeout=5)
         self.assertEqual(len(pages), 120)
         self.assertEqual(pages["Q77"], "txt Q77")

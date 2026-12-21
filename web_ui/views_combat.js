@@ -360,7 +360,7 @@ window.TTCViews.renderWeaponBuilderView = async function (container, initialWeap
         </select>
         ${curOpt && curOpt.id !== "none" ? `
           <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ti-text-muted)">
-            ${curOpt.image_url ? `<div class="ti-thumb-box" style="width:46px;height:46px;padding:3px"><img src="${escapeHtml(curOpt.image_url)}" onerror="this.style.display='none'" /></div>` : ""}
+            ${curOpt.image_url ? `<div class="ti-thumb-box" style="width:46px;height:46px;padding:3px"><img src="${escapeHtml(curOpt.image_url)}" alt="${escapeHtml(curOpt.name || "Accesorio")}" decoding="async" onerror="this.style.display='none'" /></div>` : ""}
             <div style="flex:1;min-width:0">
               <div style="color:var(--ti-gold);font-weight:700">${escapeHtml(curOpt.trader || "Flea")} LL${curOpt.loyalty_level || 1} · ${(curOpt.price_rubles || 0).toLocaleString("es-AR")} ₽</div>
               <div>Recoil <strong style="color:${(curOpt.recoil_pct_delta || 0) <= 0 ? "var(--ti-green)" : "var(--ti-red)"}">${curOpt.recoil_pct_delta || 0}%</strong> · Ergo <strong style="color:${(curOpt.ergo_delta || 0) >= 0 ? "var(--ti-green)" : "var(--ti-red)"}">${(curOpt.ergo_delta || 0) >= 0 ? "+" : ""}${curOpt.ergo_delta || 0}</strong></div>

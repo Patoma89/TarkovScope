@@ -116,12 +116,12 @@ def parse_collector_requirements(wikitext: str) -> Dict[str, Any]:
 
 def fetch_quest_pages(timeout: int = 60) -> Dict[str, str]:
     """Descarga el wikitext de todas las páginas de Category:Quests (título -> wikitext)."""
-    import requests  # import diferido: el parser es testeable sin red
+    from core.http_client import get_http_session
 
     headers = {"User-Agent": WIKI_USER_AGENT}
 
     def api(params: Dict[str, str]) -> Dict[str, Any]:
-        resp = requests.get(WIKI_API_URL, params=params, headers=headers, timeout=timeout)
+        resp = get_http_session().get(WIKI_API_URL, params=params, headers=headers, timeout=timeout)
         if resp.status_code != 200:
             raise RuntimeError(f"wiki respondió {resp.status_code}")
         return resp.json()

@@ -4,6 +4,7 @@ Expone DataStore, UserData, Reloj Tarkov, Búsqueda Global, Skins y Patch Notes
 mediante tipos JSON-serializables puros (sin Tkinter ni pywebview).
 """
 import os
+import urllib.parse
 import webbrowser
 from typing import Any, Callable, Dict, List, Optional
 
@@ -74,6 +75,25 @@ def resolve_web_asset_path(rel_path: str) -> Optional[str]:
     return None
 
 
+_TRUSTED_UPDATER_HOSTS = frozenset({
+    "github.com",
+    "objects.githubusercontent.com",
+    "release-assets.githubusercontent.com",
+})
+
+
+def _is_trusted_github_download_url(url: str) -> bool:
+    """Valida que la URL de descarga del instalador use HTTPS y un host oficial de GitHub."""
+    try:
+        parsed = urllib.parse.urlparse(str(url or "").strip())
+    except ValueError:
+        return False
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or not host:
+        return False
+    return host in _TRUSTED_UPDATER_HOSTS or host.endswith(".githubusercontent.com")
+
+
 def _trader_avatar_url(trader_name: str) -> str:
     clean = (trader_name or "prapor").strip().lower().replace(" ", "_")
     return f"/cache/avatars/{clean}.png"
@@ -97,6 +117,11 @@ class TTCWebAPI(
         self._db_path = db_path or (datastore.db_path if datastore is not None else DB_PATH)
         self._on_toggle_topmost = on_toggle_topmost
         self._always_on_top = False
+
+    @property
+    def always_on_top(self) -> bool:
+        """Indica si la ventana contenedora tiene activo Always-on-Top."""
+        return self._always_on_top
 
     def _ds(self) -> DataStore:
         ds = self._datastore if self._datastore is not None else get_datastore()
@@ -384,8 +409,8 @@ class TTCWebAPI(
     def download_and_launch_update(self, installer_url: str, installer_name: str = "TTC_Setup.exe") -> Dict[str, Any]:
         """Descarga el instalador desde GitHub Releases y lo ejecuta con entorno limpio."""
         url = str(installer_url or "").strip()
-        if not url.startswith("https://"):
-            return {"ok": False, "error": "URL de instalador inválida."}
+        if not _is_trusted_github_download_url(url):
+            return {"ok": False, "error": "URL de instalador no autorizada."}
         try:
             exe_path = download_installer(url, filename=str(installer_name or "TTC_Setup.exe"))
             launch_installer(exe_path)

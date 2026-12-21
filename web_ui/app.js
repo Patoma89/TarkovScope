@@ -273,7 +273,8 @@ function escapeHtml(str) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 window.escapeHtml = escapeHtml;
 
@@ -538,6 +539,16 @@ async function switchTab(tabKey, opts = {}) {
 window.switchTab = switchTab;
 
 /* ================= PATCH NOTES, UPDATER, SPOTLIGHT & LIGHTBOX ================= */
+function closeTopModal() {
+  const lb = document.getElementById("modal-lightbox");
+  if (lb && lb.classList.contains("open")) {
+    lb.classList.remove("open");
+    return;
+  }
+  const open = Array.from(document.querySelectorAll(".modal-backdrop.open"));
+  if (open.length) open[open.length - 1].classList.remove("open");
+}
+
 function closeModals() {
   document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
 }
@@ -697,7 +708,7 @@ async function runSpotlightSearch(q) {
     document.getElementById("lightbox-zoom-in")?.addEventListener("click", () => { zoom = Math.min(4.5, zoom + 0.3); apply(); });
     document.getElementById("lightbox-zoom-out")?.addEventListener("click", () => { zoom = Math.max(0.5, zoom - 0.3); apply(); });
     document.getElementById("lightbox-zoom-reset")?.addEventListener("click", () => { zoom = 1; panX = 0; panY = 0; apply(); });
-    document.getElementById("lightbox-close")?.addEventListener("click", closeModals);
+    document.getElementById("lightbox-close")?.addEventListener("click", closeTopModal);
     stage?.addEventListener("wheel", (e) => {
       e.preventDefault(); zoom = Math.max(0.5, Math.min(4.5, zoom + (e.deltaY < 0 ? 0.18 : -0.18))); apply();
     }, { passive: false });
@@ -805,10 +816,18 @@ function bindEvents() {
   });
 
   document.getElementById("prof-sync")?.addEventListener("click", async () => {
+    const syncBtn = document.getElementById("prof-sync");
+    if (syncBtn) syncBtn.disabled = true;
     showToast("Sincronizando caché local…");
-    const res = await window.pywebview?.api?.sync_data?.();
-    if (res?.command_center) renderCommandCenter(res.command_center);
-    showToast(res?.ok ? "✓ Caché sincronizada" : "Sin conexión ahora");
+    try {
+      const res = await window.pywebview?.api?.sync_data?.();
+      if (res?.command_center) renderCommandCenter(res.command_center);
+      showToast(res?.ok ? "✓ Caché sincronizada" : "Sin conexión ahora");
+    } catch (_err) {
+      showToast("⚠️ Error de red durante la sincronización");
+    } finally {
+      if (syncBtn) syncBtn.disabled = false;
+    }
   });
 
   document.getElementById("prof-export")?.addEventListener("click", async () => {
@@ -843,11 +862,11 @@ function bindEvents() {
   });
 
   document.querySelectorAll(".modal-backdrop").forEach(bd => {
-    bd.addEventListener("click", (e) => { if (e.target === bd) closeModals(); });
+    bd.addEventListener("click", (e) => { if (e.target === bd) bd.classList.remove("open"); });
   });
   window.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSpotlight(); }
-    else if (e.key === "Escape") closeModals();
+    else if (e.key === "Escape") closeTopModal();
   });
 }
 

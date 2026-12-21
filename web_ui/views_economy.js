@@ -311,7 +311,7 @@ window.TTCViews.renderSkillsView = async function (container) {
           ${(data.prestige_levels || []).map(p => `
             <div class="ti-subcard">
               <div style="display:flex;align-items:center;gap:12px">
-                <div class="ti-thumb-box olive" style="width:54px;height:54px"><img src="${escapeHtml(p.icon_url)}" loading="lazy" onerror="this.style.display='none'" /></div>
+                <div class="ti-thumb-box olive" style="width:54px;height:54px"><img src="${escapeHtml(p.icon_url)}" alt="${escapeHtml(p.name || "Provisión")}" loading="lazy" decoding="async" onerror="this.style.display='none'" /></div>
                 <div>
                   <strong style="color:var(--ti-gold);font-size:15px">${escapeHtml(p.title_es)}</strong>
                   <div style="font-size:12px;color:var(--ti-text-muted)">${escapeHtml(p.summary_es)}</div>
@@ -343,7 +343,7 @@ window.TTCViews.renderSkillsView = async function (container) {
             ${list.map(s => `
               <button class="ti-subcard clickable" data-open-skill="${escapeHtml(s.id)}" type="button">
                 <div style="display:flex;align-items:center;gap:12px;width:100%">
-                  <div class="ti-thumb-box olive" style="width:56px;height:56px"><img src="${escapeHtml(s.icon_url)}" loading="lazy" onerror="this.style.display='none'" /></div>
+                  <div class="ti-thumb-box olive" style="width:56px;height:56px"><img src="${escapeHtml(s.icon_url)}" alt="${escapeHtml(s.name || "Estimulante")}" loading="lazy" decoding="async" onerror="this.style.display='none'" /></div>
                   <div style="min-width:0;flex:1">
                     <div class="ti-eyebrow" style="margin:0">${escapeHtml(s.category)}</div>
                     <strong style="font-size:16px;color:var(--ti-text)">${escapeHtml(s.name)}</strong>
@@ -472,7 +472,7 @@ window.TTCViews.renderItemsView = async function (container, initialSubtab = "fi
         wrap.innerHTML = list.map(it => `
           <div class="ti-item-row ${it.collected ? "is-done" : ""}">
             <div style="display:flex;align-items:center;gap:14px;min-width:0">
-              <div class="ti-thumb-box" style="width:76px;height:76px"><img src="${escapeHtml(it.icon_url)}" loading="lazy" /></div>
+              <div class="ti-thumb-box" style="width:76px;height:76px"><img src="${escapeHtml(it.icon_url)}" alt="${escapeHtml(it.name || "Ítem Kappa")}" loading="lazy" decoding="async" /></div>
               <div style="min-width:0">
                 <strong style="font-size:15px;color:var(--ti-text)">${escapeHtml(it.name)}</strong>
                 <div style="font-size:12.5px;color:var(--ti-text-dim);margin-top:2px">${escapeHtml(it.boss_or_spot || "Collector FiR")}</div>
@@ -502,7 +502,7 @@ window.TTCViews.renderItemsView = async function (container, initialSubtab = "fi
         wrap.innerHTML = list.slice(0, limit).map(k => `
           <div class="ti-item-row">
             <div style="display:flex;align-items:center;gap:14px;min-width:0">
-              <div class="ti-thumb-box" style="width:68px;height:68px"><img src="${escapeHtml(k.icon_url)}" loading="lazy" onerror="this.onerror=null;this.src='/cache/items/_default_item.webp'" /></div>
+              <div class="ti-thumb-box" style="width:68px;height:68px"><img src="${escapeHtml(k.icon_url)}" alt="${escapeHtml(k.name || "Llave")}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/cache/items/_default_item.webp'" /></div>
               <div style="min-width:0">
                 <strong style="font-size:14.5px;color:var(--ti-text)">${escapeHtml(k.name)}</strong>
                 <div style="font-size:12px;color:var(--ti-text-dim);margin-top:2px">${escapeHtml(k.map)} · ${escapeHtml(k.opens || k.loot || "")}</div>
@@ -523,7 +523,7 @@ window.TTCViews.renderItemsView = async function (container, initialSubtab = "fi
         wrap.innerHTML = list.slice(0, limit).map(m => `
           <div class="ti-item-row">
             <div style="display:flex;align-items:center;gap:14px;min-width:0">
-              <div class="ti-thumb-box" style="width:68px;height:68px"><img src="${escapeHtml(m.icon_url)}" loading="lazy" onerror="this.onerror=null;this.src='/cache/items/_default_item.webp'" /></div>
+              <div class="ti-thumb-box" style="width:68px;height:68px"><img src="${escapeHtml(m.icon_url)}" alt="${escapeHtml(m.name || "Módulo")}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/cache/items/_default_item.webp'" /></div>
               <div style="min-width:0">
                 <strong style="font-size:14.5px;color:var(--ti-text)">${escapeHtml(m.name)}</strong>
                 <div style="font-size:12px;color:var(--ti-text-dim);margin-top:2px">${escapeHtml(m.cures || m.effects || m.description || "")}</div>
@@ -542,7 +542,7 @@ window.TTCViews.renderItemsView = async function (container, initialSubtab = "fi
         wrap.innerHTML = list.slice(0, limit).map(b => `
           <div class="ti-item-row">
             <div style="display:flex;align-items:center;gap:14px;min-width:0">
-              <div class="ti-thumb-box" style="width:68px;height:68px"><img src="${escapeHtml(b.icon_url)}" loading="lazy" onerror="this.onerror=null;this.src='/cache/items/_default_item.webp'" /></div>
+              <div class="ti-thumb-box" style="width:68px;height:68px"><img src="${escapeHtml(b.icon_url)}" alt="${escapeHtml(b.name || b.reward || "Trueque")}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/cache/items/_default_item.webp'" /></div>
               <div style="min-width:0">
                 <strong style="font-size:14.5px;color:var(--ti-text)">${escapeHtml(b.reward_name || b.name || "")}</strong>
                 <div style="font-size:12px;color:var(--ti-text-dim);margin-top:2px">${escapeHtml(b.required_summary || (b.required_items || []).map(r => `${r.count}x ${r.name}`).join(" + "))}</div>
@@ -573,7 +573,7 @@ window.TTCViews.renderItemsView = async function (container, initialSubtab = "fi
           <div class="ti-item-row ${done ? "is-done" : ""}">
             <div style="display:flex;align-items:center;gap:14px;min-width:0">
               <div class="ti-thumb-box" style="width:76px;height:76px">
-                ${x.icon_url ? `<img src="${escapeHtml(x.icon_url)}" loading="lazy" onerror="this.style.display='none'" />` : window.TI.ammoBoxSvg}
+                ${x.icon_url ? `<img src="${escapeHtml(x.icon_url)}" alt="${escapeHtml(x.name || "Ítem")}" loading="lazy" decoding="async" onerror="this.style.display='none'" />` : window.TI.ammoBoxSvg}
               </div>
               <div style="min-width:0;flex:1">
                 <strong style="font-size:15px;color:var(--ti-text)">${escapeHtml(x.item_name)}</strong>
@@ -630,7 +630,7 @@ window.TTCViews.renderContainersView = async function (container) {
       <div style="margin-bottom:14px"><button class="ti-return-btn" id="ct-back" type="button">← Todos los contenedores</button></div>
       <section class="ti-page-hero">
         <div class="ti-page-hero-left" style="align-items:center">
-          <div class="ti-thumb-box olive" style="width:90px;height:90px"><img src="${escapeHtml(cur.icon_url)}" onerror="this.style.display='none'" /></div>
+          <div class="ti-thumb-box olive" style="width:90px;height:90px"><img src="${escapeHtml(cur.icon_url)}" alt="${escapeHtml(cur.name || "Contenedor")}" decoding="async" onerror="this.style.display='none'" /></div>
           <div style="min-width:0;flex:1">
             <div class="ti-eyebrow">ITEMS &amp; COMBAT / ${escapeHtml(cur.category || "")}</div>
             <h1 class="ti-page-title">${escapeHtml(cur.name)}</h1>
@@ -676,7 +676,7 @@ window.TTCViews.renderContainersView = async function (container) {
       g.innerHTML = list.map(it => `
         <button class="ti-card-surface clickable" data-ctid="${escapeHtml(it.id)}" type="button" style="padding:18px;gap:12px">
           <div style="display:flex;align-items:center;gap:12px">
-            <div class="ti-thumb-box" style="width:76px;height:76px"><img src="${escapeHtml(it.icon_url)}" loading="lazy" onerror="this.style.visibility='hidden'" /></div>
+            <div class="ti-thumb-box" style="width:76px;height:76px"><img src="${escapeHtml(it.icon_url)}" alt="${escapeHtml(it.name || "Ítem")}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'" /></div>
             <div style="flex:1;min-width:0">
               <div style="font-size:11.5px;color:var(--ti-text-muted)">${escapeHtml(it.category || "")}</div>
               <div style="font-size:15.5px;font-weight:700;color:var(--ti-text)">${escapeHtml(it.name)}</div>
@@ -935,7 +935,7 @@ window.TTCViews.renderCraftingView = async function (container) {
       <div class="ti-grid-2">
         ${shown.map(c => `
           <div class="ti-subcard" style="flex-direction:row;align-items:center;gap:14px">
-            <div class="ti-thumb-box" style="width:64px;height:64px"><img src="${escapeHtml(c.icon_url)}" loading="lazy" onerror="this.style.visibility='hidden'" /></div>
+            <div class="ti-thumb-box" style="width:64px;height:64px"><img src="${escapeHtml(c.icon_url)}" alt="${escapeHtml(c.name || "Ropa táctica")}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'" /></div>
             <div style="flex:1;min-width:0">
               <div style="font-size:11.5px;color:var(--ti-green);font-weight:700">${escapeHtml(c.station)} Nv.${c.level} · ${escapeHtml(c.category)}</div>
               <strong style="font-size:15px;color:var(--ti-text)">${escapeHtml(c.output)}</strong>

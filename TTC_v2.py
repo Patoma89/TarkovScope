@@ -68,6 +68,7 @@ class _TTCAssetHandler(http.server.BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
+        self.send_header("X-Content-Type-Options", "nosniff")
         if cache_max_age > 0:
             self.send_header("Cache-Control", f"public, max-age={cache_max_age}")
         else:
@@ -114,11 +115,18 @@ def _start_local_server(web_ui_dir: str) -> tuple[_QuietThreadedTCPServer, str]:
     return httpd, f"http://127.0.0.1:{port}/index.html"
 
 
+_APP_MUTEX_HANDLE = None
+
+
 def _register_windows_appid() -> None:
+    global _APP_MUTEX_HANDLE
     if sys.platform.startswith("win"):
         try:
             import ctypes
             ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("TTC.TacticalTarkovCompanion.V2")
+            _APP_MUTEX_HANDLE = ctypes.windll.kernel32.CreateMutexW(
+                None, False, "TTC_TacticalTarkovCompanion_Mutex"
+            )
         except Exception:
             pass
 
@@ -167,7 +175,7 @@ def main() -> None:
                     win.restore()
                 except Exception:
                     pass
-                if not api._always_on_top:
+                if not api.always_on_top:
                     win.on_top = True
                     win.on_top = False
                 window_visible[0] = True
@@ -189,6 +197,7 @@ def main() -> None:
     finally:
         hotkey.stop()
         httpd.shutdown()
+        httpd.server_close()
 
 
 if __name__ == "__main__":

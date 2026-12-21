@@ -626,7 +626,7 @@ window.TTCViews.renderStoryView = async function (container) {
           <div class="ti-panel" style="padding:14px;gap:8px">
             ${chapters.map((c, idx) => `
               <button class="ti-subcard clickable ${idx === storyIdx ? "is-done" : ""}" data-ch="${idx}" type="button" style="flex-direction:row;align-items:center;padding:10px 12px;${idx === storyIdx ? "border-color:var(--ti-gold);background:var(--ti-hover)" : ""}">
-                ${c.icon_url ? `<img src="${escapeHtml(c.icon_url)}" style="width:36px;height:36px;object-fit:contain;border-radius:6px;flex-shrink:0" onerror="this.style.display='none'" />` : ""}
+                ${c.icon_url ? `<img src="${escapeHtml(c.icon_url)}" alt="${escapeHtml(c.title || "Capítulo")}" loading="lazy" decoding="async" style="width:36px;height:36px;object-fit:contain;border-radius:6px;flex-shrink:0" onerror="this.style.display='none'" />` : ""}
                 <div style="flex:1;min-width:0">
                   <div style="font-weight:700;font-size:13.5px;color:var(--ti-text)">${c.chapter_number || idx + 1}. ${escapeHtml(c.title || "")}</div>
                   <div style="font-size:11.5px;color:var(--ti-gold)">${c.completed_count || 0} / ${c.total_count || 0} objetivos</div>
@@ -661,7 +661,7 @@ window.TTCViews.renderStoryView = async function (container) {
                   <div style="padding-bottom:10px;border-bottom:1px solid var(--ti-divider)">
                     <strong style="color:var(--ti-text);font-size:14px">${escapeHtml(isEn ? (gs.title || gs.title_es || "") : (gs.title_es || gs.title || ""))}</strong>
                     <p style="margin-top:4px;font-size:13px;color:var(--ti-text-muted);line-height:1.55">${escapeHtml(isEn ? (gs.walkthrough_en || gs.text || gs.walkthrough_es || "") : (gs.walkthrough_es || gs.text || gs.walkthrough_en || ""))}</p>
-                    ${(gs.gallery || []).length ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${gs.gallery.map(im => `<img class="story-gal-img" data-gal-src="${escapeHtml(im.url)}" data-gal-cap="${escapeHtml(im.caption_es || im.caption || gs.title_es || "")}" src="${escapeHtml(im.url)}" style="height:105px;border-radius:6px;border:1px solid var(--ti-border-strong);cursor:zoom-in" loading="lazy" onerror="this.style.display='none'" />`).join("")}</div>` : ""}
+                    ${(gs.gallery || []).length ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${gs.gallery.map(im => `<img class="story-gal-img" alt="${escapeHtml(im.caption_es || im.caption || gs.title_es || "Captura de guía")}" data-gal-src="${escapeHtml(im.url)}" data-gal-cap="${escapeHtml(im.caption_es || im.caption || gs.title_es || "")}" src="${escapeHtml(im.url)}" style="height:105px;border-radius:6px;border:1px solid var(--ti-border-strong);cursor:zoom-in" loading="lazy" decoding="async" onerror="this.style.display='none'" />`).join("")}</div>` : ""}
                   </div>
                 `).join("")}
               </div>

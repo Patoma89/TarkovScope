@@ -10,11 +10,11 @@ import os
 import re
 import threading
 from concurrent.futures import ThreadPoolExecutor
-import requests
 from PIL import Image
 from typing import List, Dict, Any, Optional, Set, Callable
 
 from core.config import CACHE_DIR, TARKOV_DEV_GRAPHQL_URL, resolve_cache_read_path
+from core.http_client import get_http_session
 
 KEYS_DIR = os.path.join(CACHE_DIR, "keys")
 os.makedirs(KEYS_DIR, exist_ok=True)
@@ -1011,7 +1011,7 @@ def fetch_key_icons_async(on_done: Optional[Callable[[], None]] = None) -> None:
             url_by_name: Dict[str, str] = {}
             needs_wiki = any(k["id"] not in DIRECT_KEY_ICON_URLS for k in missing)
             if needs_wiki:
-                resp = requests.get(
+                resp = get_http_session().get(
                     wiki_api,
                     params={
                         "action": "parse",
@@ -1071,7 +1071,7 @@ def fetch_key_icons_async(on_done: Optional[Callable[[], None]] = None) -> None:
                 if not img_url:
                     return False
                 try:
-                    img_resp = requests.get(img_url, headers=img_headers, timeout=10)
+                    img_resp = get_http_session().get(img_url, headers=img_headers, timeout=10)
                     if img_resp.status_code == 200 and len(img_resp.content) > 100:
                         dst = os.path.join(KEYS_DIR, f"{k['id']}.png")
                         with Image.open(io.BytesIO(img_resp.content)) as im:

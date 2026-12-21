@@ -37,6 +37,8 @@ class PatchNotesModal(ctk.CTkToplevel):
         self.after(40, self._center_on_parent)
 
     def _center_on_parent(self):
+        if not self.winfo_exists():
+            return
         try:
             self.update_idletasks()
             mx = self.master.winfo_rootx() + (self.master.winfo_width() - self.winfo_width()) // 2
