@@ -6,7 +6,8 @@ Lógica pura de negocio (Clean Architecture, sin dependencias de UI).
 """
 import json
 import os
-from typing import Dict, Any, List
+import re
+from typing import Dict, Any, List, Set, Tuple
 
 from core.config import BASE_DIR, BUNDLE_DIR
 
@@ -271,7 +272,7 @@ MODDABLE_WEAPONS: Dict[str, Dict[str, Any]] = {
         "base_velocity_ms": 320,
         "fire_rate": 1100,
         "effective_dist_m": 200,
-        "supported_slots": ["barrel", "muzzle", "handguard", "foregrip", "pistol_grip", "stock", "optic", "magazine", "tactical"],
+        "supported_slots": ["barrel", "muzzle", "foregrip", "stock", "optic", "magazine", "tactical"],
         "default_slots": {
             "barrel": "barrel_vector_std",
             "muzzle": "muzzle_vector_silencer",
@@ -2331,125 +2332,624 @@ def _load_wiki_weapon_mods() -> None:
 _load_wiki_weapon_mods()
 
 
+_WIKI_ICON_CACHE: Dict[str, str] = {}
+_COMPAT_CACHE: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+
+# Armas que poseen riel lateral dovetail ruso compatible con ópticas dovetail (PSO-1, NSPU-M, 1P78, etc.)
+DOVETAIL_WEAPONS: Set[str] = {
+    "ak74n", "ak74m", "akm", "akmn", "akms", "akmsn", "aks74n", "aks74un",
+    "ak101", "ak102", "ak103", "ak104", "ak105", "rpk16", "svds", "vss",
+    "asval", "pp19", "saiga9", "saiga12", "sks", "vpo136", "vpo209",
+    "sr3m", "9a91", "vsk94", "sag_ak545", "sag_ak545_short", "pkp", "pkm",
+    "svt40", "avt40",
+}
+
+_DOVETAIL_OPTIC_RE = re.compile(
+    r"\b(?:dovetail|pso-?1\w*|nspu(?:-m)?|1p78|1p69|1p59|ekp-1s-03|ekp-8-02|pk-aa|obzor|tyulpan|tulpan|usp-1|kashtan)\b"
+    r"|okp-7[^\n]*dovetail",
+    re.IGNORECASE,
+)
+
+# Regex de propietarios de plataforma/modelo con límites de palabra para evitar falsos positivos (ej. "ak" dentro de "sako")
+_PLATFORM_OWNER_PATTERNS: List[Tuple[str, re.Pattern]] = [
+    ("sako", re.compile(r"\bsako\b|\btrg\s*m10\b", re.IGNORECASE)),
+    ("qbz", re.compile(r"\bqbz\b", re.IGNORECASE)),
+    ("type20", re.compile(r"\btype\s*20\b", re.IGNORECASE)),
+    ("nl545", re.compile(r"\bnl545\b", re.IGNORECASE)),
+    ("tkpd", re.compile(r"\btkpd\b", re.IGNORECASE)),
+    ("mxlr", re.compile(r"\bmxlr\b", re.IGNORECASE)),
+    ("aa12", re.compile(r"\baa-?12\b", re.IGNORECASE)),
+    ("m82a1", re.compile(r"\bm82a1\b", re.IGNORECASE)),
+    ("ak50", re.compile(r"\bak-?50\b", re.IGNORECASE)),
+    ("ak308", re.compile(r"\bak-?308\b|\bsaiga-?308\b", re.IGNORECASE)),
+    ("hk417", re.compile(r"\bhk\s*417\b|\bg28\b", re.IGNORECASE)),
+    ("hk416", re.compile(r"\bhk\s*416\b", re.IGNORECASE)),
+    ("mk47", re.compile(r"\bmk\s*47\b|\bmutant\b", re.IGNORECASE)),
+    ("rd704", re.compile(r"\brd-?704\b", re.IGNORECASE)),
+    ("m4_ar15", re.compile(r"\bar-?15\b|\bm4a1\b|\bm4\b|\btx-?15\b|\badar\b|\bm16\b", re.IGNORECASE)),
+    ("ar10", re.compile(r"\bar-?10\b|\bsr-?25\b|\brsass\b", re.IGNORECASE)),
+    ("m1a", re.compile(r"\bm1a\b|\bm14\b", re.IGNORECASE)),
+    ("sa58", re.compile(r"\bsa-?58\b|\bfal\b", re.IGNORECASE)),
+    ("aug", re.compile(r"\baug\b|\bsteyr\b", re.IGNORECASE)),
+    ("mdr", re.compile(r"\bmdr\b", re.IGNORECASE)),
+    ("g36", re.compile(r"\bg36\b", re.IGNORECASE)),
+    ("scar", re.compile(r"\bscar\b", re.IGNORECASE)),
+    ("spear", re.compile(r"\bspear\b|\bmcx\s*spear\b", re.IGNORECASE)),
+    ("mcx", re.compile(r"\bmcx\b(?!\s*spear)", re.IGNORECASE)),
+    ("m700", re.compile(r"\bm700\b|\bpro\s*700\b|\baics\b", re.IGNORECASE)),
+    ("mosin", re.compile(r"\bmosin\b", re.IGNORECASE)),
+    ("dvl", re.compile(r"\bdvl(?:-?10)?\b", re.IGNORECASE)),
+    ("sv98", re.compile(r"\bsv-?98\b", re.IGNORECASE)),
+    ("t5000", re.compile(r"\bt-?5000\b|\borsis\b", re.IGNORECASE)),
+    ("axmc", re.compile(r"\baxmc\b", re.IGNORECASE)),
+    ("vpo215", re.compile(r"\bvpo-?215\b|\bgornostay\b", re.IGNORECASE)),
+    ("mk18", re.compile(r"\bmk-?18\b", re.IGNORECASE)),
+    ("svds", re.compile(r"\bsvds?\b", re.IGNORECASE)),
+    ("svt", re.compile(r"\bsvt-?40\b|\bavt-?40\b", re.IGNORECASE)),
+    ("sks", re.compile(r"\bsks\b", re.IGNORECASE)),
+    ("vss_val", re.compile(r"\bvss\b|\bas\s*val\b", re.IGNORECASE)),
+    ("sr3m", re.compile(r"\bsr-?3m?\b", re.IGNORECASE)),
+    ("9a91", re.compile(r"\b9a-?91\b|\bvsk-?94\b", re.IGNORECASE)),
+    ("sr2m", re.compile(r"\bsr-?2m?\b", re.IGNORECASE)),
+    ("sr1mp", re.compile(r"\bsr-?1mp\b", re.IGNORECASE)),
+    ("mp133", re.compile(r"\bmp-?133\b", re.IGNORECASE)),
+    ("mp153", re.compile(r"\bmp-?153\b", re.IGNORECASE)),
+    ("mp155", re.compile(r"\bmp-?155\b", re.IGNORECASE)),
+    ("mp43", re.compile(r"\bmp-?43\b|\bmp-?18\b", re.IGNORECASE)),
+    ("m870", re.compile(r"\bm870\b|\bremington\s*870\b", re.IGNORECASE)),
+    ("m590", re.compile(r"\bm590\b|\bmossberg\b", re.IGNORECASE)),
+    ("benelli", re.compile(r"\bbenelli\b|\bm3\s*super\b", re.IGNORECASE)),
+    ("saiga12", re.compile(r"\bsaiga-?12\b|\bsok-?12\b", re.IGNORECASE)),
+    ("toz106", re.compile(r"\btoz-?106\b|\bmt-?255\b", re.IGNORECASE)),
+    ("ks23", re.compile(r"\bks-?23\b", re.IGNORECASE)),
+    ("pp19", re.compile(r"\bpp-?19(?:-01)?\b|\bsaiga-?9\b|\bvityaz\b", re.IGNORECASE)),
+    ("p90", re.compile(r"\bp90\b", re.IGNORECASE)),
+    ("mp7", re.compile(r"\bmp7\b", re.IGNORECASE)),
+    ("mp5", re.compile(r"\bmp5\b", re.IGNORECASE)),
+    ("mp9", re.compile(r"\bmp9\b", re.IGNORECASE)),
+    ("mpx", re.compile(r"\bmpx\b", re.IGNORECASE)),
+    ("vector", re.compile(r"\bvector\b|\bkriss\b", re.IGNORECASE)),
+    ("ump", re.compile(r"\bump(?:\s*45)?\b", re.IGNORECASE)),
+    ("uzi_pro", re.compile(r"\buzi\s*pro\b", re.IGNORECASE)),
+    ("uzi", re.compile(r"\buzi\b(?!\s*pro)", re.IGNORECASE)),
+    ("ppsh", re.compile(r"\bppsh\b", re.IGNORECASE)),
+    ("kedr", re.compile(r"\bkedr\b|\bklin\b|\bpp-?91\b|\bpp-?9\b", re.IGNORECASE)),
+    ("glock", re.compile(r"\bglock\b", re.IGNORECASE)),
+    ("p226", re.compile(r"\bp226\b", re.IGNORECASE)),
+    ("usp", re.compile(r"\busp\b", re.IGNORECASE)),
+    ("m9a3", re.compile(r"\bm9a3\b|\bberetta\b|\bcx4\b", re.IGNORECASE)),
+    ("five_seven", re.compile(r"\bfive-?seven\b", re.IGNORECASE)),
+    ("deagle", re.compile(r"\bdesert\s*eagle\b|\bdeagle\b", re.IGNORECASE)),
+    ("rsh12", re.compile(r"\brsh-?12\b|\bash-?12\b", re.IGNORECASE)),
+    ("pkm", re.compile(r"\bpkm\b|\bpkp\b|\bpk\b(?=\s+(?:zenit|polymer|wooden|folding|barrel|stock|grip|muzzle|rail))", re.IGNORECASE)),
+    ("rpd", re.compile(r"\brpd\b", re.IGNORECASE)),
+    ("m60", re.compile(r"\bm60\b", re.IGNORECASE)),
+    ("rpk16", re.compile(r"\brpk-?16\b", re.IGNORECASE)),
+    ("ak", re.compile(r"\bak(?:m|mn|ms|msn|s|74|74m|74n|10[1-5]|12|15|-?\d{2,3})?\b|\bkalashnikov\b|\bizhmash\b|\bzenit\s*(?:b-\d|pt-|rk-3|dtk)\b|\bsag\s+ak\b|\bvepr\b", re.IGNORECASE)),
+    ("stm9", re.compile(r"\bstm-?9\b", re.IGNORECASE)),
+    ("velociraptor", re.compile(r"\bvelociraptor\b", re.IGNORECASE)),
+    ("famas", re.compile(r"\bfamas\b", re.IGNORECASE)),
+    ("pl15", re.compile(r"\bpl-?15\b", re.IGNORECASE)),
+    ("m1911", re.compile(r"\bm1911\b|\b1911\b|\bm45a1\b", re.IGNORECASE)),
+    ("aps", re.compile(r"\baps\b|\bapb\b|\bpb\b|\bpm\b|\bmakarov\b|\btt\b", re.IGNORECASE)),
+    ("rhino", re.compile(r"\brhino\b|\bchiappa\b", re.IGNORECASE)),
+    ("rfb", re.compile(r"\brfb\b", re.IGNORECASE)),
+    ("vpo209", re.compile(r"\bvpo-?209\b", re.IGNORECASE)),
+    ("vpo136", re.compile(r"\bvpo-?136\b", re.IGNORECASE)),
+    ("pk06_no", re.compile(r"\b__never__\b")),
+]
+
+# Expresiones de calibre explícito dentro del nombre del accesorio
+_CALIBER_PATTERNS: List[Tuple[str, re.Pattern]] = [
+    ("5.56", re.compile(r"5\.56(?:x45)?|\b223\b", re.IGNORECASE)),
+    ("5.45", re.compile(r"5\.45(?:x39)?", re.IGNORECASE)),
+    ("7.62x51", re.compile(r"7\.62x51|\b\.308\b", re.IGNORECASE)),
+    ("7.62x54r", re.compile(r"7\.62x54r?", re.IGNORECASE)),
+    ("7.62x39", re.compile(r"7\.62x39", re.IGNORECASE)),
+    ("6.8x51", re.compile(r"6\.8x51|\.277", re.IGNORECASE)),
+    (".300", re.compile(r"\.300\s*(?:blk|blackout)?", re.IGNORECASE)),
+    (".338", re.compile(r"\.338", re.IGNORECASE)),
+    (".366", re.compile(r"\.366", re.IGNORECASE)),
+    ("9x39", re.compile(r"9x39", re.IGNORECASE)),
+    ("9x19", re.compile(r"9x19|\b9mm\b", re.IGNORECASE)),
+    ("9x18", re.compile(r"9x18", re.IGNORECASE)),
+    ("9x21", re.compile(r"9x21", re.IGNORECASE)),
+    (".45", re.compile(r"\.45(?:\s*acp)?", re.IGNORECASE)),
+    ("4.6x30", re.compile(r"4\.6x30", re.IGNORECASE)),
+    ("5.7x28", re.compile(r"5\.7x28", re.IGNORECASE)),
+    ("7.62x25", re.compile(r"7\.62x25", re.IGNORECASE)),
+    (".50ae", re.compile(r"\.50\s*ae", re.IGNORECASE)),
+    (".50bmg", re.compile(r"\.50\s*bmg|12\.7x99", re.IGNORECASE)),
+    ("12.7x55", re.compile(r"12\.7x55", re.IGNORECASE)),
+    ("12ga", re.compile(r"\b12ga\b|\b12/70\b|\b12/76\b|\b12\s*gauge\b|\b12k\b", re.IGNORECASE)),
+    ("20ga", re.compile(r"\b20ga\b|\b20/70\b", re.IGNORECASE)),
+    ("23mm", re.compile(r"23x75|\b23mm\b", re.IGNORECASE)),
+    ("5.8x42", re.compile(r"5\.8x42", re.IGNORECASE)),
+    ("9.3x64", re.compile(r"9\.3x64", re.IGNORECASE)),
+    (".357", re.compile(r"\.357", re.IGNORECASE)),
+]
+
+
+def _weapon_caliber_tag(cal: str) -> str:
+    c = cal.lower()
+    if "5.56" in c:
+        return "5.56"
+    if "5.45" in c:
+        return "5.45"
+    if "7.62x51" in c:
+        return "7.62x51"
+    if "7.62x54" in c:
+        return "7.62x54r"
+    if "7.62x39" in c:
+        return "7.62x39"
+    if "6.8x51" in c or ".277" in c:
+        return "6.8x51"
+    if ".300" in c:
+        return ".300"
+    if ".338" in c:
+        return ".338"
+    if ".366" in c:
+        return ".366"
+    if "9x39" in c:
+        return "9x39"
+    if "9x19" in c:
+        return "9x19"
+    if "9x18" in c:
+        return "9x18"
+    if "9x21" in c:
+        return "9x21"
+    if ".45" in c:
+        return ".45"
+    if "4.6" in c:
+        return "4.6x30"
+    if "5.7" in c:
+        return "5.7x28"
+    if "7.62x25" in c:
+        return "7.62x25"
+    if ".50 ae" in c:
+        return ".50ae"
+    if ".50 bmg" in c or "12.7x99" in c:
+        return ".50bmg"
+    if "12.7x55" in c:
+        return "12.7x55"
+    if "23x75" in c:
+        return "23mm"
+    if "20/70" in c:
+        return "20ga"
+    if "12/" in c or "12g" in c:
+        return "12ga"
+    return ""
+
+
+def _extract_part_owners(name: str) -> Set[str]:
+    owners: Set[str] = set()
+    for tag, pat in _PLATFORM_OWNER_PATTERNS:
+        if pat.search(name):
+            owners.add(tag)
+    return owners
+
+
+def _extract_part_calibers(name: str) -> Set[str]:
+    cals: Set[str] = set()
+    for tag, pat in _CALIBER_PATTERNS:
+        if pat.search(name):
+            cals.add(tag)
+    return cals
+
+
+def _weapon_accepted_owners(wid: str, cat: str, cal_tag: str, slot_name: str) -> Set[str]:
+    """Devuelve las etiquetas de plataforma cuyas piezas con propietario explícito pueden entrar en el arma."""
+    w = wid.lower()
+    owners: Set[str] = set()
+    is_ar15_family = w in {"m4a1", "tx15", "adar"}
+    is_ak_rifle = (
+        w.startswith(("ak74", "akm", "ak10", "ak12", "aks", "rpk", "sag_", "vpo136", "vpo209"))
+        and w not in {"ak50"}
+    )
+
+    if is_ar15_family:
+        owners.add("m4_ar15")
+    if w == "hk416":
+        owners.add("hk416")
+        if slot_name in {"pistol_grip", "stock", "magazine"}:
+            owners.add("m4_ar15")
+    if w == "stm9":
+        owners.add("stm9")
+        if slot_name in {"pistol_grip", "stock", "handguard"}:
+            owners.add("m4_ar15")
+    if w in {"mk47", "rd704"}:
+        owners.add(w)
+        if slot_name in {"pistol_grip", "stock"}:
+            owners.add("m4_ar15")
+        if w == "rd704" and slot_name in {"handguard", "magazine", "muzzle"}:
+            owners.add("ak")
+        if w == "mk47" and slot_name in {"magazine", "muzzle"}:
+            owners.add("ak")
+    if w == "velociraptor":
+        owners.add("velociraptor")
+        if slot_name in {"pistol_grip", "stock", "handguard"}:
+            owners.add("ak")
+    if is_ak_rifle:
+        owners.add("ak")
+        if w == "rpk16":
+            owners.add("rpk16")
+        if w == "vpo136":
+            owners.add("vpo136")
+        if w == "vpo209":
+            owners.add("vpo209")
+        if w in {"ak12", "rpk16"} and slot_name == "stock":
+            owners.add("m4_ar15")
+    if w in {"sr25", "rsass"}:
+        owners.add("ar10")
+        if slot_name in {"pistol_grip", "stock"}:
+            owners.add("m4_ar15")
+    if w in {"g28"}:
+        owners.add("hk417")
+        if slot_name in {"pistol_grip", "stock"}:
+            owners.add("m4_ar15")
+    if w == "m1a":
+        owners.add("m1a")
+    if w == "sa58":
+        owners.add("sa58")
+    if w in {"scar_l", "scar_h"}:
+        owners.add("scar")
+        if slot_name in {"pistol_grip"} or (w == "scar_l" and slot_name == "magazine"):
+            owners.add("m4_ar15")
+        if w == "scar_h" and slot_name == "stock":
+            owners.add("m4_ar15")
+    if w in {"mdr_556", "mdr_762"}:
+        owners.add("mdr")
+        if w == "mdr_556" and slot_name == "magazine":
+            owners.add("m4_ar15")
+        if w == "mdr_762" and slot_name == "magazine":
+            owners.add("ar10")
+    if w in {"aug_a1", "aug_a3"}:
+        owners.add("aug")
+    if w == "g36":
+        owners.add("g36")
+    if w == "mcx300":
+        owners.add("mcx")
+        if slot_name in {"pistol_grip", "stock", "magazine"}:
+            owners.add("m4_ar15")
+    if w == "spear":
+        owners.add("spear")
+        if slot_name in {"pistol_grip", "stock"}:
+            owners.add("m4_ar15")
+        if slot_name == "magazine":
+            owners.add("ar10")
+    if w == "dvl10":
+        owners.add("dvl")
+    if w == "m700":
+        owners.add("m700")
+    if w == "sv98":
+        owners.add("sv98")
+    if w == "t5000":
+        owners.add("t5000")
+    if w == "axmc":
+        owners.add("axmc")
+    if w in {"mosin_sniper", "mosin_inf"}:
+        owners.add("mosin")
+    if w == "vpo215":
+        owners.add("vpo215")
+    if w == "mk18":
+        owners.add("mk18")
+    if w == "ak50":
+        owners.add("ak50")
+    if w == "svds":
+        owners.add("svds")
+    if w in {"svt40", "avt40"}:
+        owners.add("svt")
+    if w == "sks":
+        owners.add("sks")
+        if slot_name == "stock":
+            owners.add("ak")
+    if w in {"vss", "asval"}:
+        owners.add("vss_val")
+    if w == "sr3m":
+        owners.add("sr3m")
+        if slot_name == "magazine":
+            owners.add("vss_val")
+    if w in {"9a91", "vsk94"}:
+        owners.add("9a91")
+    if w in {"sr2m", "sr2"}:
+        owners.add("sr2m")
+    if w == "sr1mp":
+        owners.add("sr1mp")
+    if w in {"mp133", "mp153", "mp155"}:
+        owners.add(w)
+        # MP-133/MP-153 comparten culatas/pistoletes/tubos en Tarkov
+        if slot_name in {"stock", "pistol_grip", "magazine"}:
+            owners.update({"mp133", "mp153"})
+    if w == "m870":
+        owners.add("m870")
+    if w == "m590a1":
+        owners.add("m590")
+    if w == "benelli_m3":
+        owners.add("benelli")
+    if w == "saiga12":
+        owners.add("saiga12")
+        if slot_name in {"pistol_grip", "stock"}:
+            owners.add("ak")
+    if w == "toz106":
+        owners.add("toz106")
+    if w == "ks23m":
+        owners.add("ks23")
+    if w in {"pp19", "saiga9"}:
+        owners.add("pp19")
+        if slot_name in {"pistol_grip", "stock", "handguard"}:
+            owners.add("ak")
+    if w == "p90":
+        owners.add("p90")
+    if w in {"mp7a1", "mp7a2"}:
+        owners.add("mp7")
+    if w in {"mp5", "mp5k"}:
+        owners.add("mp5")
+    if w in {"mp9", "mp9n"}:
+        owners.add("mp9")
+    if w == "mpx":
+        owners.add("mpx")
+        if slot_name in {"pistol_grip", "stock"}:
+            owners.add("m4_ar15")
+    if w in {"vector45", "vector9"}:
+        owners.add("vector")
+    if w == "ump45":
+        owners.add("ump")
+    if w == "uzi":
+        owners.add("uzi")
+    if w == "uzi_pro":
+        owners.add("uzi_pro")
+    if w == "ppsh41":
+        owners.add("ppsh")
+    if w in {"kedr", "kedrb", "klin"}:
+        owners.add("kedr")
+    if w in {"glock17", "glock18c"}:
+        owners.add("glock")
+    if w == "p226r":
+        owners.add("p226")
+    if w == "usp45":
+        owners.add("usp")
+    if w == "m9a3":
+        owners.add("m9a3")
+    if w == "five_seven":
+        owners.add("five_seven")
+    if w in {"deagle_l5", "deagle_xix"}:
+        owners.add("deagle")
+    if w == "rsh12":
+        owners.add("rsh12")
+    if w in {"pkm", "pkp"}:
+        owners.add("pkm")
+        if slot_name == "pistol_grip":
+            owners.add("ak")
+    if w == "rpd":
+        owners.add("rpd")
+    if w == "m60e4":
+        owners.add("m60")
+
+    # Fallback para variantes no listadas arriba
+    if not owners and w:
+        owners.add(w)
+    return owners
+
+
+def _are_calibers_compatible(weapon_cal_tag: str, part_cals: Set[str], slot_name: str) -> bool:
+    """Verifica que si la pieza declara calibre explícito, sea compatible con el calibre del arma."""
+    if not part_cals:
+        return True
+    if not weapon_cal_tag:
+        return True
+    if weapon_cal_tag in part_cals:
+        return True
+    # Compatibilidad real de bocachas/supresores NATO .30 cal (7.62x51 <-> 6.8x51)
+    if slot_name == "muzzle":
+        if weapon_cal_tag == "6.8x51" and "7.62x51" in part_cals:
+            return True
+        if weapon_cal_tag == "7.62x51" and "6.8x51" in part_cals:
+            return True
+        if weapon_cal_tag == ".300" and "5.56" in part_cals:
+            return False
+        if weapon_cal_tag == "5.56" and ".300" in part_cals:
+            return False
+    return False
+
+
+def _resolve_wiki_icon_key(part_id: str) -> str:
+    """Asigna uno de los 45 íconos reales p_*.png existentes según categoría y nombre de la pieza wiki_*."""
+    if part_id in _WIKI_ICON_CACHE:
+        return _WIKI_ICON_CACHE[part_id]
+
+    part = ATTACHMENTS_CATALOG.get(part_id) or {}
+    cat = (part.get("category") or "").lower()
+    name = (part.get("name") or part_id).lower()
+
+    if cat == "muzzle":
+        if "salvo" in name:
+            icon = "p_salvo12"
+        elif any(k in name for k in ("choke", "gk-02", "12ga", "12/70", "12k", "monster claw", "salvo")):
+            icon = "p_remington_choke"
+        elif any(k in name for k in ("mp5sd", "sd ", "osprey", "omega 9", "illusion", "srd9", "alpha 9", "rotex")):
+            icon = "p_mp5sd_supp"
+        elif any(k in name for k in ("slx", "srd762", "hx-qd", "ultra 5", "qdc")):
+            icon = "p_slx68"
+        elif any(k in name for k in ("pbs", "dtk-4", "tgp-a", "waff", "hexagon", "rotor")):
+            icon = "p_pbs4"
+        elif any(k in name for k in ("saker", "rc2", "socom", "nt-4", "wave", "silencer", "suppressor")):
+            icon = "p_saker"
+        elif any(k in name for k in ("hybrid", "omega 45", "ti-rant", "thunder beast")):
+            icon = "p_hybrid46"
+        elif any(k in name for k in ("dtk", "ak-", "akm", "jmac", "zenit", "svds", "mosin", "7.62x54")):
+            icon = "p_dtk1"
+        elif any(k in name for k in ("7.62x51", "6.8x51", ".338", "prs", "lantac", "muzzle brake")):
+            icon = "p_prs_qdc"
+        else:
+            icon = "p_mini_monster"
+    elif cat == "optic":
+        if _DOVETAIL_OPTIC_RE.search(name):
+            icon = "p_pso1"
+        elif any(k in name for k in (
+            "scope", "vudu", "razor", "valday", "acog", "elcan", "specter", "nightforce",
+            "march", "schmidt", "burris", "tango", "atacr", "flir", "reap", "thermal",
+            "3-10", "3-12", "3-24", "1-6", "1-8", "1-4", "2-10", "4-16", "5-25", "7-35",
+            "2.5x", "3.5x", "4x", "6x", "8x", "10x", "12x", "16x", "24x", "hamr", "bravo4",
+        )):
+            icon = "p_vudu"
+        elif any(k in name for k in ("eotech", "holographic", "exps", "xps", "uh-1")):
+            icon = "p_exps3"
+        else:
+            icon = "p_micro_t1"
+    elif cat == "foregrip":
+        if any(k in name for k in ("afg", "angled", "cobra", "se-5", "fortis", "shift")):
+            icon = "p_se5"
+        elif any(k in name for k in ("rk-2", "uvg", "hera", "cqr")):
+            icon = "p_uvg"
+        elif any(k in name for k in ("kac", "rk-1", "rk-0", "vertical")):
+            icon = "p_kac_vfg"
+        else:
+            icon = "p_rvg"
+    elif cat == "pistol_grip":
+        if any(k in name for k in ("mp-133", "mp-153", "mp-155", "m870", "m590", "shotgun")):
+            icon = "p_mp133_grip"
+        elif any(k in name for k in ("glock", "p226", "m9a3", "usp", "five-seven", "deagle", "desert eagle", "m1911")):
+            icon = "p_p226_grip"
+        elif any(k in name for k in ("ak", "rk-3", "zenit", "izhmash", "saiga", "pkm")):
+            icon = "p_rk3"
+        else:
+            icon = "p_moe_ak"
+    elif cat == "stock":
+        if any(k in name for k in ("mp-133", "mp-153", "mp-155", "m870", "m590", "benelli", "saiga-12", "sga")):
+            icon = "p_m870_sga"
+        elif any(k in name for k in ("pt-1", "pt-3", "zenit", "zhukov", "ak", "saiga")):
+            icon = "p_pt3"
+        elif any(k in name for k in ("pad", "buttpad", "gp-25")):
+            icon = "p_gp25"
+        else:
+            icon = "p_moe_stock"
+    elif cat == "handguard":
+        if any(k in name for k in ("mp-133", "mp-153", "mp-155", "m590", "benelli")):
+            icon = "p_mp133_forestock"
+        elif any(k in name for k in ("m870", "saiga-12", "sok-12")):
+            icon = "p_m870_moe"
+        elif "sks" in name or "tapco" in name:
+            icon = "p_tapco_sks"
+        elif any(k in name for k in ("b-10", "b-11", "b-30", "zenit", "ak", "vs-24")):
+            icon = "p_b10m"
+        else:
+            icon = "p_urx31"
+    elif cat == "barrel":
+        if any(k in name for k in ("12ga", "12/70", "mp-133", "mp-153", "mp-155", "m870", "m590", "benelli", "aa-12", "saiga-12")):
+            icon = "p_mp133_forestock"
+        elif re.search(r"\bak\b|\bak-|5\.45x39|7\.62x39|rpk|svd", name):
+            icon = "p_b10m"
+        else:
+            icon = "p_urx31"
+    elif cat == "magazine":
+        if "d-60" in name or ("60-round" in name and "5.56" in name):
+            icon = "p_pmag_d60"
+        elif any(k in name for k in ("drum", "60-round", "75-round", "95-round", "100-round", "50-round")):
+            icon = "p_x5_drum"
+        elif any(k in name for k in ("12ga", "12/70", "mp-133", "mp-153", "m870", "saiga-12", "sok-12")):
+            icon = "p_mp133_forestock"
+        elif any(k in name for k in ("5.45", "7.62x39", "6l2", "6l3", "ak", "rpk")):
+            icon = "p_6l31"
+        else:
+            icon = "p_sr3m_mag"
+    elif cat == "tactical":
+        if any(k in name for k in ("xc1", "compact", "x400")):
+            icon = "p_xc1"
+        elif any(k in name for k in ("ncstar", "blue", "laser", "tbl", "ls321", "dbal", "perst")):
+            icon = "p_ncstar_laser"
+        else:
+            icon = "p_klesch2p"
+    else:
+        icon = "p_urx31"
+
+    _WIKI_ICON_CACHE[part_id] = icon
+    return icon
+
+
 def get_attachment_image_key(part_id: str) -> str:
     """Retorna la clave de imagen del archivo PNG correspondiente en cache/weapons/."""
-    return ATTACHMENT_IMAGE_KEYS.get(part_id, part_id)
+    if not part_id or part_id == "none":
+        return "none"
+    if part_id in ATTACHMENT_IMAGE_KEYS:
+        return ATTACHMENT_IMAGE_KEYS[part_id]
+    if part_id.startswith("wiki_") or part_id in ATTACHMENTS_CATALOG:
+        return _resolve_wiki_icon_key(part_id)
+    return part_id
 
 
 def _is_wiki_part_compatible(slot_name: str, part: Dict[str, Any], weapon: Dict[str, Any]) -> bool:
-    """Matching inteligente por plataforma, familia y calibre para el catálogo completo de la Wiki."""
+    """Matching estricto por plataforma, familia, montura y calibre para el catálogo completo de la Wiki."""
     name = (part.get("name") or "").lower()
     wid = (weapon.get("id") or "").lower()
-    wname = (weapon.get("name") or "").lower()
     cal = (weapon.get("caliber") or "").lower()
     cat = weapon.get("category") or ""
+    cal_tag = _weapon_caliber_tag(cal)
 
-    # Empuñaduras frontales, ópticas y dispositivos tácticos son universales (excepto pistolas)
+    # Empuñaduras frontales y dispositivos tácticos son universales (excepto pistolas)
     if slot_name == "foregrip":
         return cat != "Pistolas"
+
     if slot_name == "optic":
+        is_dovetail = bool(_DOVETAIL_OPTIC_RE.search(name))
+        if is_dovetail:
+            return wid in DOVETAIL_WEAPONS
         if cat == "Pistolas":
             return any(k in name for k in ("rmr", "deltapoint", "fastfire", "romeo0", "pk-06", "micro", "acro", "reflex"))
         return True
+
     if slot_name == "tactical":
         if cat == "Pistolas":
             return any(k in name for k in ("x400", "xc1", "baldr", "gtl", "tbl", "klesch", "laser", "flashlight"))
         return True
 
+    part_owners = _extract_part_owners(name)
+    part_cals = _extract_part_calibers(name)
+    accepted_owners = _weapon_accepted_owners(wid, cat, cal_tag, slot_name)
+
+    # Regla estricta de calibre para ranuras sensibles al cartucho
+    if slot_name in {"barrel", "muzzle", "magazine"}:
+        if not _are_calibers_compatible(cal_tag, part_cals, slot_name):
+            return False
+
+    # Si la pieza declara un propietario explícito de plataforma/arma, exigir coincidencia
+    if part_owners:
+        return bool(part_owners & accepted_owners)
+
+    # Piezas genéricas sin plataforma explícita
     is_shotgun = cat == "Escopetas"
-    is_pistol = cat == "Pistolas"
-    is_bolt = cat == "Francotirador (Bolt)"
-    is_smg = cat == "Subfusiles (SMG)"
-    is_ak = wid.startswith(("ak", "rpk", "sag", "vpo136", "vpo209", "sks")) and wid != "ak50"
-    is_ar15 = wid in {"m4a1", "hk416", "tx15", "adar", "mcx300", "scar_l", "mdr_556", "aug_a1", "aug_a3", "g36", "velociraptor"}
-    is_762_nato = any(c in cal for c in ("7.62x51", "6.8x51", "7.62x54", ".338", ".50", "12.7"))
-    is_556 = "5.56" in cal or ".300" in cal
-
-    # Coincidencia directa por nombre clave del arma (ej. "mp7", "p90", "mpx", "scar", "sa-58", "m700", "svds", "mk47")
-    weapon_tokens = [tok for tok in (wid.replace("_", " "), wid.replace("_", "-")) if len(tok) >= 3]
-    for tok in ("mp7", "p90", "mpx", "mp5", "mp9", "vector", "ump", "uzi", "sr-2", "sr-3", "vss", "as val", "scar", "g36", "aug", "mcx", "spear", "mdr", "sa-58", "sr-25", "rsass", "m1a", "svd", "sv-98", "m700", "dvl", "t-5000", "axmc", "mosin", "sks", "mk47", "rd-704", "hk 416", "hk416", "m4a1", "mp-133", "mp-153", "mp-155", "m870", "m590", "benelli", "saiga-12", "saiga-9", "pp-19", "glock", "p226", "usp", "m9a3", "five-seven", "deagle", "pkm", "rpd", "m60"):
-        if tok.replace("-", "").replace(" ", "") in wid.replace("_", "") or tok in wname:
-            weapon_tokens.append(tok)
-
-    if any(tok in name for tok in weapon_tokens):
-        return True
-
-    if slot_name == "pistol_grip":
-        if is_shotgun:
-            return any(k in name for k in ("mp-133", "mp-153", "m870", "shotgun", "saiga"))
-        if is_ak or wid in {"pp19", "saiga9", "saiga12", "pkm", "pkp"}:
-            return any(k in name for k in ("ak ", "ak-", "zenit rk-3", "izhmash", "tapco saw", "magpul moe ak", "us palm", "hogue", "klesch", "pkm"))
-        if is_ar15 or is_762_nato or wid in {"mk47", "rd704", "mpx", "stm9"}:
-            return any(k in name for k in ("ar-15", "m4", "hk ", "scar", "sa-58", "sig", "magpul", "stark", "hogue", "daniel defense", "b5", "ergo", "tactical dynamics", "aeroknox", "gral"))
-        return False
-
-    if slot_name == "stock":
-        if is_shotgun:
-            return any(k in name for k in ("mp-133", "mp-153", "mp-155", "m870", "m590", "benelli", "saiga-12"))
-        if is_bolt:
-            return any(k in name for k in ("m700", "sv-98", "mosin", "dvl", "t-5000", "axmc", "prs", "chassis", "archangel", "aics", "pro 700"))
-        if is_ak or wid in {"pp19", "saiga9", "saiga12"}:
-            return any(k in name for k in ("ak", "zenit pt", "zhukov", "izhmash", "rpk", "buffer tube"))
-        if is_ar15 or is_762_nato or wid in {"mk47", "rd704", "mpx", "stm9"}:
-            return any(k in name for k in ("ar-15", "m4", "magpul", "vltor", "b5", "daniel defense", "hk ", "fab defense", "mft", "buffer", "colt", "prs", "ubr", "moe", "ctr", "sopmod"))
-        if is_smg:
-            return any(k in name for k in ("mp5", "mp7", "mp9", "mpx", "vector", "ump", "uzi", "p90", "pp-19", "saiga-9", "folding", "telescoping"))
-        return False
+    is_ar15_grip_stock = wid in {
+        "m4a1", "hk416", "tx15", "adar", "mcx300", "spear",
+        "sr25", "rsass", "g28", "scar_l", "scar_h", "mk47", "rd704", "mpx", "stm9",
+    }
 
     if slot_name == "muzzle":
         if is_shotgun:
-            return any(k in name for k in ("12g", "12/70", "salvo", "choke", "gk-02", "hexagon 12k", "monster claw"))
-        if is_556:
-            return any(k in name for k in ("5.56", ".300", "ar-15", "m4", "saker", "rc2", "nt-4", "wave", "kac qdss", "surefire", "mini monster", "warcomp", "thunder beast"))
-        if is_762_nato:
-            return any(k in name for k in ("7.62x51", "6.8x51", "7.62x54", ".338", "prs", "qdc", "slx", "hx-qd", "wave", "thunder beast", "ultra 5", "lantac", "aac", "srd762", "gemtech one"))
-        if "5.45" in cal:
-            return any(k in name for k in ("5.45", "ak-74", "dtk", "pbs", "tgp-a", "rotor", "waff", "hexagon ak-74", "jmac"))
-        if "7.62x39" in cal or ".366" in cal:
-            return any(k in name for k in ("7.62x39", ".366", "akm", "dtk", "pbs-1", "rotor", "hexagon", "jmac", "lantac", "dynacomp"))
-        if "9x19" in cal or ".45" in cal or "4.6" in cal or "5.7" in cal or "9x21" in cal:
-            return any(k in name for k in ("9x19", ".45", "osprey", "omega 45", "srd9", "illusion", "alpha 9", "mp5", "mp7", "mp9", "p90", "vector", "sr-2"))
-        if "9x39" in cal:
-            return any(k in name for k in ("9x39", "val", "vss", "sr-3"))
+            return cal_tag == "12ga" and any(k in name for k in ("12g", "12/70", "salvo", "choke", "gk-02", "monster claw"))
+        if cal_tag == "5.56":
+            return any(k in name for k in ("5.56", "saker", "rc2", "nt-4", "wave", "kac qdss", "surefire", "mini monster", "warcomp", "thunder beast"))
+        if cal_tag in {"7.62x51", "6.8x51"}:
+            return any(k in name for k in ("7.62x51", "6.8x51", "prs", "qdc", "slx", "hx-qd", "wave", "thunder beast", "ultra 5", "lantac", "aac", "srd762", "gemtech one"))
+        if cal_tag == "5.45":
+            return any(k in name for k in ("5.45", "dtk", "pbs", "tgp-a", "rotor", "waff"))
+        if cal_tag in {"7.62x39", ".366"}:
+            return any(k in name for k in ("7.62x39", ".366", "pbs-1", "rotor", "lantac", "dynacomp", "dtk"))
+        if cal_tag in {"9x19", ".45"}:
+            return any(k in name for k in ("osprey", "omega 45", "srd9", "illusion", "alpha 9")) and bool(part_cals)
         return False
 
-    if slot_name == "barrel":
-        if is_shotgun:
-            return any(k in name for k in ("12ga", "mp-133", "mp-153", "mp-155", "m870", "m590", "benelli"))
-        if is_ar15:
-            return any(k in name for k in ("ar-15", "m4a1", "hk 416", "5.56x45", "hanson", "noveske", "daniel defense"))
-        if is_762_nato:
-            return any(k in name for k in ("7.62x51", "6.8x51", "sa-58", "sr-25", "rsass", "m1a", "scar-h", "mdr", "spear"))
-        if is_ak:
-            return any(k in name for k in ("ak", "5.45x39", "7.62x39", "rpk"))
-        if is_smg:
-            return any(k in name for k in ("9x19", ".45", "mpx", "mp5", "vector", "p90", "uzi"))
+    if slot_name == "pistol_grip":
+        if is_ar15_grip_stock:
+            return any(k in name for k in ("ar-15", "magpul", "stark", "hogue", "daniel defense", "b5", "ergo", "tactical dynamics", "aeroknox", "gral"))
+        return False
+
+    if slot_name == "stock":
+        if is_ar15_grip_stock:
+            return any(k in name for k in ("magpul", "vltor", "b5", "daniel defense", "fab defense", "mft", "buffer tube", "colt", "prs", "ubr", "moe", "ctr", "sopmod"))
         return False
 
     if slot_name == "handguard":
-        if is_shotgun:
-            return any(k in name for k in ("mp-133", "mp-153", "m870", "m590", "saiga-12"))
-        if is_ar15:
-            return any(k in name for k in ("ar-15", "m4", "hk 416", "mk16", "ris ii", "lvoa", "sai", "kac", "magpul moe sl", "daniel defense", "noveske", "stngr", "geissele"))
-        if is_ak or wid in {"pp19", "saiga9"}:
-            return any(k in name for k in ("ak", "zenit b-", "vltor cmrd", "troy", "magpul zhukov", "hex", "traX", "b-10", "b-30"))
-        if is_762_nato:
-            return any(k in name for k in ("sa-58", "sr-25", "rsass", "scar", "spear", "ar-10", "7.62"))
-        return False
-
-    if slot_name == "magazine":
-        if is_shotgun:
-            return any(k in name for k in ("12ga", "12/70", "mp-133", "mp-153", "m870", "saiga-12"))
-        if is_556:
-            return any(k in name for k in ("5.56x45", "stanag", "pmag", "lancer", "surefire mag5", "hk steel", "battleaxe"))
-        if is_762_nato:
-            return any(k in name for k in ("7.62x51", "6.8x51", "sr-25", "m1a", "sa-58", "scar-h", "kac", "pmag 20 lr", "x-14"))
-        if "5.45" in cal:
-            return any(k in name for k in ("5.45x39", "6l20", "6l23", "6l26", "6l31", "rpk-16"))
-        if "7.62x39" in cal or ".366" in cal:
-            return any(k in name for k in ("7.62x39", "akm", "pmag 30 ak", "promag", "us palm", "drum"))
-        if "9x19" in cal or ".45" in cal or "4.6" in cal or "5.7" in cal:
-            return any(k in name for k in ("9x19", ".45", "mp5", "mpx", "vector", "glock", "mp7", "p90", "ump", "uzi", "pp-19"))
+        if wid in {"m4a1", "tx15", "adar"}:
+            return any(k in name for k in ("mk16", "ris ii", "lvoa", "sai", "kac urx", "magpul moe sl", "daniel defense", "noveske", "stngr", "geissele"))
         return False
 
     return False
@@ -2460,6 +2960,7 @@ def _is_part_compatible(slot_name: str, part_id: str, weapon: Dict[str, Any]) ->
     wid = weapon.get("id", "")
     cal = weapon.get("caliber", "").lower()
     cat = weapon.get("category", "")
+    cal_tag = _weapon_caliber_tag(cal)
 
     # Cualquier pieza ya usada en default_slots o presets propios del arma siempre es válida
     own_parts = set(weapon.get("default_slots", {}).values())
@@ -2476,10 +2977,13 @@ def _is_part_compatible(slot_name: str, part_id: str, weapon: Dict[str, Any]) ->
 
     # Rieles universales (empuñaduras, ópticas y láseres/linternas)
     if slot_name == "foregrip":
-        return True
+        return cat != "Pistolas"
     if slot_name == "optic":
         if cat == "Pistolas":
             return part_id in {"optic_trijicon_rmr", "optic_pk06", "optic_aimpoint_t1"}
+        if part_id == "optic_okp7":
+            # OKP-7 tiene variante riel/dovetail
+            return True
         return True
     if slot_name == "tactical":
         if cat == "Pistolas":
@@ -2492,106 +2996,129 @@ def _is_part_compatible(slot_name: str, part_id: str, weapon: Dict[str, Any]) ->
     is_bolt = cat == "Francotirador (Bolt)"
     is_smg = cat == "Subfusiles (SMG)"
     is_ak = wid.startswith(("ak", "rpk", "sag", "vpo136", "vpo209", "sks")) and wid != "ak50"
-    is_ar15 = wid in {"m4a1", "hk416", "tx15", "adar", "mcx300", "scar_l", "mdr_556", "aug_a1", "aug_a3", "g36", "velociraptor"}
-    is_762_nato = any(c in cal for c in ("7.62x51", "6.8x51", "7.62x54", ".338", ".50", "12.7"))
-    is_556 = "5.56" in cal or ".300" in cal
+    is_ar15 = wid in {"m4a1", "hk416", "tx15", "adar"}
+    is_762_nato = cal_tag in {"7.62x51", "6.8x51"}
+    is_556 = cal_tag == "5.56"
 
     if slot_name == "barrel":
-        if is_shotgun:
+        if wid in {"mp133", "mp153", "mp155"}:
             return part_id.startswith("barrel_mp133")
-        if is_ak:
+        if is_shotgun:
+            return False
+        if wid in {"ak74n", "ak74m", "ak12", "rpk16"}:
             return part_id.startswith("barrel_ak")
         if wid in {"mk47", "rd704"}:
             return part_id.startswith("barrel_mk47")
         if wid == "spear":
             return part_id.startswith("barrel_spear")
-        if is_bolt:
+        if wid == "dvl10":
             return part_id.startswith("barrel_dvl")
-        if is_762_nato:
-            return part_id.startswith(("barrel_sa58", "barrel_spear"))
-        if is_ar15:
+        if wid == "sa58":
+            return part_id.startswith("barrel_sa58")
+        if is_ar15 and wid != "hk416":
             return part_id.startswith("barrel_m4")
-        if is_smg:
+        if wid == "vector45":
             return part_id.startswith("barrel_vector")
-        return True
+        return False
 
     if slot_name == "muzzle":
         if is_shotgun:
-            return part_id.startswith("muzzle_mp133")
+            return cal_tag == "12ga" and part_id.startswith("muzzle_mp133")
         if is_pistol or is_smg:
-            if ".45" in cal:
+            if cal_tag == ".45":
                 return part_id == "muzzle_vector_silencer"
-            if "9x39" in cal:
-                return part_id in {"muzzle_sa58_prs", "muzzle_kac_qdc_762", "muzzle_ak_dtk1"}
-            return part_id in {"muzzle_osprey9", "muzzle_vector_silencer"}
+            if cal_tag == "9x19":
+                return part_id == "muzzle_osprey9"
+            return False
         if is_762_nato:
             return part_id in {"muzzle_spear_slx", "muzzle_sa58_prs", "muzzle_kac_qdc_762"}
-        if "7.62x39" in cal or ".366" in cal:
+        if cal_tag == "7.62x39":
             return part_id in {"muzzle_ak_dtk1", "muzzle_zenit_dtk4m", "muzzle_mk47_brake"}
-        if is_ak or "5.45" in cal:
+        if cal_tag == "5.45":
             return part_id.startswith("muzzle_ak")
-        if is_556 or is_ar15:
+        if is_556:
             return part_id.startswith("muzzle_m4") or part_id in {"muzzle_surefire_rc2", "muzzle_saker_asr"}
-        return True
+        return False
 
     if slot_name == "handguard":
-        if is_shotgun:
+        if wid in {"mp133", "mp153", "mp155"}:
             return part_id.startswith("hg_mp133")
+        if is_shotgun:
+            return False
         if is_ak or wid in {"pp19", "saiga9"}:
             return part_id.startswith("hg_ak")
         if wid in {"mk47", "rd704"}:
             return part_id in {"hg_mk47_std", "hg_ak_b10m", "hg_ak_b30"}
         if wid == "spear":
             return part_id == "hg_spear_std"
-        if is_762_nato:
-            return part_id in {"hg_sa58_quad", "hg_spear_std", "hg_m4_mk16", "hg_m4_ris2"}
-        if is_ar15:
+        if wid == "sa58":
+            return part_id == "hg_sa58_quad"
+        if wid in {"m4a1", "tx15", "adar"}:
             return part_id.startswith("hg_m4")
-        return True
+        return False
 
     if slot_name == "pistol_grip":
-        if is_shotgun:
+        if wid in {"mp133", "mp153", "mp155"}:
             return part_id == "pg_mp133_pistol"
+        if is_shotgun:
+            return False
         if is_ak or wid in {"pp19", "saiga9", "saiga12", "pkm", "pkp"}:
             return part_id.startswith("pg_ak")
-        return part_id.startswith("pg_") and not part_id.startswith(("pg_ak", "pg_mp133"))
+        if is_bolt and wid != "dvl10":
+            return False
+        if is_ar15 or is_762_nato or wid in {"mk47", "rd704", "mpx", "stm9", "mcx300", "scar_l", "scar_h", "dvl10"}:
+            return part_id.startswith("pg_") and not part_id.startswith(("pg_ak", "pg_mp133"))
+        return False
 
     if slot_name == "stock":
-        if is_shotgun:
+        if wid in {"mp133", "mp153", "mp155"}:
             return part_id.startswith("stock_mp133")
+        if is_shotgun:
+            return False
+        if wid == "dvl10":
+            return part_id == "stock_dvl_folding"
         if is_bolt:
-            return part_id in {"stock_dvl_folding", "stock_magpul_prs"}
-        if wid in {"vector45", "vector9", "mp7a1", "mp7a2", "mp9", "mp9n", "mp5", "mp5k", "ump45", "uzi", "uzi_pro", "sr2m", "kedr", "kedrb", "klin"}:
+            return False
+        if wid == "vector45":
             return part_id == "stock_vector_std"
         if is_ak or wid in {"pp19", "saiga9", "saiga12", "sr3m", "9a91", "vsk94"}:
             return part_id.startswith("stock_ak") or (wid in {"ak12", "rpk16"} and part_id.startswith(("stock_colt", "stock_magpul", "stock_sopmod", "stock_moe")))
-        return part_id.startswith(("stock_colt", "stock_magpul", "stock_sopmod", "stock_moe"))
+        if is_ar15 or is_762_nato or wid in {"mk47", "rd704", "mpx", "stm9", "mcx300", "scar_h"}:
+            return part_id.startswith(("stock_colt", "stock_magpul", "stock_sopmod", "stock_moe"))
+        return False
 
     if slot_name == "magazine":
-        if is_shotgun:
+        if wid in {"mp133", "mp153", "mp155"}:
             return part_id.startswith("mag_mp133")
-        if is_pistol or is_smg:
+        if is_shotgun:
+            return False
+        if wid == "vector45":
             return part_id == "mag_vector_30"
-        if is_bolt:
+        if wid == "dvl10":
             return part_id == "mag_dvl_10"
         if wid == "spear":
             return part_id.startswith("mag_spear")
-        if is_762_nato:
-            return part_id in {"mag_sa58_20", "mag_sa58_30", "mag_dvl_10", "mag_spear_20", "mag_spear_25"}
-        if is_ak and ("5.45" in cal or "7.62x39" in cal or ".366" in cal or "5.56" in cal):
+        if wid == "sa58":
+            return part_id in {"mag_sa58_20", "mag_sa58_30"}
+        if is_ak and cal_tag == "5.45":
             return part_id.startswith("mag_ak")
-        if is_556 or is_ar15:
+        if is_556 and wid in {"m4a1", "hk416", "tx15", "adar", "scar_l", "mdr_556"}:
             return part_id in {"mag_stanag_30", "mag_pmag_30", "mag_pmag_d60"}
-        return True
+        return False
 
-    return True
+    return False
 
 
 def get_available_attachments_for_slot(slot_name: str, weapon_id: str) -> List[Dict[str, Any]]:
     """
-    Retorna la lista ordenada de accesorios compatibles para una ranura específica y arma.
+    Retorna la lista ordenada de accesorios compatibles para una ranura específica y arma (cacheada en O(1)).
     Siempre incluye la opción 'none' al inicio para permitir desmontar piezas secundarias.
     """
+    cache_key = (weapon_id, slot_name)
+    cached = _COMPAT_CACHE.get(cache_key)
+    if cached is not None:
+        return list(cached)
+
     weapon = MODDABLE_WEAPONS.get(weapon_id, {})
     res = [ATTACHMENTS_CATALOG["none"]]
     for item in ATTACHMENTS_CATALOG.values():
@@ -2601,4 +3128,5 @@ def get_available_attachments_for_slot(slot_name: str, weapon_id: str) -> List[D
             continue
         if not weapon or _is_part_compatible(slot_name, item["id"], weapon):
             res.append(item)
-    return res
+    _COMPAT_CACHE[cache_key] = res
+    return list(res)

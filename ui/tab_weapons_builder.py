@@ -35,7 +35,7 @@ from ui.theme import (
     C_RED, C_RED_DARK, C_SLATE_700, C_SLATE_800, C_TEXT, C_TEXT_DIM, C_TEXT_MUTED,
     C_TEXT_SOFT, C_WHITE, ui_font
 )
-from ui.image_utils import get_dynamic_weapon_composite_ctk_image, get_weapon_or_part_ctk_image
+from ui.image_utils import get_dynamic_weapon_composite_ctk_image, get_weapon_or_part_tk_image
 
 
 SLOT_ICONS = {
@@ -313,54 +313,68 @@ class WeaponPickerModal(ctk.CTkToplevel):
         card_fg = C_BG_PANEL if is_current else C_BG_DEEP
         border_c = THEME["accent_gold"] if is_current else C_BORDER
 
-        card = ctk.CTkFrame(
+        card = tk.Frame(
             self.scroll_weapons,
-            fg_color=card_fg,
-            corner_radius=8,
-            border_width=2 if is_current else 1,
-            border_color=border_c,
+            bg=card_fg,
+            highlightbackground=border_c,
+            highlightthickness=2 if is_current else 1,
+            bd=0,
             cursor="hand2",
         )
-        card.grid(row=row, column=col, sticky="ew", padx=6, pady=5)
+        card.grid(row=row, column=col, sticky="ew", padx=6, pady=4)
         card.grid_columnconfigure(1, weight=1)
 
-        thumb_box = ctk.CTkFrame(
+        thumb_box = tk.Frame(
             card,
             width=96,
             height=48,
-            fg_color=C_BG_DARKEST,
-            corner_radius=6,
-            border_width=1,
-            border_color=C_BORDER,
+            bg=C_BG_DARKEST,
+            highlightbackground=C_BORDER,
+            highlightthickness=1,
+            bd=0,
         )
-        thumb_box.grid(row=0, column=0, rowspan=2, padx=(10, 10), pady=8)
+        thumb_box.grid(row=0, column=0, rowspan=2, padx=(10, 10), pady=7)
         thumb_box.grid_propagate(False)
-        thumb_box.grid_columnconfigure(0, weight=1)
-        thumb_box.grid_rowconfigure(0, weight=1)
 
-        w_img = get_weapon_or_part_ctk_image(f"factory_{w_id}", size=(88, 40), label_fallback=w["name"])
-        thumb_lbl = ctk.CTkLabel(thumb_box, text="", image=w_img)
-        thumb_lbl.grid(row=0, column=0)
+        tk_img = get_weapon_or_part_tk_image(f"factory_{w_id}", size=(88, 40))
+        if not tk_img:
+            tk_img = get_weapon_or_part_tk_image(w_id, size=(88, 40))
+        thumb_lbl = tk.Label(
+            thumb_box,
+            text="" if tk_img else w["name"][:10],
+            image=tk_img if tk_img else "",
+            bg=C_BG_DARKEST,
+            fg=C_TEXT_MUTED,
+            font=ui_font(9, "bold"),
+            bd=0,
+        )
+        if tk_img:
+            thumb_lbl._tk_img = tk_img
+        thumb_lbl.pack(fill="both", expand=True)
 
-        top = ctk.CTkFrame(card, fg_color="transparent")
-        top.grid(row=0, column=1, sticky="ew", padx=(0, 8), pady=(9, 2))
+        top = tk.Frame(card, bg=card_fg, bd=0)
+        top.grid(row=0, column=1, sticky="ew", padx=(0, 8), pady=(8, 1))
         top.grid_columnconfigure(0, weight=1)
 
-        name_lbl = ctk.CTkLabel(
+        name_lbl = tk.Label(
             top,
             text=w["name"],
-            font=ui_font(13, "bold"),
-            text_color=THEME["accent_gold"] if is_current else C_WHITE,
+            font=ui_font(12, "bold"),
+            bg=card_fg,
+            fg=THEME["accent_gold"] if is_current else C_WHITE,
             anchor="w",
+            bd=0,
         )
         name_lbl.grid(row=0, column=0, sticky="w")
 
-        cal_lbl = ctk.CTkLabel(
+        cal_lbl = tk.Label(
             top,
             text=w.get("caliber", ""),
-            font=ui_font(11, "bold"),
-            text_color=C_EMERALD,
+            font=ui_font(10, "bold"),
+            bg=card_fg,
+            fg=C_EMERALD,
             anchor="e",
+            bd=0,
         )
         cal_lbl.grid(row=0, column=1, sticky="e", padx=(8, 0))
 
@@ -370,29 +384,37 @@ class WeaponPickerModal(ctk.CTkToplevel):
             f"Ergo: {w.get('base_ergo', 0)}  •  "
             f"V.Rec: {w.get('base_recoil_v', 0)}"
         )
-        meta_lbl = ctk.CTkLabel(
+        meta_lbl = tk.Label(
             card,
             text=meta,
-            font=ui_font(11),
-            text_color=C_TEXT_MUTED,
+            font=ui_font(10),
+            bg=card_fg,
+            fg=C_TEXT_MUTED,
             anchor="w",
+            bd=0,
         )
-        meta_lbl.grid(row=1, column=1, sticky="ew", padx=(0, 8), pady=(0, 9))
+        meta_lbl.grid(row=1, column=1, sticky="ew", padx=(0, 8), pady=(0, 8))
 
-        select_btn = ctk.CTkButton(
+        btn_bg = THEME["accent_gold"] if is_current else C_SLATE_800
+        btn_fg = C_BG_DARKEST if is_current else C_WHITE
+        select_btn = tk.Label(
             card,
             text="✓ Activa" if is_current else "Elegir",
-            width=74,
-            height=28,
-            fg_color=THEME["accent_gold"] if is_current else C_SLATE_800,
-            hover_color=THEME["accent_gold"],
-            text_color=C_BG_DARKEST if is_current else C_WHITE,
-            font=ui_font(11, "bold"),
-            command=lambda wid=w_id: self._pick(wid),
+            width=9,
+            bg=btn_bg,
+            fg=btn_fg,
+            font=ui_font(10, "bold"),
+            padx=8,
+            pady=5,
+            cursor="hand2",
+            bd=0,
         )
-        select_btn.grid(row=0, column=2, rowspan=2, padx=(4, 10), pady=8)
+        select_btn.grid(row=0, column=2, rowspan=2, padx=(4, 10), pady=7)
+        if not is_current:
+            select_btn.bind("<Enter>", lambda _e, b=select_btn: b.configure(bg=THEME["accent_gold"], fg=C_BG_DARKEST))
+            select_btn.bind("<Leave>", lambda _e, b=select_btn, obg=btn_bg, ofg=btn_fg: b.configure(bg=obg, fg=ofg))
 
-        for widget in (card, thumb_box, thumb_lbl, top, name_lbl, cal_lbl, meta_lbl):
+        for widget in (card, thumb_box, thumb_lbl, top, name_lbl, cal_lbl, meta_lbl, select_btn):
             widget.bind("<Button-1>", lambda _e, wid=w_id: self._pick(wid))
 
     def _pick(self, weapon_id: str):
@@ -489,7 +511,12 @@ class BuildExportDialog(ctk.CTkToplevel):
         self.clipboard_append(text)
         self.update()
         self.copy_btn.configure(text="✓ ¡Copiado con Éxito!", fg_color="#16A34A")
-        self.after(2000, lambda: self.copy_btn.configure(text="📋 Copiar al Portapapeles", fg_color="#1E3A8A"))
+
+        def _restore():
+            if self.winfo_exists() and self.copy_btn.winfo_exists():
+                self.copy_btn.configure(text="📋 Copiar al Portapapeles", fg_color="#1E3A8A")
+
+        self.after(2000, _restore)
 
 
 class BuildImportDialog(ctk.CTkToplevel):
@@ -611,8 +638,10 @@ class WeaponBuilderMixin:
         self.builder_active_slot = "muzzle"  # Ranura activa por defecto
         self.builder_max_ll: int = 4
         self.builder_part_sort: str = "recoil"
-        self._blueprint_size = (920, 310)
-        self.builder_slot_buttons: Dict[str, ctk.CTkButton] = {}
+        self._blueprint_size = (880, 250)
+        self._bp_resize_after_id: Optional[str] = None
+        self._slot_bar_weapon_id: Optional[str] = None
+        self.builder_slot_buttons: Dict[str, Any] = {}
         self.builder_preset_buttons: Dict[str, ctk.CTkButton] = {}
         self._ll_filter_btns: Dict[int, ctk.CTkButton] = {}
         self._sort_btns: Dict[str, ctk.CTkButton] = {}
@@ -695,7 +724,7 @@ class WeaponBuilderMixin:
         act_box = ctk.CTkFrame(row_top, fg_color="transparent")
         act_box.pack(side="right")
 
-        ctk.CTkButton(
+        self.btn_copy_shopping = ctk.CTkButton(
             act_box,
             text="📋 Lista Compras",
             width=110,
@@ -705,7 +734,8 @@ class WeaponBuilderMixin:
             text_color=C_WHITE,
             font=ui_font(11, "bold"),
             command=self._copy_shopping_list
-        ).pack(side="left", padx=2)
+        )
+        self.btn_copy_shopping.pack(side="left", padx=2)
 
         ctk.CTkButton(
             act_box,
@@ -772,6 +802,7 @@ class WeaponBuilderMixin:
             btn = ctk.CTkButton(
                 self.presets_bar,
                 text=p_name,
+                width=0,
                 height=26,
                 corner_radius=4,
                 fg_color=color,
@@ -780,16 +811,16 @@ class WeaponBuilderMixin:
                 font=ui_font(11, "bold"),
                 command=lambda pn=p_name: self._apply_preset_direct(pn)
             )
-            btn.pack(side="left", padx=3)
+            btn.pack(side="left", padx=2)
             self.builder_preset_buttons[p_name] = btn
 
         # Auto-Optimizadores Pro (1-clic para cualquier arma y LL activo)
         ctk.CTkLabel(
             self.presets_bar,
-            text="  |  Auto-Optimizar:",
+            text=" | Auto:",
             font=ui_font(11, "bold"),
             text_color=THEME["accent_gold"],
-        ).pack(side="left", padx=(6, 4))
+        ).pack(side="left", padx=(6, 3))
 
         for goal_key, goal_lbl, g_col in [
             ("meta_recoil", "⚡ Meta Recoil", "#0F766E"),
@@ -799,6 +830,7 @@ class WeaponBuilderMixin:
             ctk.CTkButton(
                 self.presets_bar,
                 text=goal_lbl,
+                width=0,
                 height=26,
                 corner_radius=4,
                 fg_color=g_col,
@@ -812,6 +844,7 @@ class WeaponBuilderMixin:
         ctk.CTkButton(
             self.presets_bar,
             text="🔄 Fábrica",
+            width=0,
             height=26,
             corner_radius=4,
             fg_color=C_SLATE_800,
@@ -819,12 +852,12 @@ class WeaponBuilderMixin:
             text_color=C_TEXT_SOFT,
             font=ui_font(11, "bold"),
             command=self._reset_to_factory_defaults
-        ).pack(side="right", padx=3)
+        ).pack(side="right", padx=2)
 
     def _apply_auto_optimize(self, goal: str):
         max_ll = getattr(self, "builder_max_ll", 4)
         self.builder_slots = auto_optimize_build(self.builder_weapon_id, goal=goal, max_ll=max_ll)
-        self._rebuild_slot_selector_bar()
+        self._update_slot_selector_bar()
         self._render_parts_for_active_slot()
         self._refresh_pro_builder_ui()
 
@@ -873,14 +906,14 @@ class WeaponBuilderMixin:
         w = MODDABLE_WEAPONS[self.builder_weapon_id]
         if preset_name in w.get("presets", {}):
             self.builder_slots = dict(w["presets"][preset_name])
-            self._rebuild_slot_selector_bar()
+            self._update_slot_selector_bar()
             self._render_parts_for_active_slot()
             self._refresh_pro_builder_ui()
 
     def _reset_to_factory_defaults(self):
         w = MODDABLE_WEAPONS[self.builder_weapon_id]
         self.builder_slots = dict(w["default_slots"])
-        self._rebuild_slot_selector_bar()
+        self._update_slot_selector_bar()
         self._render_parts_for_active_slot()
         self._refresh_pro_builder_ui()
 
@@ -899,12 +932,13 @@ class WeaponBuilderMixin:
         stage.grid_columnconfigure(0, weight=1)
         stage.grid_rowconfigure(0, weight=1)
 
-        # Fila Superior: Contenedor del Blueprint Táctico Dinámico
-        bp_box = ctk.CTkFrame(stage, fg_color="#090D14", corner_radius=6)
-        bp_box.grid(row=0, column=0, sticky="nsew", padx=8, pady=(8, 4))
-        bp_box.grid_columnconfigure(0, weight=1)
+        # Fila Superior: Contenedor del Blueprint Táctico Dinámico (responsivo al espacio real)
+        self.bp_box = ctk.CTkFrame(stage, fg_color="#090D14", corner_radius=6)
+        self.bp_box.grid(row=0, column=0, sticky="nsew", padx=8, pady=(8, 4))
+        self.bp_box.grid_columnconfigure(0, weight=1)
+        self.bp_box.bind("<Configure>", self._on_blueprint_box_configure)
 
-        self.lbl_blueprint_img = ctk.CTkLabel(bp_box, text="", cursor="hand2")
+        self.lbl_blueprint_img = ctk.CTkLabel(self.bp_box, text="", cursor="hand2")
         self.lbl_blueprint_img.pack(fill="both", expand=True, pady=4)
         self.lbl_blueprint_img.bind("<Button-1>", self._on_blueprint_clicked)
 
@@ -1113,6 +1147,7 @@ class WeaponBuilderMixin:
         for w in self.slot_nav_frame.winfo_children():
             w.destroy()
         self.builder_slot_buttons.clear()
+        self._slot_bar_weapon_id = self.builder_weapon_id
 
         weapon = MODDABLE_WEAPONS.get(self.builder_weapon_id, {})
         supported = weapon.get("supported_slots") or [sk for sk, _ in MOD_SLOTS]
@@ -1123,19 +1158,14 @@ class WeaponBuilderMixin:
             if slot_key not in supported:
                 continue
             icon = SLOT_ICONS.get(slot_key, "🔩")
-            cur_part_id = self.builder_slots.get(slot_key, "none")
-            cur_part = ATTACHMENTS_CATALOG.get(cur_part_id, ATTACHMENTS_CATALOG["none"])
-
-            is_active = (slot_key == self.builder_active_slot)
             clean_slot = slot_name.split(" (")[0]
-            part_name = cur_part["name"] if cur_part_id != "none" else "— Vacío / Estándar —"
 
             card = ctk.CTkFrame(
                 self.slot_nav_frame,
-                fg_color=C_BG_DEEP if is_active else C_BG_PANEL_ALT2,
+                fg_color=C_BG_PANEL_ALT2,
                 corner_radius=6,
-                border_width=2 if is_active else 1,
-                border_color=THEME["accent_gold"] if is_active else C_BORDER
+                border_width=1,
+                border_color=C_BORDER
             )
             card.pack(fill="x", padx=2, pady=3)
             card.grid_columnconfigure(0, weight=1)
@@ -1144,16 +1174,16 @@ class WeaponBuilderMixin:
                 card,
                 text=f"{icon}  {clean_slot}",
                 font=ui_font(12, "bold"),
-                text_color=THEME["accent_gold"] if is_active else C_WHITE,
+                text_color=C_WHITE,
                 anchor="w"
             )
             lbl_slot.grid(row=0, column=0, sticky="ew", padx=10, pady=(6, 1))
 
             lbl_part = ctk.CTkLabel(
                 card,
-                text=f"✓ {part_name}" if cur_part_id != "none" else part_name,
+                text="— Vacío / Estándar —",
                 font=ui_font(11),
-                text_color=C_EMERALD if cur_part_id != "none" else C_TEXT_DIM,
+                text_color=C_TEXT_DIM,
                 anchor="w"
             )
             lbl_part.grid(row=1, column=0, sticky="ew", padx=10, pady=(0, 6))
@@ -1161,19 +1191,102 @@ class WeaponBuilderMixin:
             for widget in (card, lbl_slot, lbl_part):
                 widget.bind("<Button-1>", lambda _e, sk=slot_key: self._on_slot_button_clicked(sk))
 
-            self.builder_slot_buttons[slot_key] = card
+            self.builder_slot_buttons[slot_key] = {
+                "card": card,
+                "lbl_slot": lbl_slot,
+                "lbl_part": lbl_part,
+            }
 
-    def _on_blueprint_clicked(self, event):
-        """Permite seleccionar una ranura haciendo clic directamente sobre su recuadro en el plano."""
+        self._update_slot_selector_bar()
+
+    def _update_slot_selector_bar(self):
+        """Actualiza in-place el estado activo y el nombre equipado de cada ranura sin recrear widgets."""
+        if getattr(self, "_slot_bar_weapon_id", None) != self.builder_weapon_id or not self.builder_slot_buttons:
+            self._rebuild_slot_selector_bar()
+            return
+
+        weapon = MODDABLE_WEAPONS.get(self.builder_weapon_id, {})
+        supported = weapon.get("supported_slots") or [sk for sk, _ in MOD_SLOTS]
+        if self.builder_active_slot not in supported and supported:
+            self.builder_active_slot = supported[0]
+
+        for slot_key, refs in self.builder_slot_buttons.items():
+            cur_part_id = self.builder_slots.get(slot_key, "none")
+            cur_part = ATTACHMENTS_CATALOG.get(cur_part_id, ATTACHMENTS_CATALOG["none"])
+            is_active = (slot_key == self.builder_active_slot)
+            part_name = cur_part["name"] if cur_part_id != "none" else "— Vacío / Estándar —"
+
+            refs["card"].configure(
+                fg_color=C_BG_DEEP if is_active else C_BG_PANEL_ALT2,
+                border_width=2 if is_active else 1,
+                border_color=THEME["accent_gold"] if is_active else C_BORDER,
+            )
+            refs["lbl_slot"].configure(
+                text_color=THEME["accent_gold"] if is_active else C_WHITE,
+            )
+            refs["lbl_part"].configure(
+                text=f"✓ {part_name}" if cur_part_id != "none" else part_name,
+                text_color=C_EMERALD if cur_part_id != "none" else C_TEXT_DIM,
+            )
+
+    def _get_widget_dpi_scale(self) -> float:
+        try:
+            scale = float(self.lbl_blueprint_img._get_widget_scaling())
+            return max(0.5, scale)
+        except Exception:
+            return 1.0
+
+    def _on_blueprint_box_configure(self, event):
+        """Ajusta el tamaño del blueprint dinámicamente al contenedor evitando recortes en 1280x800."""
+        if not self.winfo_exists() or event.width < 100 or event.height < 100:
+            return
+        if self._bp_resize_after_id is not None:
+            try:
+                self.after_cancel(self._bp_resize_after_id)
+            except Exception:
+                pass
+
+        ev_w, ev_h = event.width, event.height
+
+        def _apply_resize():
+            self._bp_resize_after_id = None
+            if not self.winfo_exists() or not hasattr(self, "lbl_blueprint_img") or not self.lbl_blueprint_img.winfo_exists():
+                return
+            scale = self._get_widget_dpi_scale()
+            logical_w = max(620, min(1120, int((ev_w - 16) / scale)))
+            logical_h = max(210, min(320, int((ev_h - 10) / scale)))
+            cur_w, cur_h = getattr(self, "_blueprint_size", (880, 250))
+            if abs(logical_w - cur_w) >= 12 or abs(logical_h - cur_h) >= 12:
+                self._blueprint_size = (logical_w, logical_h)
+                self._refresh_blueprint_image()
+
+        self._bp_resize_after_id = self.after(80, _apply_resize)
+
+    def _refresh_blueprint_image(self):
         if not hasattr(self, "lbl_blueprint_img") or not self.lbl_blueprint_img.winfo_exists():
             return
-        w_lbl = max(1, self.lbl_blueprint_img.winfo_width())
-        h_lbl = max(1, self.lbl_blueprint_img.winfo_height())
-        bw, bh = getattr(self, "_blueprint_size", (920, 310))
+        bp_ctk = get_dynamic_weapon_composite_ctk_image(
+            self.builder_weapon_id,
+            self.builder_slots,
+            target_size=getattr(self, "_blueprint_size", (880, 250)),
+            active_slot=self.builder_active_slot,
+        )
+        self.lbl_blueprint_img.configure(image=bp_ctk)
+
+    def _on_blueprint_clicked(self, event):
+        """Permite seleccionar una ranura haciendo clic directamente sobre su recuadro (con corrección DPI)."""
+        if not hasattr(self, "lbl_blueprint_img") or not self.lbl_blueprint_img.winfo_exists():
+            return
+        scale = self._get_widget_dpi_scale()
+        w_lbl = max(1.0, self.lbl_blueprint_img.winfo_width() / scale)
+        h_lbl = max(1.0, self.lbl_blueprint_img.winfo_height() / scale)
+        ex = event.x / scale
+        ey = event.y / scale
+        bw, bh = getattr(self, "_blueprint_size", (880, 250))
         off_x = (w_lbl - bw) / 2.0
         off_y = (h_lbl - bh) / 2.0
-        ix = event.x - off_x
-        iy = event.y - off_y
+        ix = ex - off_x
+        iy = ey - off_y
         for hb in get_slot_hitboxes(self.builder_weapon_id, (bw, bh)):
             if hb["bx"] <= ix <= hb["bx"] + hb["bw"] and hb["by"] <= iy <= hb["by"] + hb["bh"]:
                 self._on_slot_button_clicked(hb["slot_key"])
@@ -1209,7 +1322,7 @@ class WeaponBuilderMixin:
         self.builder_active_slot = slot_key
         if hasattr(self, "entry_part_search"):
             self.entry_part_search.delete(0, "end")
-        self._rebuild_slot_selector_bar()
+        self._update_slot_selector_bar()
         self._render_parts_for_active_slot()
         self._refresh_pro_builder_ui()
 
@@ -1272,18 +1385,25 @@ class WeaponBuilderMixin:
             ).pack(pady=30)
             return
 
-        def _render_batch(start_idx: int = 0, batch_size: int = 8):
+        base_stats = calculate_build_stats(self.builder_weapon_id, self.builder_slots)
+
+        def _render_batch(start_idx: int = 0, batch_size: int = 16):
             if not self.winfo_exists() or token != self._parts_render_token:
                 return
             end_idx = min(start_idx + batch_size, len(parts))
             for part in parts[start_idx:end_idx]:
-                self._create_builder_part_row(part, cur_equipped_id)
+                self._create_builder_part_row(part, cur_equipped_id, base_stats=base_stats)
             if end_idx < len(parts):
-                self.after(6, lambda: _render_batch(end_idx, batch_size))
+                self.after(2, lambda: _render_batch(end_idx, batch_size))
 
-        _render_batch(0, 8)
+        _render_batch(0, 16)
 
-    def _create_builder_part_row(self, part: Dict[str, Any], cur_equipped_id: str):
+    def _create_builder_part_row(
+        self,
+        part: Dict[str, Any],
+        cur_equipped_id: str,
+        base_stats: Optional[Dict[str, Any]] = None,
+    ):
         p_id = part["id"]
         is_equipped = (p_id == cur_equipped_id)
         row_bg = "#121A26" if is_equipped else C_BG_PANEL
@@ -1302,20 +1422,29 @@ class WeaponBuilderMixin:
         img_box = tk.Frame(
             row_card,
             width=78,
-            height=50,
+            height=48,
             bg="#080C14",
             highlightbackground="#1F2937",
             highlightthickness=1,
             bd=0,
         )
-        img_box.grid(row=0, column=0, rowspan=2, padx=(8, 10), pady=6)
+        img_box.grid(row=0, column=0, rowspan=2, padx=(8, 10), pady=5)
         img_box.grid_propagate(False)
 
         img_key = get_attachment_image_key(p_id)
-        thumb_lbl = ctk.CTkLabel(img_box, text="", fg_color="#080C14")
-        ctk_img = get_weapon_or_part_ctk_image(img_key, size=(70, 42), label_fallback=part["name"])
-        if ctk_img:
-            thumb_lbl.configure(image=ctk_img)
+        tk_img = get_weapon_or_part_tk_image(img_key, size=(70, 40)) if img_key != "none" else None
+        thumb_lbl = tk.Label(
+            img_box,
+            text="" if tk_img else ("✕" if p_id == "none" else "•"),
+            image=tk_img if tk_img else "",
+            bg="#080C14",
+            fg=C_TEXT_DIM,
+            font=ui_font(12, "bold"),
+            bd=0,
+            cursor="hand2",
+        )
+        if tk_img:
+            thumb_lbl._tk_img = tk_img
         thumb_lbl.pack(expand=True, fill="both")
 
         name_lbl = tk.Label(
@@ -1326,11 +1455,12 @@ class WeaponBuilderMixin:
             fg=THEME["accent_gold"] if is_equipped else C_WHITE,
             anchor="w",
             bd=0,
+            cursor="hand2",
         )
-        name_lbl.grid(row=0, column=1, sticky="w", padx=2, pady=(6, 1))
+        name_lbl.grid(row=0, column=1, sticky="w", padx=2, pady=(5, 1))
 
-        badges_row = tk.Frame(row_card, bg=row_bg, bd=0)
-        badges_row.grid(row=1, column=1, sticky="w", padx=2, pady=(0, 6))
+        badges_row = tk.Frame(row_card, bg=row_bg, bd=0, cursor="hand2")
+        badges_row.grid(row=1, column=1, sticky="w", padx=2, pady=(0, 5))
 
         if p_id != "none":
             e_d = part.get("ergo_delta", 0.0)
@@ -1350,6 +1480,7 @@ class WeaponBuilderMixin:
                     padx=3,
                     pady=1,
                     bd=0,
+                    cursor="hand2",
                 ).pack(side="left", padx=(0, 4))
 
             if r_d != 0:
@@ -1362,6 +1493,7 @@ class WeaponBuilderMixin:
                     padx=3,
                     pady=1,
                     bd=0,
+                    cursor="hand2",
                 ).pack(side="left", padx=2)
 
             if w_d != 0:
@@ -1374,6 +1506,7 @@ class WeaponBuilderMixin:
                     padx=3,
                     pady=1,
                     bd=0,
+                    cursor="hand2",
                 ).pack(side="left", padx=2)
 
             t_txt = f"🛡️ {trader} LL{ll}" if trader != "—" else "🛒 Flea Market"
@@ -1384,6 +1517,7 @@ class WeaponBuilderMixin:
                 bg=row_bg,
                 fg="#38BDF8",
                 bd=0,
+                cursor="hand2",
             ).pack(side="left", padx=(6, 4))
 
             cost_txt = f"💰 ~{cost:,} ₽".replace(",", ".") if cost > 0 else "0 ₽"
@@ -1394,15 +1528,17 @@ class WeaponBuilderMixin:
                 bg=row_bg,
                 fg=C_GREEN_LIGHT,
                 bd=0,
+                cursor="hand2",
             ).pack(side="left", padx=4)
 
-            # Comparativa instantánea Δ vs pieza equipada actualmente
+            # Comparativa instantánea Δ vs pieza equipada actualmente (reutiliza base_stats)
             if not is_equipped:
                 delta = compare_part_against_equipped(
                     self.builder_weapon_id,
                     self.builder_slots,
                     self.builder_active_slot,
                     p_id,
+                    base_stats=base_stats,
                 )
                 d_bits = []
                 if delta["ergo_diff"] != 0:
@@ -1420,6 +1556,7 @@ class WeaponBuilderMixin:
                         padx=4,
                         pady=1,
                         bd=0,
+                        cursor="hand2",
                     ).pack(side="left", padx=(6, 0))
         else:
             tk.Label(
@@ -1429,29 +1566,40 @@ class WeaponBuilderMixin:
                 bg=row_bg,
                 fg=C_TEXT_DIM,
                 bd=0,
+                cursor="hand2",
             ).pack(side="left", padx=2)
 
-        btn_state = ctk.CTkButton(
+        btn_bg = "#15803D" if is_equipped else C_SLATE_800
+        btn_fg = C_WHITE if is_equipped else C_TEXT
+        btn_state = tk.Label(
             row_card,
             text="✓ INSTALADO" if is_equipped else "Equipar",
-            width=105,
-            height=28,
-            corner_radius=5,
-            fg_color="#15803D" if is_equipped else C_SLATE_800,
-            hover_color="#16A34A" if is_equipped else THEME["accent_gold"],
-            text_color=C_WHITE if is_equipped else C_TEXT,
-            font=ui_font(11, "bold"),
-            command=lambda pid=p_id: self._equip_part_in_active_slot(pid)
+            width=12,
+            bg=btn_bg,
+            fg=btn_fg,
+            font=ui_font(10, "bold"),
+            padx=8,
+            pady=5,
+            cursor="hand2",
+            bd=0,
         )
-        btn_state.grid(row=0, column=2, rowspan=2, padx=10, pady=6)
+        btn_state.grid(row=0, column=2, rowspan=2, padx=10, pady=5)
+        if is_equipped:
+            btn_state.bind("<Enter>", lambda _e, b=btn_state: b.configure(bg="#16A34A"))
+            btn_state.bind("<Leave>", lambda _e, b=btn_state, obg=btn_bg: b.configure(bg=obg))
+        else:
+            btn_state.bind("<Enter>", lambda _e, b=btn_state: b.configure(bg=THEME["accent_gold"], fg=C_BG_DARKEST))
+            btn_state.bind("<Leave>", lambda _e, b=btn_state, obg=btn_bg, ofg=btn_fg: b.configure(bg=obg, fg=ofg))
 
-        for w in (row_card, name_lbl, img_box, thumb_lbl):
-            w.bind("<Button-1>", lambda e, pid=p_id: self._equip_part_in_active_slot(pid))
+        click_targets = [row_card, name_lbl, img_box, thumb_lbl, badges_row, btn_state]
+        click_targets.extend(badges_row.winfo_children())
+        for w in click_targets:
+            w.bind("<Button-1>", lambda _e, pid=p_id: self._equip_part_in_active_slot(pid))
 
     def _equip_part_in_active_slot(self, part_id: str):
         """Instala la pieza seleccionada y actualiza instantáneamente el blueprint y los stats."""
         self.builder_slots[self.builder_active_slot] = part_id
-        self._rebuild_slot_selector_bar()
+        self._update_slot_selector_bar()
         self._render_parts_for_active_slot()
         self._refresh_pro_builder_ui()
 
@@ -1467,25 +1615,13 @@ class WeaponBuilderMixin:
             def _ui_refresh():
                 if not self.winfo_exists() or self.builder_weapon_id != w_id_cur:
                     return
-                bp_new = get_dynamic_weapon_composite_ctk_image(
-                    self.builder_weapon_id,
-                    self.builder_slots,
-                    target_size=getattr(self, "_blueprint_size", (920, 310)),
-                    active_slot=self.builder_active_slot,
-                )
-                self.lbl_blueprint_img.configure(image=bp_new)
+                self._refresh_blueprint_image()
             self.after(0, _ui_refresh)
 
         ensure_factory_weapon_image_async(w_id_cur, on_ready=_on_factory_ready)
 
-        # 1. Blueprint Dinámico Militar (<1 ms)
-        bp_ctk = get_dynamic_weapon_composite_ctk_image(
-            self.builder_weapon_id,
-            self.builder_slots,
-            target_size=getattr(self, "_blueprint_size", (920, 310)),
-            active_slot=self.builder_active_slot,
-        )
-        self.lbl_blueprint_img.configure(image=bp_ctk)
+        # 1. Blueprint Dinámico Militar (<1 ms con caché LRU)
+        self._refresh_blueprint_image()
 
         # 2. Stats Balísticos Dinámicos
         stats = calculate_build_stats(self.builder_weapon_id, self.builder_slots)
@@ -1502,7 +1638,9 @@ class WeaponBuilderMixin:
         rv_val = stats["final_recoil_v"]
         rv_base = stats["base_recoil_v"]
         r_pct = stats["recoil_reduction_pct"]
-        self.lbl_stat_recoil_v.configure(text=f"{rv_val}  ({r_pct:+g}%)  [Base: {rv_base}]")
+        eff_pct = stats.get("effective_recoil_reduction_pct", r_pct)
+        pct_txt = f"{eff_pct:+g}% máx" if r_pct < eff_pct else f"{r_pct:+g}%"
+        self.lbl_stat_recoil_v.configure(text=f"{rv_val}  ({pct_txt})  [Base: {rv_base}]")
         self.bar_stat_recoil_v.set(max(0.0, min(1.0, rv_val / (rv_base * 1.4))))
         self.bar_stat_recoil_v.configure(progress_color="#16A34A" if rv_val <= 70 else (C_AMBER if rv_val <= 130 else "#DC2626"))
 
@@ -1526,6 +1664,14 @@ class WeaponBuilderMixin:
         self.clipboard_clear()
         self.clipboard_append(text)
         self.update()
+        if hasattr(self, "btn_copy_shopping") and self.btn_copy_shopping.winfo_exists():
+            self.btn_copy_shopping.configure(text="✓ ¡Copiado!", fg_color="#16A34A")
+
+            def _restore():
+                if self.winfo_exists() and hasattr(self, "btn_copy_shopping") and self.btn_copy_shopping.winfo_exists():
+                    self.btn_copy_shopping.configure(text="📋 Lista Compras", fg_color="#1E3A8A")
+
+            self.after(2000, _restore)
 
     def _open_export_json_dialog(self):
         json_content = export_build_to_json(self.builder_weapon_id, self.builder_slots)

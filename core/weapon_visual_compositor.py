@@ -5,6 +5,7 @@ táctico, rodeada por los recuadros reales de sus accesorios montados (con sus P
 oficiales p_*.png) y líneas guía hacia cada zona de anclaje del arma.
 Lógica pura de renderizado gráfico desacoplada de la interfaz (Clean Architecture).
 """
+from collections import OrderedDict
 import os
 import sys
 import threading
@@ -68,8 +69,16 @@ WEAPON_IMAGE_FILES: Dict[str, str] = {
 }
 
 _RAW_PNG_CACHE: Dict[str, Image.Image] = {}
+_COMPOSITE_CACHE: "OrderedDict[Tuple[Any, ...], Image.Image]" = OrderedDict()
+_COMPOSITE_CACHE_MAX = 24
 _FACTORY_FETCH_IN_FLIGHT: Set[str] = set()
 _FACTORY_FETCH_FAILED: Set[str] = set()
+
+
+def _invalidate_composite_cache_for(weapon_id: str) -> None:
+    stale = [k for k in _COMPOSITE_CACHE if k and k[0] == weapon_id]
+    for k in stale:
+        _COMPOSITE_CACHE.pop(k, None)
 
 
 def _resolve_factory_png_path(weapon_id: str) -> str:
@@ -128,6 +137,7 @@ def ensure_factory_weapon_image_async(
                 with open(dst_path, "wb") as fh:
                     fh.write(img_resp.content)
                 _RAW_PNG_CACHE.pop(f"factory_{weapon_id}", None)
+                _invalidate_composite_cache_for(weapon_id)
                 if on_ready:
                     on_ready()
             else:
@@ -205,8 +215,8 @@ def get_slot_hitboxes(
     w, h = target_size
     weapon = MODDABLE_WEAPONS.get(weapon_id, MODDABLE_WEAPONS["m4a1"])
     supported = set(weapon.get("supported_slots", []))
-    box_w = max(108, min(156, int(w * 0.165)))
-    box_h = max(42, min(54, int(h * 0.168)))
+    box_w = max(108, min(160, int(w * 0.165)))
+    box_h = max(38, min(52, int(h * 0.175)))
     boxes: List[Dict[str, Any]] = []
     for slot_key, slot_lbl, accent_rgba, (bcx_p, bcy_p), (ax_p, ay_p) in _SLOT_LAYOUT:
         if supported and slot_key not in supported:
@@ -240,6 +250,19 @@ def render_weapon_workbench_composite(
     """
     w, h = target_size
     weapon = MODDABLE_WEAPONS.get(weapon_id, MODDABLE_WEAPONS["m4a1"])
+    factory_key = f"factory_{weapon_id}"
+    is_factory_present = _resolve_weapon_png_path(factory_key) is not None
+    cache_key = (
+        weapon_id,
+        tuple(sorted((slots or {}).items())),
+        (w, h),
+        active_slot or "",
+        is_factory_present,
+    )
+    cached_img = _COMPOSITE_CACHE.get(cache_key)
+    if cached_img is not None:
+        _COMPOSITE_CACHE.move_to_end(cache_key)
+        return cached_img
 
     canvas = Image.new("RGBA", (w, h), (10, 13, 19, 255))
     draw = ImageDraw.Draw(canvas)
@@ -263,7 +286,6 @@ def render_weapon_workbench_composite(
         draw.line([(cx, cy), (cx, cy + dy * b_len)], fill=gold, width=2)
 
     # 2. Imagen REAL del arma de fábrica centrada en la zona central
-    factory_key = f"factory_{weapon_id}"
     weapon_pil = _load_raw_png(factory_key)
     is_factory_full = weapon_pil is not None
     if not weapon_pil:
@@ -272,8 +294,8 @@ def render_weapon_workbench_composite(
         if not weapon_pil and weapon_id in WEAPON_IMAGE_FILES:
             weapon_pil = _load_raw_png(WEAPON_IMAGE_FILES[weapon_id])
 
-    center_top = int(h * 0.27)
-    center_bot = int(h * 0.71)
+    center_top = int(h * 0.28)
+    center_bot = int(h * 0.72)
     center_h = max(60, center_bot - center_top)
     center_w = int(w * 0.64)
 
@@ -345,26 +367,26 @@ def render_weapon_workbench_composite(
         border_col = (212, 184, 134, 255) if is_active else (accent_rgba if is_equipped else (42, 52, 68, 180))
         draw.rounded_rectangle([bx, by, bx + box_w, by + box_h], radius=5, fill=fill_col, outline=border_col, width=2 if is_active else 1)
 
-        icon_box = box_h - 10
+        icon_box = max(24, box_h - 10)
+        p_pil = None
         if is_equipped:
             p_img_key = get_attachment_image_key(part_id)
             p_pil = _load_raw_png(p_img_key)
             if p_pil:
                 p_fit = _fit_contain(p_pil, icon_box, icon_box)
                 pw, ph = p_fit.size
-                canvas.alpha_composite(p_fit, (bx + 4 + (icon_box - pw) // 2, by + 5 + (icon_box - ph) // 2))
-            text_x = bx + icon_box + 7
-        else:
-            text_x = bx + 7
+                canvas.alpha_composite(p_fit, (bx + 4 + (icon_box - pw) // 2, by + (box_h - ph) // 2))
+        text_x = bx + icon_box + 7 if p_pil is not None else bx + 7
 
-        draw.text((text_x, by + 4), slot_lbl, fill=(212, 184, 134, 255) if is_active else (accent_rgba if is_equipped else (100, 116, 139, 255)), font=font_slot)
+        draw.text((text_x, by + 3), slot_lbl, fill=(212, 184, 134, 255) if is_active else (accent_rgba if is_equipped else (100, 116, 139, 255)), font=font_slot)
         p_name = part.get("name", "Vacío").split(" (")[0] if is_equipped else "Vacío"
-        max_chars = 14 if is_equipped else 16
+        avail_px = max(48, (bx + box_w - 5) - text_x)
+        max_chars = max(8, avail_px // 5)
         if len(p_name) > max_chars:
             p_name = p_name[:max_chars - 1] + "…"
-        draw.text((text_x, by + 15), p_name, fill=(248, 250, 252, 255) if is_equipped else (100, 116, 139, 200), font=font_part)
+        draw.text((text_x, by + 14), p_name, fill=(248, 250, 252, 255) if is_equipped else (100, 116, 139, 200), font=font_part)
 
-        if is_equipped and box_h >= 44:
+        if is_equipped and box_h >= 40:
             e_d = part.get("ergo_delta", 0.0)
             r_d = part.get("recoil_pct_delta", 0.0)
             stat_bits = []
@@ -373,7 +395,7 @@ def render_weapon_workbench_composite(
             if r_d:
                 stat_bits.append(f"{r_d:+g}%R")
             if stat_bits:
-                draw.text((text_x, by + 29), " ".join(stat_bits), fill=(110, 231, 183, 255), font=font_stat)
+                draw.text((text_x, by + 26), " ".join(stat_bits), fill=(110, 231, 183, 255), font=font_stat)
 
     # 4. Cabecera superior estilo EFT Inspect
     font_hdr = _get_font(11, bold=True)
@@ -382,5 +404,9 @@ def render_weapon_workbench_composite(
     right_txt = f"{weapon.get('fire_rate', 600)} RPM  |  {active_count} PIEZAS"
     rtb = draw.textbbox((0, 0), right_txt, font=font_hdr)
     draw.text((w - (rtb[2] - rtb[0]) - 14, 7), right_txt, fill=(148, 163, 184, 255), font=font_hdr)
+
+    _COMPOSITE_CACHE[cache_key] = canvas
+    while len(_COMPOSITE_CACHE) > _COMPOSITE_CACHE_MAX:
+        _COMPOSITE_CACHE.popitem(last=False)
 
     return canvas

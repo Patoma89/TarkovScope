@@ -7,6 +7,7 @@ Lógica pura de negocio (Clean Architecture, sin dependencias de UI).
 import json
 import base64
 import hashlib
+import re
 from typing import Dict, Any, List, Optional, Tuple
 
 from core.weapon_modding_data import (
@@ -102,6 +103,7 @@ def calculate_build_stats(weapon_id: str, slots: Dict[str, str]) -> Dict[str, An
         "base_recoil_h": int(base_recoil_h),
         "final_recoil_h": final_recoil_h,
         "recoil_reduction_pct": round(sum_recoil_pct, 1),
+        "effective_recoil_reduction_pct": round((recoil_factor - 1.0) * 100.0, 1),
         "base_weight_kg": base_weight,
         "final_weight_kg": final_weight,
         "base_velocity_ms": int(base_velocity),
@@ -210,8 +212,25 @@ def export_build_to_base64(weapon_id: str, slots: Dict[str, str], build_name: Op
     return f"TTCBUILD:{b64}"
 
 
+def _sanitize_imported_slots(weapon_id: str, raw_slots: Any) -> Dict[str, str]:
+    """Filtra ranuras y piezas importadas para conservar solo slots soportados y piezas existentes."""
+    weapon = MODDABLE_WEAPONS.get(weapon_id)
+    if not weapon or not isinstance(raw_slots, dict):
+        return {}
+    valid_slots = set(weapon.get("supported_slots") or [sk for sk, _ in MOD_SLOTS])
+    clean: Dict[str, str] = {}
+    for s_key, part_id in raw_slots.items():
+        if not isinstance(s_key, str) or s_key not in valid_slots:
+            continue
+        if not isinstance(part_id, str):
+            continue
+        if part_id == "none" or part_id in ATTACHMENTS_CATALOG:
+            clean[s_key] = part_id
+    return clean
+
+
 def import_build_from_base64(b64_string: str) -> Optional[Dict[str, Any]]:
-    """Decodifica una cadena en base64 generada por TarkovScope."""
+    """Decodifica y valida una cadena en base64 generada por TarkovScope."""
     try:
         clean = b64_string.strip()
         if clean.startswith("TTCBUILD:"):
@@ -223,7 +242,7 @@ def import_build_from_base64(b64_string: str) -> Optional[Dict[str, Any]]:
             return {
                 "weapon_id": weapon_id,
                 "build_name": data.get("n", "Imported Build"),
-                "slots": data.get("s", {})
+                "slots": _sanitize_imported_slots(weapon_id, data.get("s", {})),
             }
         return None
     except Exception:
@@ -231,7 +250,7 @@ def import_build_from_base64(b64_string: str) -> Optional[Dict[str, Any]]:
 
 
 def import_build_from_json(json_string: str) -> Optional[Dict[str, Any]]:
-    """Importa una configuración desde un archivo JSON o portapapeles."""
+    """Importa y valida una configuración desde un archivo JSON o portapapeles."""
     try:
         data = json.loads(json_string)
         w_id = data.get("weapon_id")
@@ -250,15 +269,15 @@ def import_build_from_json(json_string: str) -> Optional[Dict[str, Any]]:
             if "items" in data:
                 for it in data["items"]:
                     slot_id = it.get("slotId", "")
-                    if slot_id.startswith("mod_"):
+                    if isinstance(slot_id, str) and slot_id.startswith("mod_"):
                         s_name = slot_id[4:]
                         part_tpl = it.get("_tpl", "")
-                        if part_tpl in ATTACHMENTS_CATALOG:
+                        if isinstance(part_tpl, str) and part_tpl in ATTACHMENTS_CATALOG:
                             slots[s_name] = part_tpl
             return {
                 "weapon_id": w_id,
                 "build_name": data.get("name", "Build Importada"),
-                "slots": slots
+                "slots": _sanitize_imported_slots(w_id, slots),
             }
         return None
     except Exception:
@@ -270,12 +289,13 @@ def compare_part_against_equipped(
     current_slots: Dict[str, str],
     slot_key: str,
     candidate_part_id: str,
+    base_stats: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Calcula el delta exacto en stats del arma y costo al reemplazar la pieza equipada
-    en `slot_key` por `candidate_part_id`.
+    en `slot_key` por `candidate_part_id`. Permite reutilizar `base_stats` precalculado.
     """
-    before = calculate_build_stats(weapon_id, current_slots)
+    before = base_stats if base_stats is not None else calculate_build_stats(weapon_id, current_slots)
     trial_slots = dict(current_slots)
     trial_slots[slot_key] = candidate_part_id
     after = calculate_build_stats(weapon_id, trial_slots)
@@ -287,6 +307,15 @@ def compare_part_against_equipped(
         "weight_diff": round(after["final_weight_kg"] - before["final_weight_kg"], 2),
         "price_diff": after["total_cost_rubles"] - before["total_cost_rubles"],
     }
+
+
+_MAG_CAP_RE = re.compile(r"(\d+)\s*(?:-?\s*round|\brd\b|cartuchos)", re.IGNORECASE)
+_HEAVY_SPECIAL_OPTIC_RE = re.compile(r"\b(night\s*vision|nspu|thermal|flir|reap-ir)\b", re.IGNORECASE)
+
+
+def _extract_mag_capacity(part: Dict[str, Any]) -> int:
+    m = _MAG_CAP_RE.search(part.get("name") or "")
+    return int(m.group(1)) if m else 0
 
 
 def auto_optimize_build(
@@ -301,6 +330,8 @@ def auto_optimize_build(
     weapon = MODDABLE_WEAPONS.get(weapon_id, MODDABLE_WEAPONS["m4a1"])
     supported = weapon.get("supported_slots") or [sk for sk, _ in MOD_SLOTS]
     default_slots = weapon.get("default_slots", {})
+    w_cat = weapon.get("category", "")
+    is_auto_primary = w_cat in {"Rifles de Asalto", "Subfusiles (SMG)", "Ametralladoras (LMG)"}
     result: Dict[str, str] = {}
 
     for slot_key in supported:
@@ -314,6 +345,22 @@ def auto_optimize_build(
             fallback_id = default_slots.get(slot_key, "none")
             result[slot_key] = fallback_id if fallback_id in ATTACHMENTS_CATALOG else "none"
             continue
+
+        # Evitar miras nocturnas/térmicas pesadas en auto-optimización salvo que sean la única opción
+        if slot_key == "optic" and goal in {"meta_recoil", "max_ergo", "balanced", "budget"}:
+            standard_optics = [
+                p for p in eligible
+                if not _HEAVY_SPECIAL_OPTIC_RE.search(p.get("name") or "")
+                and float(p.get("ergo_delta", 0.0)) > -12.0
+            ]
+            if standard_optics:
+                eligible = standard_optics
+
+        # En rifles de asalto/SMG/LMG, evitar cargadores diminutos (<= 15 balas) si existen de 20+
+        if slot_key == "magazine" and is_auto_primary and goal in {"meta_recoil", "balanced", "budget"}:
+            viable_mags = [p for p in eligible if _extract_mag_capacity(p) == 0 or _extract_mag_capacity(p) >= 20]
+            if viable_mags:
+                eligible = viable_mags
 
         if goal == "max_ergo":
             best = max(
@@ -343,14 +390,24 @@ def auto_optimize_build(
                 ),
             )
         else:  # meta_recoil
-            best = max(
-                eligible,
-                key=lambda p: (
-                    -float(p.get("recoil_pct_delta", 0.0)),
-                    float(p.get("ergo_delta", 0.0)),
+            def _meta_score(p: Dict[str, Any]):
+                rec_red = -float(p.get("recoil_pct_delta", 0.0))
+                ergo = float(p.get("ergo_delta", 0.0))
+                mag_bonus = 0.0
+                if slot_key == "magazine" and is_auto_primary:
+                    cap = _extract_mag_capacity(p)
+                    if 30 <= cap <= 60:
+                        mag_bonus = 2.0
+                    elif cap > 60:
+                        mag_bonus = 1.0
+                # Prioriza recoil fuertemente pero evita destruir la ergonomía por 0.5% marginal
+                return (
+                    round(rec_red * 3.0 + ergo * 0.35 + mag_bonus, 3),
+                    rec_red,
+                    ergo,
                     -int(p.get("price_rubles", 0)),
-                ),
-            )
+                )
+            best = max(eligible, key=_meta_score)
         result[slot_key] = best["id"]
 
     return result

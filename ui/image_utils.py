@@ -222,6 +222,19 @@ def get_weapon_or_part_ctk_image(
     return ctk_img
 
 
+def get_weapon_or_part_tk_image(
+    image_key: str,
+    size: Tuple[int, int] = (70, 42),
+) -> Optional[ImageTk.PhotoImage]:
+    """Retorna un PhotoImage nativo en RAM (O(1)) para listas rápidas sin CTkCanvas."""
+    if not image_key or image_key == "none":
+        return None
+    from core.config import resolve_cache_read_path
+    clean_key = image_key.lower().strip()
+    path = resolve_cache_read_path("weapons", f"{clean_key}.png")
+    return get_resized_tk_image(f"wpn:{clean_key}", path, size)
+
+
 def get_trader_stock_ctk_image(
     trader_name: str,
     loyalty_level: int,
