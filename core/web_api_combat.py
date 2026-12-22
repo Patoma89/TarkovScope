@@ -35,6 +35,7 @@ from core.weapon_modding_engine import (
     export_build_to_base64,
     export_shopping_list_text,
     import_build_from_base64,
+    import_build_from_json,
 )
 from core.weapons_data import GUNSMITH_GUIDES_DATA, WEAPONS_ARSENAL_DATA
 
@@ -197,13 +198,25 @@ class WebAPICombatMixin:
         return calc
 
     def import_weapon_build(self, code: str) -> Dict[str, Any]:
-        parsed = import_build_from_base64(str(code or "").strip())
+        raw = str(code or "").strip()
+        if not raw:
+            return {"ok": False, "error": "Pegá un código TTCBUILD o JSON."}
+        parsed = None
+        if raw.startswith("{"):
+            parsed = import_build_from_json(raw)
+        else:
+            parsed = import_build_from_base64(raw)
         if not parsed:
-            return {"ok": False, "error": "Código TTCBUILD inválido."}
-        weapon_id, slots = parsed
+            return {"ok": False, "error": "Código TTCBUILD o JSON inválido."}
+        weapon_id = parsed.get("weapon_id", "")
+        if weapon_id not in MODDABLE_WEAPONS:
+            return {"ok": False, "error": "Arma desconocida en la build importada."}
+        slots = dict(MODDABLE_WEAPONS[weapon_id].get("default_slots", {}))
+        slots.update(parsed.get("slots") or {})
         calc = self.calculate_weapon_build(weapon_id, slots)
         calc["weapon_id"] = weapon_id
         calc["slots"] = slots
+        calc["build_name"] = parsed.get("build_name", "")
         return calc
 
     # --- BALÍSTICA (203 BALAS), DUELO STK & BLINDAJES ---

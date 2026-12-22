@@ -308,7 +308,7 @@ window.TTCViews.renderWeaponBuilderView = async function (container, initialWeap
             <div class="ti-kpi-box">
               <div class="ti-kpi-lbl">Vertical recoil</div>
               <div class="ti-kpi-num">${st.final_recoil_v ?? "—"}</div>
-              <div class="ti-kpi-sub" style="color:var(--ti-green)">${st.recoil_reduction_pct ?? 0}% vs stock</div>
+              <div class="ti-kpi-sub" style="color:var(--ti-green)">${(st.effective_recoil_reduction_pct ?? st.recoil_reduction_pct ?? 0)}%${(st.recoil_reduction_pct ?? 0) < (st.effective_recoil_reduction_pct ?? st.recoil_reduction_pct ?? 0) ? " (máx)" : ""} vs stock</div>
             </div>
             <div class="ti-kpi-box">
               <div class="ti-kpi-lbl">Horizontal recoil</div>
@@ -362,7 +362,7 @@ window.TTCViews.renderWeaponBuilderView = async function (container, initialWeap
           <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ti-text-muted)">
             ${curOpt.image_url ? `<div class="ti-thumb-box" style="width:46px;height:46px;padding:3px"><img src="${escapeHtml(curOpt.image_url)}" alt="${escapeHtml(curOpt.name || "Accesorio")}" decoding="async" onerror="this.style.display='none'" /></div>` : ""}
             <div style="flex:1;min-width:0">
-              <div style="color:var(--ti-gold);font-weight:700">${escapeHtml(curOpt.trader || "Flea")} LL${curOpt.loyalty_level || 1} · ${(curOpt.price_rubles || 0).toLocaleString("es-AR")} ₽</div>
+              <div style="color:var(--ti-gold);font-weight:700">${(!curOpt.trader || curOpt.trader === "—") ? "Flea Market" : `${escapeHtml(curOpt.trader)} LL${curOpt.loyalty_level || 1}`} · ${(curOpt.price_rubles || 0).toLocaleString("es-AR")} ₽</div>
               <div>Recoil <strong style="color:${(curOpt.recoil_pct_delta || 0) <= 0 ? "var(--ti-green)" : "var(--ti-red)"}">${curOpt.recoil_pct_delta || 0}%</strong> · Ergo <strong style="color:${(curOpt.ergo_delta || 0) >= 0 ? "var(--ti-green)" : "var(--ti-red)"}">${(curOpt.ergo_delta || 0) >= 0 ? "+" : ""}${curOpt.ergo_delta || 0}</strong></div>
             </div>
           </div>
@@ -387,6 +387,9 @@ window.TTCViews.renderWeaponBuilderView = async function (container, initialWeap
         partEl._t = setTimeout(() => render(), 150);
       });
     }
+    if (wbImportOpen && !wasSearchFocused) {
+      container.querySelector("#wb-import-input")?.focus();
+    }
     container.querySelector("#wb-reset-stock")?.addEventListener("click", () => { wbSlots = curWpn?.default_slots ? { ...curWpn.default_slots } : {}; render(); showToast("✓ Stock restaurado"); });
     container.querySelectorAll("[data-preset]").forEach(btn => btn.addEventListener("click", () => {
       const pn = btn.dataset.preset;
@@ -404,7 +407,7 @@ window.TTCViews.renderWeaponBuilderView = async function (container, initialWeap
       if (!code) return;
       const r = await window.pywebview.api.import_weapon_build(code);
       if (r?.ok) { wbWeaponId = r.weapon_id; wbSlots = r.slots || {}; wbImportOpen = false; render(); showToast("✓ Build importada"); }
-      else showToast("Código inválido");
+      else showToast(r?.error || "Código inválido");
     });
   }
 

@@ -186,6 +186,27 @@ class TestWebApiLayer(unittest.TestCase):
         self.assertEqual(self.api.set_prestige_lvl(3)["prestige_level"], 3)
         self.assertTrue(self.api.export_profile_json()["ok"])
 
+    def test_weapon_builder_web_api_roundtrip(self):
+        mod_cat = self.api.get_modding_catalog()
+        self.assertGreaterEqual(len(mod_cat["weapons"]), 100)
+        optic_opts = self.api.get_weapon_slot_options("m4a1", "optic")
+        self.assertGreater(len(optic_opts), 20)
+        opt = self.api.auto_optimize_weapon("m4a1", "meta_recoil", 4)
+        self.assertTrue(opt["ok"])
+        imp = self.api.import_weapon_build(opt["base64_code"])
+        self.assertTrue(imp["ok"])
+        self.assertEqual(imp["weapon_id"], "m4a1")
+        self.assertEqual(imp["slots"], opt["slots"])
+        # Importación inválida y vacía
+        self.assertFalse(self.api.import_weapon_build("TTCBUILD:not-valid")["ok"])
+        self.assertFalse(self.api.import_weapon_build("   ")["ok"])
+        # Importación desde JSON
+        from core.weapon_modding_engine import export_build_to_json
+        raw_json = export_build_to_json("m4a1", opt["slots"], "WebTest")
+        imp_json = self.api.import_weapon_build(raw_json)
+        self.assertTrue(imp_json["ok"])
+        self.assertEqual(imp_json["weapon_id"], "m4a1")
+
     def test_preraid_checklist_crud_and_reset(self):
         cc = self.api.get_command_center_data()
         items = cc["preraid_checklist"]
