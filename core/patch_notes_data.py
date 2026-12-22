@@ -6,6 +6,29 @@ from typing import Any, Dict, List
 
 PATCH_NOTES: List[Dict[str, Any]] = [
     {
+        "version": "3.0.2",
+        "tag": "Weapon Builder Overhaul",
+        "title_es": "Weapon Builder Pro: Compatibilidad Estricta, 100% Íconos, Auto-Optimizador Realista y UI 16× Más Rápida",
+        "title_en": "Weapon Builder Overhaul: Strict Compatibility, 100% Icons, Realistic Optimizer & 16× Faster UI",
+        "items": [
+            {
+                "kind": "FIX",
+                "es": "Compatibilidad estricta por plataforma, calibre y montura dovetail (regex con límites de palabra que elimina falsos positivos entre armas) y 100% de íconos PNG reales asignados a los 1.601 accesorios.",
+                "en": "Strict compatibility by platform, caliber, and dovetail mount (word-boundary regex eliminating cross-weapon false positives) with 100% real PNG icons mapped across all 1,601 attachments.",
+            },
+            {
+                "kind": "IMPROVED",
+                "es": "Rendimiento UI del Modding Studio Pro (~16× más rápido al abrir y ~10× al cambiar de ranura) mediante widgets nativos tk con caché PhotoImage en RAM, actualización in-place de ranuras, selector de armas acelerado y blueprint responsivo con corrección DPI.",
+                "en": "Modding Studio Pro UI performance (~16× faster open and ~10× faster slot switching) via native tk rows with RAM PhotoImage cache, in-place slot bar updates, faster weapon picker, and DPI-aware responsive blueprint.",
+            },
+            {
+                "kind": "IMPROVED",
+                "es": "Auto-optimizador realista (sin miras nocturnas dovetail en armas OTAN ni cargadores diminutos en rifles automáticos), caché LRU en el compositor visual, sanitización de imports Base64/JSON y suite ampliada a 190 pruebas unitarias.",
+                "en": "Realistic auto-optimizer (no dovetail night-vision optics on NATO rifles or tiny mags on automatic primaries), LRU cache in the visual compositor, Base64/JSON import sanitization, and 190 unit tests.",
+            },
+        ],
+    },
+    {
         "version": "3.0.1",
         "tag": "Security, A11y & Resilience Update",
         "title_es": "Cliente HTTP Resiliente, Seguridad del Actualizador, Accesibilidad WCAG y Estabilidad",
