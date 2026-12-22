@@ -6,6 +6,29 @@ from typing import Any, Dict, List
 
 PATCH_NOTES: List[Dict[str, Any]] = [
     {
+        "version": "3.0.1",
+        "tag": "Security, A11y & Resilience Update",
+        "title_es": "Cliente HTTP Resiliente, Seguridad del Actualizador, Accesibilidad WCAG y Estabilidad",
+        "title_en": "Resilient HTTP Client, Updater Hardening, WCAG Accessibility & Stability",
+        "items": [
+            {
+                "kind": "IMPROVED",
+                "es": "Cliente HTTP resiliente compartido (connection pooling y reintentos automáticos ante 429/5xx) adoptado en los 8 módulos de red, junto con optimización de SQLite WAL (caché en RAM de 8 MB y busy_timeout de 15 s).",
+                "en": "Shared resilient HTTP client (connection pooling and automatic retries on 429/5xx) across all 8 networking modules, plus SQLite WAL tuning (8 MB RAM cache and 15 s busy_timeout).",
+            },
+            {
+                "kind": "FIX",
+                "es": "Descarga atómica vía archivo temporal .part en el actualizador con validación estricta de hosts oficiales de GitHub por HTTPS, Mutex Windows para actualizaciones limpias con Inno Setup y compilación sin UPX para reducir falsos positivos.",
+                "en": "Atomic .part download in the updater with strict HTTPS GitHub host validation, Windows Mutex for clean Inno Setup upgrades, and non-UPX packaging to reduce antivirus false positives.",
+            },
+            {
+                "kind": "IMPROVED",
+                "es": "Accesibilidad WCAG 2.2 AA en WebView2 (role=\"dialog\", aria-modal, aria-live, aria-label, :focus-visible, prefers-reduced-motion), cierre por capas del visor Lightbox, alt en el 100% de las imágenes y suite ampliada a 177 pruebas unitarias.",
+                "en": "WCAG 2.2 AA accessibility in WebView2 (role=\"dialog\", aria-modal, aria-live, aria-label, :focus-visible, prefers-reduced-motion), layered Lightbox dismissal, alt text on 100% of images, and 177 unit tests.",
+            },
+        ],
+    },
+    {
         "version": "3.0.0",
         "tag": "Major Release",
         "title_es": "Icebreaker & Terminal Modulares, Bosses PvP/PvE/Seasonal + Día/Noche, Reloj Cultistas, Lightkeeper & Discord",
