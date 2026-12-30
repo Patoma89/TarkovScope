@@ -656,6 +656,51 @@ BOSSES_DATA: List[Dict[str, Any]] = [
             "Placas de blindaje compuestas Black Division",
             "Suministros médicos y estimulantes militares avanzados"
         ]
+    },
+    {
+        "id": "povodyr",
+        "name": "Povodyr (The Guide)",
+        "russian_name": "Поводырь",
+        "maps": ["End of the Line"],
+        "spawn_chance": "100% (PvE)  |  100% (PvP)  |  100% (Seasonal)",
+        "pve_chance": "100%",
+        "pvp_chance": "100%",
+        "seasonal_chance": "100%",
+        "map_spawn_chances": {
+            "End of the Line": {"pve": "100%", "pvp": "100%", "seasonal": "100%"}
+        },
+        "map_spawns": {
+            "End of the Line": [
+                {"zone": "Niveles Superiores & Bloques Residenciales [100%]", "details": "Se mueve con sigilo por las viviendas mientras sus seguidores cubren pasillos.", "x": 0.52, "y": 0.38, "chance": "100%"}
+            ]
+        },
+        "total_hp": 990,
+        "hp_breakdown": {
+            "Head": 120, "Thorax": 225, "Stomach": 165, "Arms": 120, "Legs": 120
+        },
+        "weapons": [
+            "Benelli M3 Super 90 12ga dual-mode shotgun",
+            "B&T MP9-N 9x19 (alta cadencia CQC)",
+            "5 bolsillos de 3 slots (15 espacios totales)"
+        ],
+        "followers": {
+            "count": 5,
+            "name": "Seguidores Reales (665 HP: Head 45 / Thorax 130 / Stomach 110 / Arms 90 / Legs 100) + hasta 5 Fantasmas",
+            "gear": "Veteranos PMC con equipo top-tier (AA-12, AS VAL, FN P90).",
+            "behavior": "Los seguidores luchan cautelosamente desde cobertura mientras Povodyr flanquea en sigilo. Los fantasmas desaparecen de un tiro para delatar tu posición."
+        },
+        "tactics": [
+            "Povodyr silba cuando le lanzan granadas cerca: usá ese audio para ubicarlo en los pasillos verdes de Floor 03.",
+            "No lleva casco pero tiene 120 HP en la cabeza; priorizá calibres pesados (7.62x51 / 7.62x54R) o ráfagas concentradas.",
+            "No te dejes baitear por los seguidores fantasma: reposicioná después de disparar a un blanco que desaparece.",
+            "Loteá Povodyr's Map tras eliminarlo para habilitar la extracción exclusiva de un solo uso 'Povodyr's Path'."
+        ],
+        "notable_loot": [
+            "Povodyr's Map (Extracción exclusiva 'Povodyr's Path')",
+            "Baterías de tanque, tecnología de alto valor y cajas de munición",
+            "AA-12 / AS VAL / FN P90 de sus seguidores reales",
+            "Accesorios de arma raros y placas Clase 5"
+        ]
     }
 ]
 
@@ -775,6 +820,8 @@ def sync_live_boss_spawns_from_eftboss() -> Tuple[bool, str]:
         "bossZryachiy": "zryachiy",
         "sectantPriest": "cultists",
         "bossWedge": "wedge",
+        "bossPovadyr": "povodyr",
+        "bossPovodyr": "povodyr",
     }
     norm_map_to_app_map = {
         "customs": "Customs",
@@ -791,6 +838,7 @@ def sync_live_boss_spawns_from_eftboss() -> Tuple[bool, str]:
         "the-lab": "The Lab",
         "the-lab-dark": "The Lab",
         "icebreaker": "Icebreaker",
+        "end-of-the-line": "End of the Line",
     }
 
     try:

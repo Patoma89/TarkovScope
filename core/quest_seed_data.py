@@ -17,6 +17,7 @@ MAP_ID_TO_NAME: Dict[int, str] = {
     9: "Ground Zero",
     10: "Icebreaker",
     11: "The Labyrinth",
+    12: "End of the Line",
 }
 
 OBJECTIVE_TYPE_LABELS_ES: Dict[str, str] = {

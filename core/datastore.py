@@ -234,7 +234,7 @@ class DataStore:
                     cur.execute("SELECT value FROM metadata WHERE key = 'ammo_dataset_version';")
                     row_ver = cur.fetchone()
                     ammo_ver = row_ver[0] if row_ver else ""
-                    if has_legacy_hex > 0 or has_modern == 0 or ammo_ver != "eft-ammo-2026-11":
+                    if has_legacy_hex > 0 or has_modern == 0 or ammo_ver != "eft-ammo-1.4.0":
                         seed_wiki_ammunition(self.db_path)
 
             self._ammo_all = get_all_ammunition("TODOS", self.db_path)

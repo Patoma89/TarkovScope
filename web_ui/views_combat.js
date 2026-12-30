@@ -64,7 +64,7 @@ window.TTCViews.renderWeaponsView = async function (container) {
 
       <section class="ti-page-hero">
         <div class="ti-page-hero-left" style="align-items:center">
-          <div class="ti-thumb-wide" style="width:230px;height:104px;flex-shrink:0">
+          <div class="ti-thumb-wide" style="width:min(230px,100%);height:104px;flex-shrink:0">
             <img src="${escapeHtml(wp.image_url)}" alt="${escapeHtml(wp.name)}" onerror="this.style.display='none'" />
           </div>
           <div style="min-width:0;flex:1">
@@ -178,7 +178,7 @@ window.TTCViews.renderWeaponsView = async function (container) {
                 </div>
                 <span style="color:var(--ti-text-subtle)">${window.TI.chevron}</span>
               </div>
-              <div style="margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px;border-top:1px solid var(--ti-divider)">
+              <div style="margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;padding-top:10px;border-top:1px solid var(--ti-divider)">
                 <div>
                   <div style="font-size:11px;color:var(--ti-text-dim)">Fire rate</div>
                   <div style="font-size:13.5px;font-weight:700;font-family:var(--font-mono);color:var(--ti-gold-text)">${w.rpm || "—"} RPM</div>
@@ -187,6 +187,7 @@ window.TTCViews.renderWeaponsView = async function (container) {
                   <div style="font-size:11px;color:var(--ti-text-dim)">Ergonomics</div>
                   <div style="font-size:13.5px;font-weight:700;font-family:var(--font-mono);color:var(--ti-green-bright)">${w.base_ergo ?? "—"}</div>
                 </div>
+                <span class="wb-slot-explore-btn" data-inspect-wp="${escapeHtml(w.id)}" role="button" tabindex="0" title="Vista rápida en panel lateral">Inspector</span>
               </div>
             </button>
           `).join("")}
@@ -194,6 +195,38 @@ window.TTCViews.renderWeaponsView = async function (container) {
         ${filtered.length > limit ? `<div style="margin-top:16px;text-align:center"><button class="ti-btn-dark" id="wp-more" type="button">Mostrar más (${filtered.length - limit} restantes)</button></div>` : ""}
       `;
 
+      wrap.querySelectorAll("[data-inspect-wp]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const wp = weapons.find(x => x.id === btn.dataset.inspectWp);
+          if (!wp || !window.TTCKit?.openDrawer) return;
+          window.TTCKit.openDrawer({
+            eyebrow: `WEAPONS / ${wp.category || ""} · ${wp.caliber || ""}`,
+            title: wp.name,
+            subtitle: `${wp.rpm || "—"} RPM · Ergo ${wp.base_ergo ?? "—"} · ${wp.weight_kg ?? "—"} kg`,
+            badge: wp.is_moddable ? `<span class="ti-badge gold">Moddable</span>` : "",
+            html: `
+              <div class="ti-thumb-wide" style="width:100%;height:124px"><img src="${escapeHtml(wp.image_url)}" alt="${escapeHtml(wp.name)}" onerror="this.style.display='none'" /></div>
+              <div class="ti-grid-2">
+                <div class="ti-kpi-box"><div class="ti-kpi-lbl">Fire rate</div><div class="ti-kpi-num">${wp.rpm || "—"} RPM</div></div>
+                <div class="ti-kpi-box"><div class="ti-kpi-lbl">Ergonomics</div><div class="ti-kpi-num green">${wp.base_ergo ?? "—"}</div></div>
+                <div class="ti-kpi-box"><div class="ti-kpi-lbl">Recoil V / H</div><div class="ti-kpi-num blue">${wp.base_recoil_v ?? "—"} / ${wp.base_recoil_h ?? "—"}</div></div>
+                <div class="ti-kpi-box"><div class="ti-kpi-lbl">Peso base</div><div class="ti-kpi-num">${wp.weight_kg ?? "—"} kg</div></div>
+              </div>
+              ${wp.notes ? `<div class="ti-subcard"><div class="ti-eyebrow" style="margin:0;color:var(--ti-blue)">ANÁLISIS TÁCTICO</div><div style="font-size:12.8px;color:var(--ti-text-soft);line-height:1.55">${escapeHtml(wp.notes)}</div></div>` : ""}
+              ${(wp.meta_build || []).length ? `<div class="ti-subcard"><div class="ti-eyebrow" style="margin:0">META BUILD</div><ul style="margin:0 0 0 18px;font-size:12.5px;color:var(--ti-text-soft);line-height:1.55">${wp.meta_build.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>` : ""}
+            `,
+            actionsHtml: `
+              <button class="ti-btn-dark" id="dr-wp-full" type="button">Ver detalle completo</button>
+              ${wp.is_moddable ? `<button class="ti-btn-gold" id="dr-wp-builder" type="button">Abrir en Weapon Builder →</button>` : ""}
+            `,
+            onMount: (panel, close) => {
+              panel.querySelector("#dr-wp-full")?.addEventListener("click", () => { close(); selectedId = wp.id; renderDetail(wp); });
+              panel.querySelector("#dr-wp-builder")?.addEventListener("click", () => { close(); window.switchTab?.("weapons", { subtab: "builder", weaponId: wp.id }); });
+            },
+          });
+        });
+      });
       wrap.querySelectorAll("[data-open-wp]").forEach(btn => {
         btn.addEventListener("click", () => { selectedId = btn.dataset.openWp; renderDetail(weapons.find(x => x.id === selectedId)); });
       });
@@ -301,29 +334,29 @@ window.TTCViews.renderWeaponBuilderView = async function (container, initialWeap
 
       <div class="ti-panel" style="margin-bottom:16px">
         <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
-          <div class="ti-thumb-wide" style="width:240px;height:100px;flex-shrink:0">
+          <div class="ti-thumb-wide" style="width:min(240px,100%);height:100px;flex-shrink:0">
             <img src="${escapeHtml(curWpn?.image_url || "")}" alt="${escapeHtml(curWpn?.name || "")}" onerror="this.style.display='none'" />
           </div>
-          <div class="ti-grid-4" style="flex:1;min-width:280px">
+          <div class="ti-grid-4" style="flex:1;min-width:min(280px,100%)">
             <div class="ti-kpi-box">
               <div class="ti-kpi-lbl">Vertical recoil</div>
-              <div class="ti-kpi-num">${st.final_recoil_v ?? "—"}</div>
+              <div class="ti-kpi-num"><span id="wb-kpi-rv">${st.final_recoil_v ?? "—"}</span><span class="wb-kpi-delta" id="wb-d-rv"></span></div>
               <div class="ti-kpi-sub" style="color:var(--ti-green)">${(st.effective_recoil_reduction_pct ?? st.recoil_reduction_pct ?? 0)}%${(st.recoil_reduction_pct ?? 0) < (st.effective_recoil_reduction_pct ?? st.recoil_reduction_pct ?? 0) ? " (máx)" : ""} vs stock</div>
             </div>
             <div class="ti-kpi-box">
               <div class="ti-kpi-lbl">Horizontal recoil</div>
-              <div class="ti-kpi-num">${st.final_recoil_h ?? "—"}</div>
+              <div class="ti-kpi-num"><span id="wb-kpi-rh">${st.final_recoil_h ?? "—"}</span><span class="wb-kpi-delta" id="wb-d-rh"></span></div>
               <div class="ti-kpi-sub">${escapeHtml(curWpn?.caliber || "")}</div>
             </div>
             <div class="ti-kpi-box">
               <div class="ti-kpi-lbl">Ergonomics</div>
-              <div class="ti-kpi-num green">${st.final_ergo ?? "—"}</div>
+              <div class="ti-kpi-num green"><span id="wb-kpi-ergo">${st.final_ergo ?? "—"}</span><span class="wb-kpi-delta" id="wb-d-ergo"></span></div>
               <div class="ti-kpi-sub">${(st.ergo_delta_total ?? 0) >= 0 ? "+" : ""}${st.ergo_delta_total ?? 0} delta</div>
             </div>
             <div class="ti-kpi-box">
               <div class="ti-kpi-lbl">Peso / Costo</div>
-              <div class="ti-kpi-num blue">${st.final_weight_kg ?? "—"} kg</div>
-              <div class="ti-kpi-sub">${(st.total_cost_rubles || 0).toLocaleString("es-AR")} ₽</div>
+              <div class="ti-kpi-num blue"><span id="wb-kpi-wt">${st.final_weight_kg ?? "—"}</span> kg<span class="wb-kpi-delta" id="wb-d-wt"></span></div>
+              <div class="ti-kpi-sub"><span id="wb-kpi-cost">${(st.total_cost_rubles || 0).toLocaleString("es-AR")}</span> ₽</div>
             </div>
           </div>
         </div>
@@ -331,6 +364,34 @@ window.TTCViews.renderWeaponBuilderView = async function (container, initialWeap
 
       <div class="ti-grid-3" id="wb-slots-grid"></div>
     `;
+
+    const applyPreviewDelta = (curOpt, candOpt) => {
+      const dRv = container.querySelector("#wb-d-rv");
+      const dRh = container.querySelector("#wb-d-rh");
+      const dErgo = container.querySelector("#wb-d-ergo");
+      const dWt = container.querySelector("#wb-d-wt");
+      if (!candOpt || !curOpt || candOpt.id === curOpt.id) {
+        [dRv, dRh, dErgo, dWt].forEach(el => { if (el) { el.textContent = ""; el.className = "wb-kpi-delta"; } });
+        return;
+      }
+      const baseRv = Number(curWpn?.base_recoil_v || st.final_recoil_v || 100);
+      const baseRh = Number(curWpn?.base_recoil_h || st.final_recoil_h || 200);
+      const recDiffPct = Number(candOpt.recoil_pct_delta || 0) - Number(curOpt.recoil_pct_delta || 0);
+      const rvDelta = Math.round((baseRv * recDiffPct) / 100);
+      const rhDelta = Math.round((baseRh * recDiffPct) / 100);
+      const ergoDelta = Number(candOpt.ergo_delta || 0) - Number(curOpt.ergo_delta || 0);
+      const wtDelta = Number(candOpt.weight_kg || 0) - Number(curOpt.weight_kg || 0);
+      const setD = (el, val, invertGood = false, suffix = "") => {
+        if (!el || !val) { if (el) { el.textContent = ""; el.className = "wb-kpi-delta"; } return; }
+        const good = invertGood ? val < 0 : val > 0;
+        el.textContent = `${val > 0 ? "+" : ""}${val}${suffix}`;
+        el.className = `wb-kpi-delta ${good ? "pos" : "neg"}`;
+      };
+      setD(dRv, rvDelta, true);
+      setD(dRh, rhDelta, true);
+      setD(dErgo, ergoDelta, false);
+      setD(dWt, Number(wtDelta.toFixed(2)), true, "");
+    };
 
     const grid = container.querySelector("#wb-slots-grid");
     const qPart = wbSearch.trim().toLowerCase();
@@ -347,9 +408,12 @@ window.TTCViews.renderWeaponBuilderView = async function (container, initialWeap
       card.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
           <div class="ti-eyebrow" style="margin:0">${escapeHtml(slotObj.label || sk)}</div>
-          <span style="font-size:11px;color:var(--ti-text-dim)">${Math.max(0, filteredOpts.length - 1)}/${Math.max(0, opts.length - 1)}</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span style="font-size:11px;color:var(--ti-text-dim)">${Math.max(0, filteredOpts.length - 1)}/${Math.max(0, opts.length - 1)}</span>
+            <button class="wb-slot-explore-btn" data-explore-slot="${escapeHtml(sk)}" type="button" title="Explorar piezas con preview de deltas">Explorar</button>
+          </div>
         </div>
-        <select class="ti-select" data-slot="${escapeHtml(sk)}" style="height:34px">
+        <select class="ti-select" data-slot="${escapeHtml(sk)}" style="width:100%;min-width:0;height:34px">
           ${filteredOpts.map(o => {
             const rec = Number(o.recoil_pct_delta || 0);
             const ergo = Number(o.ergo_delta || 0);
@@ -369,6 +433,64 @@ window.TTCViews.renderWeaponBuilderView = async function (container, initialWeap
         ` : `<div style="font-size:12px;color:var(--ti-text-subtle)">Sin accesorio equipado.</div>`}
       `;
       card.querySelector("select").addEventListener("change", (e) => { wbSlots[sk] = e.target.value || "none"; render(); });
+      card.querySelector("[data-explore-slot]")?.addEventListener("click", () => {
+        if (!window.TTCKit?.openDrawer) return;
+        const drawParts = (panel, close, filterTxt = "") => {
+          const fq = filterTxt.trim().toLowerCase();
+          const list = opts.filter(o => !fq || o.id === "none" || `${o.name} ${o.trader}`.toLowerCase().includes(fq));
+          const host = panel.querySelector("#wb-dr-list");
+          if (!host) return;
+          host.innerHTML = list.map(o => {
+            const isSel = o.id === selectedId;
+            const rec = Number(o.recoil_pct_delta || 0);
+            const ergo = Number(o.ergo_delta || 0);
+            const diffRec = rec - Number(curOpt?.recoil_pct_delta || 0);
+            const diffErgo = ergo - Number(curOpt?.ergo_delta || 0);
+            return `
+              <button class="wb-drawer-part ${isSel ? "is-selected" : ""}" data-pick-part="${escapeHtml(o.id)}" type="button">
+                ${o.image_url ? `<div class="ti-thumb-box" style="width:44px;height:44px;padding:3px;flex-shrink:0"><img src="${escapeHtml(o.image_url)}" alt="${escapeHtml(o.name)}" onerror="this.style.display='none'" /></div>` : `<div class="ti-thumb-box" style="width:44px;height:44px;flex-shrink:0;font-size:10px;color:var(--ti-text-dim)">—</div>`}
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:13px;font-weight:700;color:var(--ti-text)">${escapeHtml(o.name)} ${isSel ? `<span class="ti-badge gold">Equipada</span>` : ""}</div>
+                  <div style="font-size:11.5px;color:var(--ti-text-muted)">${o.id === "none" ? "Quitar accesorio de esta ranura" : `${(!o.trader || o.trader === "—") ? "Flea Market" : `${escapeHtml(o.trader)} LL${o.loyalty_level || 1}`} · ${(o.price_rubles || 0).toLocaleString("es-AR")} ₽`}</div>
+                </div>
+                ${o.id !== "none" ? `
+                  <div style="text-align:right;font-family:var(--font-mono);font-size:11px;flex-shrink:0">
+                    <div style="color:${diffRec <= 0 ? "var(--ti-green)" : "var(--ti-red)"}">R ${rec > 0 ? "+" : ""}${rec}%</div>
+                    <div style="color:${diffErgo >= 0 ? "var(--ti-green)" : "var(--ti-red)"}">E ${ergo >= 0 ? "+" : ""}${ergo}</div>
+                  </div>
+                ` : ""}
+              </button>
+            `;
+          }).join("");
+          host.querySelectorAll("[data-pick-part]").forEach(btn => {
+            const cand = opts.find(o => o.id === btn.dataset.pickPart);
+            btn.addEventListener("mouseenter", () => applyPreviewDelta(curOpt, cand));
+            btn.addEventListener("mouseleave", () => applyPreviewDelta(curOpt, null));
+            btn.addEventListener("click", () => {
+              applyPreviewDelta(curOpt, null);
+              wbSlots[sk] = btn.dataset.pickPart || "none";
+              close();
+              render();
+              showToast(`✓ ${cand?.name || "Accesorio"} equipado`);
+            });
+          });
+        };
+        window.TTCKit.openDrawer({
+          eyebrow: `${curWpn?.name || ""} / ${slotObj.label || sk}`,
+          title: `Piezas compatibles (${Math.max(0, opts.length - 1)})`,
+          subtitle: "Pasá el mouse sobre una pieza para ver el delta estimado en los KPIs.",
+          html: `
+            <input class="ti-input" id="wb-dr-search" placeholder="Buscar accesorio o trader…" style="height:36px" />
+            <div id="wb-dr-list" style="display:flex;flex-direction:column;gap:7px"></div>
+          `,
+          onMount: (panel, close) => {
+            drawParts(panel, close, "");
+            const inp = panel.querySelector("#wb-dr-search");
+            inp?.focus();
+            inp?.addEventListener("input", (e) => drawParts(panel, close, e.target.value));
+          },
+        });
+      });
       grid.appendChild(card);
     }
 
@@ -461,6 +583,23 @@ window.TTCViews.renderAmmunitionView = async function (container) {
       </div>
     </div>
 
+    <div class="ti-panel ttc-chart-card">
+      <div class="ttc-chart-head">
+        <div>
+          <div class="ti-eyebrow" style="margin:0;color:var(--ti-gold)">GRÁFICO BALÍSTICO · DAÑO VS PENETRACIÓN</div>
+          <div style="font-size:12px;color:var(--ti-text-muted)">Pasá el mouse por un nodo para inspeccionar · clic para simular en Ammo vs Armour</div>
+        </div>
+        <div class="ttc-chart-legend">
+          <span><i class="ttc-legend-dot" style="background:#f87171"></i>Pen 50+ (C6)</span>
+          <span><i class="ttc-legend-dot" style="background:#f5b041"></i>40–49 (C5)</span>
+          <span><i class="ttc-legend-dot" style="background:#d7b981"></i>30–39 (C4)</span>
+          <span><i class="ttc-legend-dot" style="background:#a9c8df"></i>20–29 (C3)</span>
+          <span><i class="ttc-legend-dot" style="background:#91ad7b"></i>&lt;20</span>
+        </div>
+      </div>
+      <div id="am-scatter-host"></div>
+    </div>
+
     <div id="am-grid-wrap"></div>
   `;
 
@@ -470,6 +609,13 @@ window.TTCViews.renderAmmunitionView = async function (container) {
       (caliber === "TODOS" || a.caliber === caliber)
       && (!q || `${a.name} ${a.caliber} ${a.caliber_label || ""}`.toLowerCase().includes(q))
     ).sort((a, b) => Number(b[sortKey] || 0) - Number(a[sortKey] || 0));
+
+    const scatterHost = container.querySelector("#am-scatter-host");
+    if (scatterHost && window.TTCCharts?.renderBallisticsScatter) {
+      window.TTCCharts.renderBallisticsScatter(scatterHost, rows, {
+        onSelectAmmo: (ammo) => window.switchTab?.("ballistics", { subtab: "duel", ammoName: ammo.name }),
+      });
+    }
 
     const cnt = container.querySelector("#am-count");
     if (cnt) cnt.textContent = `${rows.length} proyectiles`;
@@ -644,7 +790,7 @@ window.TTCViews.renderArmourView = async function (container) {
                   <div style="font-size:11.5px;color:var(--ti-text-muted)">${escapeHtml(x.category || "")}${x.material ? ` · ${escapeHtml(x.material)}` : ""}</div>
                   <h3 style="font-size:15.5px;font-weight:700;color:var(--ti-text);margin-top:2px;line-height:1.25">${escapeHtml(x.name)}</h3>
                 </div>
-                <div style="margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px;border-top:1px solid var(--ti-divider)">
+                <div style="margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:10px;border-top:1px solid var(--ti-divider)">
                   <div><div style="font-size:11px;color:var(--ti-text-dim)">Durability</div><div style="font-size:13.5px;font-weight:700;font-family:var(--font-mono);color:var(--ti-green-bright)">${x.durability ?? "—"}</div></div>
                   <div><div style="font-size:11px;color:var(--ti-text-dim)">Weight</div><div style="font-size:13.5px;font-weight:700;font-family:var(--font-mono);color:var(--ti-blue)">${x.weight_kg ?? "—"} kg</div></div>
                 </div>
@@ -709,7 +855,7 @@ window.TTCViews.renderAmmoVsArmourView = async function (container, initialAmmoN
       <div class="ti-panel">
         <div class="ti-eyebrow" style="margin-bottom:0">PROYECTIL</div>
         <input class="ti-input" id="d-ammo-q" value="" placeholder="Filtrar bala en el selector…" />
-        <select class="ti-select" id="d-ammo"></select>
+        <select class="ti-select" id="d-ammo" style="width:100%;min-width:0"></select>
         <div id="d-ammo-bars"></div>
       </div>
 
@@ -731,7 +877,7 @@ window.TTCViews.renderAmmoVsArmourView = async function (container, initialAmmoN
     <div class="ti-panel" style="margin-bottom:12px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
         <div class="ti-eyebrow" style="margin:0">MATRIZ COMPLETA POR CLASE (C1–C6)</div>
-        <select class="ti-select" id="av-tcal" style="height:34px">
+        <select class="ti-select" id="av-tcal" style="max-width:100%;min-width:0;height:34px">
           <option value="TODOS">Todos los calibres</option>
           ${data.calibers.map(c => {
             const cid = typeof c === "string" ? c : c.id;

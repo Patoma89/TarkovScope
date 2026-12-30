@@ -194,7 +194,7 @@ window.TTCViews.renderSkillsView = async function (container) {
       </div>
 
       <section class="ti-skill-hero">
-        <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:260px">
+        <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:min(260px,100%)">
           <div class="ti-thumb-box olive" style="width:64px;height:64px">
             <img src="${escapeHtml(sk.icon_url)}" alt="${escapeHtml(sk.name)}" onerror="this.style.display='none'" />
           </div>
@@ -960,10 +960,346 @@ window.TTCViews.renderCraftingView = async function (container) {
   drawCrafts();
 };
 
-/* ================= 7. KORD BREACH (MAPA INTERACTIVO + GUÍA OFFLINE) ================= */
+/* ================= BATTLE PASS TRACKER REUTILIZABLE (S2 & S1) ================= */
+async function _renderBattlePassTrackerInto(targetEl, initialSeasonId = "s2") {
+  let seasonId = initialSeasonId || "s2";
+  let selectedPage = 1; // 1 = fila de 5 tarjetas (0 = todas)
+  let statusFilter = "all"; // all | pending | tracked | done | ignored
+  let openReqPickerLv = 0;
+  let trackDaily = true;
+  let bpData = await window.pywebview.api.get_battle_pass_tracker_data(seasonId);
+
+  function draw() {
+    const isEn = window.TTC_LANG === "en";
+    const sum = bpData.summary || {};
+    const daily = bpData.daily || {};
+    const docs = bpData.docs || [];
+    const pages = bpData.pages || [];
+    const rewards = bpData.rewards || [];
+    const recMaps = bpData.recommended_maps || [];
+    const seasonsMeta = bpData.seasons_meta || [];
+    const dailyLimits = bpData.daily_limits || {};
+    const dailyPct = daily.limit ? Math.min(100, Math.round((daily.found / daily.limit) * 100)) : 0;
+    const activePgInfo = selectedPage ? pages.find(p => p.page === selectedPage) : null;
+
+    const shownRewards = rewards.filter(rw => {
+      if (selectedPage && rw.page !== selectedPage) return false;
+      if (statusFilter === "pending" && (rw.claimed || rw.ignored)) return false;
+      if (statusFilter === "tracked" && !rw.tracked) return false;
+      if (statusFilter === "done" && !rw.claimed) return false;
+      if (statusFilter === "ignored" && !rw.ignored) return false;
+      return true;
+    });
+
+    targetEl.innerHTML = `
+      <div class="ti-panel" style="margin-bottom:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <div class="ti-seg-tabs">
+              ${seasonsMeta.map(sm => `
+                <button class="ti-seg-btn ${sm.id === seasonId ? "active" : ""}" data-bpt-season="${escapeHtml(sm.id)}" type="button">${escapeHtml(sm.short_name)} (${sm.total_docs})</button>
+              `).join("")}
+            </div>
+            <div class="ti-seg-tabs">
+              ${Object.entries(dailyLimits).map(([mk, mv]) => `
+                <button class="ti-seg-btn ${daily.mode === mk ? "active" : ""}" data-bpt-mode="${escapeHtml(mk)}" type="button">${escapeHtml(mv.label)} · ${mv.limit}/día</button>
+              `).join("")}
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ti-text-soft);cursor:pointer">
+              <input type="checkbox" id="bpt-track-daily" ${trackDaily ? "checked" : ""} style="accent-color:var(--ti-gold)" />
+              ${isEn ? "Auto +1 daily cap" : "Sumar al cupo diario"}
+            </label>
+            <button class="ti-btn-dark" id="bpt-open-docsmap" type="button" style="height:30px">tarkovdocsmap.com ↗</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ti-grid-4" style="margin-bottom:14px">
+        <div class="ti-kpi-box">
+          <div class="ti-kpi-lbl">${isEn ? "Rewards Claimed" : "Premios Reclamados"}</div>
+          <div class="ti-kpi-num green">${sum.claimed_count || 0} / ${sum.rewards_total || 50}</div>
+          <div class="ti-progress-track" style="margin-top:6px"><div class="ti-progress-fill" style="width:${sum.pct_rewards || 0}%"></div></div>
+        </div>
+        <div class="ti-kpi-box">
+          <div class="ti-kpi-lbl">${isEn ? "Docs Missing" : "Docs Faltantes"}</div>
+          <div class="ti-kpi-num">${sum.docs_net_missing ?? 0}</div>
+          <div class="ti-kpi-sub">${sum.docs_in_stash || 0} ${isEn ? "in stash" : "en alijo"} · ${sum.docs_remaining_needed || 0} ${isEn ? "needed" : "req."}</div>
+        </div>
+        <div class="ti-kpi-box">
+          <div class="ti-kpi-lbl">${isEn ? `Daily Cap (${daily.label || ""})` : `Cupo Diario (${daily.label || ""})`}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <div class="ti-kpi-num blue">${daily.found || 0} / ${daily.limit || 25}</div>
+            <div style="display:flex;gap:4px">
+              <button class="ti-btn-dark" id="bpt-day-dec" type="button" style="height:26px;padding:0 8px">−</button>
+              <button class="ti-btn-dark" id="bpt-day-inc" type="button" style="height:26px;padding:0 8px">+</button>
+              <button class="ti-btn-dark" id="bpt-day-reset" type="button" style="height:26px;padding:0 8px" title="${isEn ? "Reset daily count" : "Reiniciar cupo diario"}">↺</button>
+            </div>
+          </div>
+          <div class="ti-progress-track" style="margin-top:6px"><div class="ti-progress-fill" style="width:${dailyPct}%"></div></div>
+        </div>
+        <div class="ti-kpi-box">
+          <div class="ti-kpi-lbl">${isEn ? "5→1 Exchanges" : "Intercambios 5→1"}</div>
+          <div class="ti-kpi-num">${sum.exchange_5_to_1_available || 0}</div>
+          <div class="ti-kpi-sub">+${sum.classified_wildcards || 0} Classified (${isEn ? "wildcard" : "comodín"})</div>
+        </div>
+      </div>
+
+      <div class="ti-panel" style="margin-bottom:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+          <div>
+            <div class="ti-eyebrow" style="margin:0;color:var(--ti-green)">${isEn ? `BATTLE PASS REWARDS (${pages.length} PAGES · ${rewards.length} CARDS)` : `PREMIOS DEL PASE (${pages.length} PÁGINAS · ${rewards.length} TARJETAS)`}</div>
+            <div style="font-size:12px;color:var(--ti-text-muted)">${isEn ? "Click any card artwork to zoom. Mark rewards Tracked, Ignored or Complete." : "Clic en la imagen para hacer zoom. Marcá premios como Track, Ignore o Complete."}</div>
+          </div>
+          ${activePgInfo ? `
+            <button class="ti-btn-dark" id="bpt-toggle-page" type="button" style="height:30px">
+              ${activePgInfo.complete ? (isEn ? "Unclaim page" : "Desmarcar página") : (isEn ? "Claim full page" : "Marcar página completa")}
+            </button>
+          ` : ""}
+        </div>
+
+        <div class="ti-pill-row" style="margin-bottom:8px">
+          <button class="ti-pill ${selectedPage === 0 ? "active" : ""}" data-bpt-pg="0" type="button">${isEn ? "All" : "Todas"}</button>
+          ${pages.map(pg => `
+            <button class="ti-pill ${selectedPage === pg.page ? "active" : ""}" data-bpt-pg="${pg.page}" type="button">
+              ${pg.complete ? "✓ " : (pg.unlocked ? "" : "🔒 ")}Pág. ${pg.page} (${pg.claimed}/${pg.total})
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="ti-pill-row" style="margin-bottom:12px">
+          <button class="ti-pill ${statusFilter === "all" ? "active" : ""}" data-bpt-sf="all" type="button">${isEn ? "All" : "Todos"}</button>
+          <button class="ti-pill ${statusFilter === "pending" ? "active" : ""}" data-bpt-sf="pending" type="button">${isEn ? "Pending" : "Pendientes"}</button>
+          <button class="ti-pill ${statusFilter === "tracked" ? "active" : ""}" data-bpt-sf="tracked" type="button">★ Track (${sum.tracked_count || 0})</button>
+          <button class="ti-pill ${statusFilter === "done" ? "active" : ""}" data-bpt-sf="done" type="button">✓ ${isEn ? "Complete" : "Completos"} (${sum.claimed_count || 0})</button>
+          <button class="ti-pill ${statusFilter === "ignored" ? "active" : ""}" data-bpt-sf="ignored" type="button">✕ ${isEn ? "Ignored" : "Ignorados"} (${sum.ignored_count || 0})</button>
+        </div>
+
+        ${shownRewards.length ? `
+          <div class="bp-cards-grid">
+            ${shownRewards.map(rw => {
+              const code = rw.code || `${seasonId.toUpperCase()}-${rw.level}`;
+              const reqs = rw.requirements || [];
+              const pickerOpen = openReqPickerLv === rw.level;
+              const cls = [
+                "bp-card",
+                rw.claimed ? "is-done" : "",
+                rw.tracked && !rw.claimed ? "is-tracked" : "",
+                rw.ignored ? "is-ignored" : "",
+              ].filter(Boolean).join(" ");
+              return `
+                <article class="${cls}">
+                  <div class="bp-card-art" data-bpt-zoom="${escapeHtml(rw.icon_url || "")}" data-bpt-title="${escapeHtml(rw.name)}" data-bpt-sub="${escapeHtml(code)} · Pág. ${rw.page} · ${escapeHtml(rw.type || "")} · ${rw.cost} docs">
+                    <img src="${escapeHtml(rw.icon_url || "")}" alt="${escapeHtml(rw.name)}" loading="lazy" decoding="async" />
+                    <button class="bp-track-btn ${rw.tracked ? "active" : ""}" data-bpt-track="${rw.level}" type="button" title="${rw.tracked ? "Dejar de seguir" : "Seguir objetivo"}">${rw.tracked ? "★ Tracked" : "Track"}</button>
+                  </div>
+                  <div class="bp-card-body">
+                    <div class="bp-code-row">
+                      <span class="bp-code-pill ${seasonId === "s1" ? "is-s1" : ""}">${escapeHtml(code)}</span>
+                      <span class="bp-cost-lbl">${rw.cost} docs</span>
+                    </div>
+                    <div class="bp-card-title">${escapeHtml(rw.name)}</div>
+
+                    <div class="bp-reqs-block">
+                      <span class="bp-reqs-lbl">${isEn ? "Required documents" : "Documentos requeridos"}</span>
+                      <div class="bp-reqs-row">
+                        ${reqs.map(rq => `
+                          <span class="bp-req-chip" title="${escapeHtml(isEn ? rq.name : rq.name_es)}">
+                            <span class="bp-req-dot" style="background:${escapeHtml(rq.color || "#c2b28b")}"></span>
+                            <span class="bp-req-chip-txt">${rq.count}× ${escapeHtml((isEn ? rq.name : rq.name_es).split(" ")[0])}</span>
+                            <button class="bp-req-del" data-bpt-reqdel="${rw.level}" data-bpt-docid="${escapeHtml(rq.doc_id)}" type="button" title="Quitar">×</button>
+                          </span>
+                        `).join("")}
+                        <button class="bp-req-add-btn" data-bpt-reqopen="${rw.level}" type="button" title="${isEn ? "Add required document" : "Agregar documento requerido"}">+</button>
+                      </div>
+                      ${pickerOpen ? `
+                        <div class="bp-req-picker" data-bpt-picker="${rw.level}">
+                          <select class="ti-select" data-bpt-reqsel="${rw.level}" style="width:100%;height:28px;font-size:11px;padding:0 6px">
+                            ${docs.map(d => `<option value="${escapeHtml(d.id)}">${escapeHtml(isEn ? d.name : d.name_es)}</option>`).join("")}
+                          </select>
+                          <div style="display:flex;gap:5px;align-items:center">
+                            <input class="ti-input" data-bpt-reqcnt="${rw.level}" type="number" min="1" max="99" value="1" style="width:52px;height:26px;font-size:11px;text-align:center;padding:0 4px" />
+                            <button class="ti-btn-gold" data-bpt-reqsave="${rw.level}" type="button" style="flex:1;height:26px;padding:0 8px;font-size:11px;justify-content:center">${isEn ? "Add" : "Añadir"}</button>
+                            <button class="ti-btn-dark" data-bpt-reqclose="1" type="button" style="height:26px;padding:0 7px;font-size:11px">✕</button>
+                          </div>
+                        </div>
+                      ` : ""}
+                    </div>
+
+                    <div class="bp-card-actions">
+                      <button class="bp-ignore-btn ${rw.ignored ? "active" : ""}" data-bpt-ign="${rw.level}" type="button">${rw.ignored ? (isEn ? "Ignored" : "Ignorado") : (isEn ? "✕ Ignore" : "✕ Ignorar")}</button>
+                      <button class="bp-complete-btn ${rw.claimed ? "active" : ""}" data-bpt-rw="${rw.level}" type="button">${rw.claimed ? (isEn ? "Completed ✓" : "Completo ✓") : (isEn ? "Mark Complete ✓" : "Completar ✓")}</button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        ` : `<div style="text-align:center;padding:28px;color:var(--ti-text-muted);font-size:13px">${isEn ? "No rewards match this filter." : "No hay premios para este filtro."}</div>`}
+      </div>
+
+      <div class="ti-panel" style="margin-bottom:14px">
+        <div class="ti-eyebrow" style="margin:0 0 8px;color:var(--ti-gold)">${isEn ? "DOCUMENT INVENTORY (OFFLINE SQLITE)" : "STOCK DE DOCUMENTOS (GUARDADO EN SQLITE)"}</div>
+        <div class="ti-grid-3">
+          ${docs.map(d => {
+            const pct = d.target ? Math.min(100, Math.round((d.collected / d.target) * 100)) : 0;
+            return `
+              <div class="ti-subcard" style="border-top:3px solid ${escapeHtml(d.color || "#c2b28b")};gap:6px">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+                  <div style="min-width:0">
+                    <strong style="color:${escapeHtml(d.color || "var(--ti-gold)")};font-size:13.5px">${escapeHtml(isEn ? d.name : d.name_es)}</strong>
+                    <div style="font-size:11px;color:var(--ti-text-muted);margin-top:2px">${escapeHtml((d.maps || []).join(" · "))}</div>
+                  </div>
+                  <strong style="font-family:var(--font-mono);font-size:16px;color:var(--ti-text);white-space:nowrap">${d.collected}${d.target ? `<span style="font-size:11px;color:var(--ti-text-dim)">/${d.target}</span>` : ""}</strong>
+                </div>
+                ${d.target ? `<div class="ti-progress-track"><div class="ti-progress-fill" style="width:${pct}%"></div></div>` : ""}
+                <div style="display:flex;gap:5px;justify-content:flex-end;margin-top:2px;flex-wrap:wrap">
+                  <button class="ti-btn-dark" data-bpt-doc="${escapeHtml(d.id)}" data-delta="-1" type="button" style="height:26px;padding:0 9px">−1</button>
+                  <button class="ti-btn-dark" data-bpt-doc="${escapeHtml(d.id)}" data-delta="1" type="button" style="height:26px;padding:0 9px">+1</button>
+                  <button class="ti-btn-dark" data-bpt-doc="${escapeHtml(d.id)}" data-delta="5" type="button" style="height:26px;padding:0 9px">+5</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      ${recMaps.length ? `
+        <div class="ti-panel">
+          <div class="ti-eyebrow" style="margin:0 0 8px;color:var(--ti-blue)">${isEn ? "BEST MAPS TO FARM RIGHT NOW" : "MEJORES MAPAS PARA FARMEAR AHORA"}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            ${recMaps.slice(0, 8).map(m => `
+              <div class="ti-subcard" style="padding:8px 12px;gap:3px;min-width:170px;flex:1 1 170px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+                  <strong style="font-size:13px;color:var(--ti-text)">${escapeHtml(m.map)}</strong>
+                  <span class="ti-badge gold">${m.doc_count} ${m.doc_count === 1 ? "tipo" : "tipos"}</span>
+                </div>
+                <div style="display:flex;gap:4px;align-items:center;margin-top:2px;min-width:0;overflow:hidden">
+                  ${(m.doc_colors || []).map(c => `<span style="width:9px;height:9px;flex-shrink:0;border-radius:50%;background:${escapeHtml(c)};display:inline-block"></span>`).join("")}
+                  <span style="flex:1;min-width:0;font-size:10.5px;color:var(--ti-text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml((m.doc_names || []).join(", "))}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      ` : ""}
+    `;
+
+    targetEl.querySelectorAll("[data-bpt-season]").forEach(btn => btn.addEventListener("click", async () => {
+      seasonId = btn.dataset.bptSeason;
+      selectedPage = 1;
+      statusFilter = "all";
+      openReqPickerLv = 0;
+      bpData = await window.pywebview.api.get_battle_pass_tracker_data(seasonId);
+      draw();
+    }));
+    targetEl.querySelectorAll("[data-bpt-mode]").forEach(btn => btn.addEventListener("click", async () => {
+      await window.pywebview.api.set_season_pass_mode(btn.dataset.bptMode);
+      bpData = await window.pywebview.api.get_battle_pass_tracker_data(seasonId);
+      draw();
+    }));
+    targetEl.querySelector("#bpt-track-daily")?.addEventListener("change", (e) => {
+      trackDaily = Boolean(e.target.checked);
+    });
+    targetEl.querySelector("#bpt-open-docsmap")?.addEventListener("click", () => {
+      window.pywebview.api.open_external_url("https://tarkovdocsmap.com/");
+    });
+    targetEl.querySelector("#bpt-day-dec")?.addEventListener("click", async () => {
+      bpData = await window.pywebview.api.set_battle_pass_daily_count(seasonId, Math.max(0, (daily.found || 0) - 1));
+      draw();
+    });
+    targetEl.querySelector("#bpt-day-inc")?.addEventListener("click", async () => {
+      bpData = await window.pywebview.api.set_battle_pass_daily_count(seasonId, (daily.found || 0) + 1);
+      draw();
+    });
+    targetEl.querySelector("#bpt-day-reset")?.addEventListener("click", async () => {
+      bpData = await window.pywebview.api.set_battle_pass_daily_count(seasonId, 0);
+      draw();
+      showToast(isEn ? "✓ Daily counter reset" : "✓ Cupo diario reiniciado");
+    });
+    targetEl.querySelectorAll("[data-bpt-doc]").forEach(btn => btn.addEventListener("click", async () => {
+      const did = btn.dataset.bptDoc;
+      const delta = Number(btn.dataset.delta || 0);
+      const cur = (bpData.docs || []).find(x => x.id === did)?.collected || 0;
+      const next = Math.max(0, cur + delta);
+      bpData = await window.pywebview.api.set_battle_pass_doc_count(seasonId, did, next, trackDaily && delta > 0);
+      draw();
+    }));
+    targetEl.querySelectorAll("[data-bpt-pg]").forEach(btn => btn.addEventListener("click", () => {
+      selectedPage = Number(btn.dataset.bptPg || 0);
+      openReqPickerLv = 0;
+      draw();
+    }));
+    targetEl.querySelectorAll("[data-bpt-sf]").forEach(btn => btn.addEventListener("click", () => {
+      statusFilter = btn.dataset.bptSf || "all";
+      openReqPickerLv = 0;
+      draw();
+    }));
+    targetEl.querySelector("#bpt-toggle-page")?.addEventListener("click", async () => {
+      if (!activePgInfo) return;
+      bpData = await window.pywebview.api.set_battle_pass_page_claimed(seasonId, activePgInfo.page, !activePgInfo.complete);
+      draw();
+    });
+    targetEl.querySelectorAll("[data-bpt-zoom]").forEach(box => box.addEventListener("click", (e) => {
+      if (e.target.closest("[data-bpt-track]")) return;
+      e.stopPropagation();
+      const src = box.dataset.bptZoom;
+      if (src && window.openImageLightbox) {
+        window.openImageLightbox(src, box.dataset.bptTitle || "Reward", box.dataset.bptSub || "");
+      }
+    }));
+    targetEl.querySelectorAll("[data-bpt-track]").forEach(btn => btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      bpData = await window.pywebview.api.toggle_battle_pass_tracked(seasonId, Number(btn.dataset.bptTrack));
+      draw();
+    }));
+    targetEl.querySelectorAll("[data-bpt-ign]").forEach(btn => btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      bpData = await window.pywebview.api.toggle_battle_pass_ignored(seasonId, Number(btn.dataset.bptIgn));
+      draw();
+    }));
+    targetEl.querySelectorAll("[data-bpt-rw]").forEach(btn => btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      bpData = await window.pywebview.api.toggle_battle_pass_reward(seasonId, Number(btn.dataset.bptRw));
+      draw();
+    }));
+    targetEl.querySelectorAll("[data-bpt-reqopen]").forEach(btn => btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const lv = Number(btn.dataset.bptReqopen);
+      openReqPickerLv = openReqPickerLv === lv ? 0 : lv;
+      draw();
+    }));
+    targetEl.querySelectorAll("[data-bpt-reqclose]").forEach(btn => btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openReqPickerLv = 0;
+      draw();
+    }));
+    targetEl.querySelectorAll("[data-bpt-reqsave]").forEach(btn => btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const lv = Number(btn.dataset.bptReqsave);
+      const docSel = targetEl.querySelector(`[data-bpt-reqsel="${lv}"]`);
+      const cntInp = targetEl.querySelector(`[data-bpt-reqcnt="${lv}"]`);
+      if (!docSel) return;
+      const cnt = Math.max(1, Math.min(99, Number(cntInp?.value || 1)));
+      bpData = await window.pywebview.api.set_battle_pass_reward_req(seasonId, lv, docSel.value, cnt);
+      openReqPickerLv = 0;
+      draw();
+    }));
+    targetEl.querySelectorAll("[data-bpt-reqdel]").forEach(btn => btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      bpData = await window.pywebview.api.set_battle_pass_reward_req(seasonId, Number(btn.dataset.bptReqdel), btn.dataset.bptDocid, 0);
+      draw();
+    }));
+  }
+
+  draw();
+}
+
+/* ================= 7. KORD BREACH — DOCUMENTOS DEL PASE (RESTAURADO) ================= */
 window.TTCViews.renderSeasonDocsView = async function (container) {
   const data = await window.pywebview.api.get_season_pass_docs_data();
-  let viewMode = "kordmap"; // kordmap | offline
+  let viewMode = "kordmap"; // kordmap | offline | tracker
   let mapFilter = "Todos";
 
   function render() {
@@ -977,18 +1313,19 @@ window.TTCViews.renderSeasonDocsView = async function (container) {
       <section class="ti-page-hero">
         <div class="ti-page-hero-left">
           <div class="ti-hero-icon-sq">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
           </div>
           <div style="min-width:0;flex:1">
             <div class="ti-eyebrow">SEASON 1 · KORD BREACH INTERACTIVE MAP</div>
-            <h1 class="ti-page-title">Kord Breach</h1>
-            <p class="ti-page-sub">${isEn ? "Persistent interactive document map & offline guide · Daily limit: Seasonal 40 · PvP 25 · PvE 15." : "Mapa interactivo persistente con ubicaciones de documentos · Límite diario: Seasonal 40 · PvP 25 · PvE 15."}</p>
+            <h1 class="ti-page-title">Kord Breach (Docs)</h1>
+            <p class="ti-page-sub">${isEn ? "Persistent interactive document map, offline guide & Battle Pass tracker · S1 daily limit: 40 / 25 / 15." : "Mapa interactivo de documentos, guía offline y tracker del Pase · Límite S1: 40 / 25 / 15."}</p>
           </div>
         </div>
         <div class="ti-page-hero-right">
           <div class="ti-seg-tabs">
             <button class="ti-seg-btn ${viewMode === "kordmap" ? "active" : ""}" id="bp-mode-kord" type="button">${isEn ? "Interactive Map (kordmap.wiki)" : "Mapa Interactivo (kordmap.wiki)"}</button>
             <button class="ti-seg-btn ${viewMode === "offline" ? "active" : ""}" id="bp-mode-off" type="button">${isEn ? "Offline Map Guide" : "Guía Offline por Mapa"}</button>
+            <button class="ti-seg-btn ${viewMode === "tracker" ? "active" : ""}" id="bp-mode-trk" type="button">${isEn ? "Battle Pass Tracker" : "Tracker del Pase"}</button>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             ${viewMode === "kordmap" ? `<button class="ti-btn-dark" id="bp-reload-iframe" type="button" style="height:32px">${isEn ? "Reload" : "Recargar"}</button>` : ""}
@@ -1002,6 +1339,8 @@ window.TTCViews.renderSeasonDocsView = async function (container) {
         <div class="ti-panel" style="padding:0;overflow:hidden;height:calc(100vh - 235px);min-height:580px">
           <iframe id="kordmap-iframe" src="https://kordmap.wiki/" style="width:100%;height:100%;border:0;background:var(--ti-inset)" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
         </div>
+      ` : viewMode === "tracker" ? `
+        <div id="bp-docs-tracker-host"></div>
       ` : `
         <div class="ti-panel" style="margin-bottom:16px">
           <div class="ti-pill-row">${allMaps.map(m => `<button class="ti-pill ${m === mapFilter ? "active" : ""}" data-bpmap="${escapeHtml(m)}" type="button">${escapeHtml(m)}</button>`).join("")}</div>
@@ -1030,9 +1369,165 @@ window.TTCViews.renderSeasonDocsView = async function (container) {
 
     container.querySelector("#bp-mode-kord")?.addEventListener("click", () => { viewMode = "kordmap"; render(); });
     container.querySelector("#bp-mode-off")?.addEventListener("click", () => { viewMode = "offline"; render(); });
+    container.querySelector("#bp-mode-trk")?.addEventListener("click", () => { viewMode = "tracker"; render(); });
     container.querySelector("#bp-reload-iframe")?.addEventListener("click", () => { const fr = container.querySelector("#kordmap-iframe"); if (fr) fr.src = fr.src; });
     container.querySelectorAll("[data-bpmap]").forEach(btn => btn.addEventListener("click", () => { mapFilter = btn.dataset.bpmap; render(); }));
     container.querySelectorAll("[data-bp-ext]").forEach(b => b.addEventListener("click", () => window.pywebview.api.open_external_url(b.dataset.bpExt)));
+    const host = container.querySelector("#bp-docs-tracker-host");
+    if (host) _renderBattlePassTrackerInto(host, "s1");
+  }
+
+  render();
+};
+
+/* ================= 8. SEASON 2: UNTAR CONTROL (PATCH 1.4.0.1) ================= */
+window.TTCViews.renderSeason2UntarView = async function (container) {
+  const data = await window.pywebview.api.get_season_pass_docs_data();
+  let subTab = "overview"; // overview | tracker
+
+  function render() {
+    const isEn = window.TTC_LANG === "en";
+    const s2 = data.season_2 || {};
+    const pm = s2.personal_modifiers_summary || {};
+    const bp = s2.battle_pass || {};
+    const gps = s2.gps_navigator || {};
+    const allSq = s2.seasonal_quests || [];
+    const mainSq = allSq.filter(q => q.branch === "main");
+    const dropSq = allSq.filter(q => q.branch === "winter_drops");
+    const doneSq = allSq.filter(q => q.is_completed).length;
+
+    container.innerHTML = `
+      <section class="ti-page-hero">
+        <div class="ti-page-hero-left">
+          <div class="ti-hero-icon-sq">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <div style="min-width:0;flex:1">
+            <div class="ti-eyebrow">PATCH ${escapeHtml(s2.patch_version || "1.4.0.1")} · SEASON 2 UNTAR CONTROL</div>
+            <h1 class="ti-page-title">${escapeHtml(s2.season_name || "Season 2 — UNTAR Control")}</h1>
+            <p class="ti-page-sub">${escapeHtml(isEn ? (s2.overview_en || "") : (s2.overview_es || ""))}</p>
+          </div>
+        </div>
+        <div class="ti-page-hero-right">
+          <div class="ti-seg-tabs">
+            <button class="ti-seg-btn ${subTab === "overview" ? "active" : ""}" id="s2-tab-ov" type="button">${isEn ? "Overview & Quests" : "Resumen & Quests"}</button>
+            <button class="ti-seg-btn ${subTab === "tracker" ? "active" : ""}" id="s2-tab-bp" type="button">${isEn ? "Battle Pass Tracker" : "Battle Pass Tracker"}</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="ti-btn-gold" id="s2-go-eotl" type="button">End of the Line →</button>
+            <button class="ti-btn-dark" id="s2-go-docs" type="button">${isEn ? "Open Docs Map (Kord)" : "Abrir Mapa Docs (Kord)"}</button>
+          </div>
+        </div>
+      </section>
+
+      ${subTab === "tracker" ? `<div id="s2-bp-tracker-host"></div>` : `
+        <div class="ti-grid-4" style="margin-bottom:16px">
+          <div class="ti-kpi-box"><div class="ti-kpi-lbl">${isEn ? "Release" : "Lanzamiento"}</div><div class="ti-kpi-num">${escapeHtml(s2.release_date || "2026-12-26")}</div><div class="ti-kpi-sub">Patch ${escapeHtml(s2.patch_version || "1.4.0.1")}</div></div>
+          <div class="ti-kpi-box"><div class="ti-kpi-lbl">${isEn ? "Max Squad" : "Escuadra Máx."}</div><div class="ti-kpi-num green">${s2.squad_limit || 4} PMCs</div><div class="ti-kpi-sub">${isEn ? "Reduced from 5" : "Reducido de 5"}</div></div>
+          <div class="ti-kpi-box"><div class="ti-kpi-lbl">Battle Pass</div><div class="ti-kpi-num blue">${bp.pages || 11} págs · ${bp.rewards || 50}</div><div class="ti-kpi-sub">${isEn ? "Shared PvP/PvE" : "Compartido PvP/PvE"}</div></div>
+          <div class="ti-kpi-box"><div class="ti-kpi-lbl">${isEn ? "Personal Perks" : "Mod. Personales"}</div><div class="ti-kpi-num">${pm.positive_total || 31}+ / ${pm.negative_total || 25}−</div><div class="ti-kpi-sub">${pm.new_in_14 || 23} ${isEn ? "new + Randomize" : "nuevos + Randomize"}</div></div>
+        </div>
+
+        <div class="ti-panel" style="margin-bottom:16px">
+          <div class="ti-eyebrow" style="margin:0;color:var(--ti-gold)">${isEn ? "6 GLOBAL SEASONAL MODIFIERS" : "6 MODIFICADORES GLOBALES DE TEMPORADA"}</div>
+          <div class="ti-grid-3" style="margin-top:8px">
+            ${(s2.global_modifiers || []).map(mod => `
+              <div class="ti-subcard" style="border-top:3px solid ${escapeHtml(mod.color || "#c2b28b")}">
+                <strong style="color:${escapeHtml(mod.color || "var(--ti-gold)")};font-size:14.5px">${escapeHtml(mod.title)}</strong>
+                <div style="font-size:12.5px;color:var(--ti-text-soft);line-height:1.5">${escapeHtml(isEn ? mod.desc_en : mod.desc_es)}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        ${allSq.length ? `
+          <div class="ti-panel" style="margin-bottom:16px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <div>
+                <div class="ti-eyebrow" style="margin:0;color:var(--ti-blue)">${isEn ? "SEASON 2: UNTAR CONTROL QUESTLINE" : "CADENA DE MISIONES SEASON 2: UNTAR CONTROL"}</div>
+                <h2 class="ti-section-title" style="margin:2px 0 0;font-size:18px">${isEn ? "Main Chain (7) + Winter Drops 2027 (7)" : "Cadena Principal (7) + Rama Winter Drops 2027 (7)"}</h2>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="ti-badge green">${doneSq} / ${allSq.length}</span>
+                <button class="ti-btn-dark" id="s2-go-quests" type="button" style="height:30px">${isEn ? "Open Quests →" : "Abrir Quests →"}</button>
+              </div>
+            </div>
+
+            <div class="ti-eyebrow" style="margin:4px 0 6px;color:var(--ti-gold)">${isEn ? "MAIN UNTAR CHAIN (7)" : "CADENA PRINCIPAL UNTAR (7)"}</div>
+            <div class="ti-grid-2" style="margin-bottom:14px">
+              ${mainSq.map(q => `
+                <div class="ti-subcard ${q.is_completed ? "is-done" : ""}" style="gap:6px">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+                    <div>
+                      <div style="font-size:11px;color:var(--ti-gold);font-weight:700">${escapeHtml(q.trader)} · ${escapeHtml(q.map)}${q.exp ? ` · +${Number(q.exp).toLocaleString("es-AR")} XP` : ""}</div>
+                      <strong style="font-size:14px;color:var(--ti-text)">${escapeHtml(q.title)}</strong>
+                    </div>
+                    <button class="ti-check-btn ${q.is_completed ? "checked" : ""}" data-s2-qid="${q.quest_id}" type="button" title="${q.is_completed ? "Completada" : "Marcar completada"}">${window.TI.check}</button>
+                  </div>
+                  <div style="font-size:12.5px;color:var(--ti-text-soft);line-height:1.45">${escapeHtml(isEn ? q.summary_en : q.summary_es)}</div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="ti-eyebrow" style="margin:4px 0 6px;color:var(--ti-green)">${isEn ? "WINTER DROPS 2027 BRANCH (7)" : "RAMA WINTER DROPS 2027 (7)"}</div>
+            <div class="ti-grid-2">
+              ${dropSq.map(q => `
+                <div class="ti-subcard ${q.is_completed ? "is-done" : ""}" style="gap:6px">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+                    <div>
+                      <div style="font-size:11px;color:var(--ti-blue);font-weight:700">${escapeHtml(q.trader)} · ${escapeHtml(q.map)}${q.exp ? ` · +${Number(q.exp).toLocaleString("es-AR")} XP` : ""}</div>
+                      <strong style="font-size:14px;color:var(--ti-text)">${escapeHtml(q.title)}</strong>
+                    </div>
+                    <button class="ti-check-btn ${q.is_completed ? "checked" : ""}" data-s2-qid="${q.quest_id}" type="button" title="${q.is_completed ? "Completada" : "Marcar completada"}">${window.TI.check}</button>
+                  </div>
+                  <div style="font-size:12.5px;color:var(--ti-text-soft);line-height:1.45">${escapeHtml(isEn ? q.summary_en : q.summary_es)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="ti-grid-2">
+          <div class="ti-panel">
+            <div class="ti-eyebrow" style="margin:0;color:var(--ti-blue)">${escapeHtml(gps.name || "Bushhell ExfilTrack GPS Navigator")}</div>
+            <div style="font-size:12px;color:var(--ti-gold);font-weight:700">${escapeHtml(gps.trader || "")} · ${escapeHtml(gps.slot || "")}</div>
+            <ul style="margin:4px 0 0 18px;font-size:12.5px;color:var(--ti-text-soft);line-height:1.6">
+              ${(isEn ? (gps.how_to_use_en || []) : (gps.how_to_use_es || [])).map(line => `<li>${escapeHtml(line)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="ti-panel">
+            <div class="ti-eyebrow" style="margin:0;color:var(--ti-green)">${isEn ? "PATCH 1.4.0.1 HIGHLIGHTS" : "NOVEDADES CLAVE PATCH 1.4.0.1"}</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              ${(s2.patch_14_highlights || []).map(h => `
+                <div style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--ti-text-soft);line-height:1.45">
+                  <span class="ti-badge gold" style="flex-shrink:0">${escapeHtml(h.kind)}</span>
+                  <span>${escapeHtml(isEn ? h.en : h.es)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `}
+    `;
+
+    container.querySelector("#s2-tab-ov")?.addEventListener("click", () => { subTab = "overview"; render(); });
+    container.querySelector("#s2-tab-bp")?.addEventListener("click", () => { subTab = "tracker"; render(); });
+    container.querySelector("#s2-go-eotl")?.addEventListener("click", () => window.switchTab?.("end_of_the_line"));
+    container.querySelector("#s2-go-docs")?.addEventListener("click", () => window.switchTab?.("season_docs"));
+    container.querySelector("#s2-go-quests")?.addEventListener("click", () => window.switchTab?.("quests"));
+    container.querySelectorAll("[data-s2-qid]").forEach(btn => btn.addEventListener("click", async () => {
+      const qid = Number(btn.dataset.s2Qid);
+      const res = await window.pywebview.api.toggle_quest_synced(qid);
+      if (res?.ok) {
+        const hit = (s2.seasonal_quests || []).find(x => x.quest_id === qid);
+        if (hit) hit.is_completed = res.is_completed;
+        if (res.command_center) window.renderCommandCenter?.(res.command_center);
+        showToast(res.is_completed ? "✓ Misión completada" : "↩ Misión desmarcada");
+        render();
+      }
+    }));
+    const bpHost = container.querySelector("#s2-bp-tracker-host");
+    if (bpHost) _renderBattlePassTrackerInto(bpHost, "s2");
   }
 
   render();

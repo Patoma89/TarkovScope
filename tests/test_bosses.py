@@ -18,14 +18,18 @@ from core.bosses_data import (
 class TestBosses(unittest.TestCase):
     def test_all_bosses_present(self):
         bosses = get_all_bosses()
-        self.assertEqual(len(bosses), 13)
+        self.assertEqual(len(bosses), 14)
         boss_ids = [b["id"] for b in bosses]
         for expected in (
             "reshala", "killa", "tagilla", "cultists", "wedge",
             "shturman", "glukhar", "sanitar", "kaban", "kollontay",
-            "the_goons", "partisan", "zryachiy"
+            "the_goons", "partisan", "zryachiy", "povodyr"
         ):
             self.assertIn(expected, boss_ids)
+
+        pov = get_boss_by_id("povodyr")
+        self.assertEqual(pov["total_hp"], 990)
+        self.assertEqual(get_boss_map_spawn_chance(pov, "End of the Line", "pvp"), "100%")
 
     def test_eftboss_pve_spawn_chances(self):
         """Verifica las probabilidades exactas de spawn en PvE según https://eftboss.com/pve."""

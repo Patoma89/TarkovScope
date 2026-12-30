@@ -278,4 +278,52 @@ AI_FACTIONS_CATALOG: List[Dict[str, Any]] = [
             "3. Use Co-Op extracts (PMC + Scav) for +0.25 Karma and a Fence gift package.",
         ],
     },
+    {
+        "id": "faction_untar",
+        "name": "UNTAR Peacekeepers (ONU — Patch 1.4.0.0)",
+        "subtitle_es": "Fuerzas de paz de la ONU desplegadas en Norvinsk (Season 2: UNTAR Control)",
+        "subtitle_en": "UN peacekeeping squads deployed across Norvinsk (Season 2: UNTAR Control)",
+        "danger_level": "ALTO (Neutrales salvo infracción o provocación)",
+        "maps": ["Customs", "Woods", "Shoreline", "Interchange", "Reserve", "Streets of Tarkov", "Lighthouse", "Ground Zero"],
+        "aggro_rules_es": (
+            "• Hostiles SIEMPRE contra Scavs, Bosses y Cultistas.\n"
+            "• Neutrales hacia PMCs que respeten sus reglas de enfrentamiento.\n"
+            "• Se vuelven hostiles si: corres muy cerca, les apuntas con un arma, te quedas en checkpoints, "
+            "cruzas cintas/zonas selladas, saqueas su carga o cometes bajas no justificadas.\n"
+            "• Equipa la UNTAR Radio (tarea inicial de temporada) para habilitar la investigación de bajas "
+            "(defensa propia vs. asesinato); sin ella, cualquier baja te marca como enemigo de UNTAR."
+        ),
+        "aggro_rules_en": (
+            "• Always hostile toward Scavs, Bosses, and Cultists.\n"
+            "• Neutral toward rule-abiding PMCs.\n"
+            "• Turn hostile if you sprint close, aim weapons at them, linger at checkpoints, enter sealed/taped zones, "
+            "loot their cargo, or commit unprovoked kills.\n"
+            "• Equip the UNTAR Radio so kills are investigated (self-defense vs. murder); without it, every kill marks you hostile."
+        ),
+        "spawn_triggers_es": (
+            "• Patrullas de seguridad, puestos de control (checkpoints), tiradores apostados y escuadrones QRF.\n"
+            "• Custodian zonas selladas, alijos de suministro y gestionan airdrops de Peacekeeper.\n"
+            "• Hotfix 1.4.0.0.49581 reequilibró el ratio de spawn Scav / UNTAR para mantener presencia Scav en raid."
+        ),
+        "spawn_triggers_en": (
+            "• Security details, checkpoints, sniper overwatch, and quick-reaction forces (QRF).\n"
+            "• Guard sealed zones, supply caches, and manage Peacekeeper airdrops.\n"
+            "• Hotfix 1.4.0.0.49581 rebalanced Scav / UNTAR spawn ratios to restore Scav presence in raids."
+        ),
+        "top_loot": [
+            "Rifles NATO 5.56x45 (M4A1 / HK / G36) y accesorios occidentales",
+            "Chalecos y cascos azules UNTAR + placas balísticas occidentales",
+            "Suministros médicos, provisiones y equipo de los airdrops/alijos UNTAR",
+        ],
+        "farming_guide_steps_es": [
+            "1. Si solo buscas completar misiones o cruzar mapas, lleva la UNTAR Radio equipada y camina con calma al pasar por checkpoints.",
+            "2. No apuntes (ADS) directamente a los soldados UNTAR ni cruces barreras o cintas selladas.",
+            "3. Evita lootear sus cajas y cadáveres frente a patrullas activas; espera a que roten o elimina la escuadra completa desde cobertura.",
+        ],
+        "farming_guide_steps_en": [
+            "1. For questing or safe transit, keep the UNTAR Radio equipped and walk calmly past checkpoints.",
+            "2. Never aim down sights (ADS) directly at UNTAR soldiers or cross taped/sealed barriers.",
+            "3. Do not loot UNTAR cargo in front of active patrols; wait for rotation or clear the squad from hard cover.",
+        ],
+    },
 ]

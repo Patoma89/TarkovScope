@@ -176,8 +176,14 @@ def init_db(db_path: str = DB_PATH) -> None:
             cursor.execute("SELECT value FROM metadata WHERE key = 'ammo_dataset_version';")
             ver_row = cursor.fetchone()
             ammo_ver = ver_row[0] if ver_row else ""
-            if has_legacy_hex > 0 or has_modern == 0 or has_m80a1 == 0 or ammo_ver != "eft-ammo-2026-11":
+            if has_legacy_hex > 0 or has_modern == 0 or has_m80a1 == 0 or ammo_ver != "eft-ammo-1.4.0":
                 seed_wiki_ammunition(db_path)
+
+            cursor.execute("SELECT value FROM metadata WHERE key = 'quests_dataset_version';")
+            qver_row = cursor.fetchone()
+            quests_ver = qver_row[0] if qver_row else ""
+            if quests_ver != "eft-quests-1.4.0.1" and os.path.exists(WIKI_QUESTS_JSON_PATH):
+                seed_wiki_quests(db_path)
 
     _INITIALIZED_DB_PATHS.add(abs_path)
     logger.info("Base de datos SQLite inicializada correctamente en %s", db_path)
@@ -266,7 +272,7 @@ def seed_wiki_ammunition(db_path: str = DB_PATH) -> int:
     insert_ammunition_batch(ammo_items, db_path)
     with get_db_connection(db_path) as conn:
         conn.execute(
-            "INSERT OR REPLACE INTO metadata (key, value, updated_at) VALUES ('ammo_dataset_version', 'eft-ammo-2026-11', CURRENT_TIMESTAMP);"
+            "INSERT OR REPLACE INTO metadata (key, value, updated_at) VALUES ('ammo_dataset_version', 'eft-ammo-1.4.0', CURRENT_TIMESTAMP);"
         )
         conn.commit()
     logger.info("Cargados %d proyectiles oficiales de balística en %s", len(ammo_items), db_path)
@@ -336,8 +342,8 @@ def insert_maps_batch(maps_dict: Dict[str, Any], db_path: str = DB_PATH) -> None
 
 def seed_wiki_quests(db_path: str = DB_PATH) -> int:
     """
-    Carga las 459 Quests oficiales de la Wiki de Escape from Tarkov (wiki_quests_459.json)
-    con sus objetivos, recompensas, orden por Trader, correlatividad y banderas Kappa / Lightkeeper.
+    Carga el catálogo oficial de Quests de la Wiki de Escape from Tarkov (wiki_quests_459.json,
+    actualizado a Patch 1.4.0.1 con 486 misiones) preservando intacta la tabla user_quest_progress.
     """
     if not os.path.exists(WIKI_QUESTS_JSON_PATH):
         return 0
@@ -412,6 +418,9 @@ def seed_wiki_quests(db_path: str = DB_PATH) -> int:
                 VALUES (?, ?, ?, ?, ?, ?)
             """, fir_items)
 
+        cursor.execute(
+            "INSERT OR REPLACE INTO metadata (key, value, updated_at) VALUES ('quests_dataset_version', 'eft-quests-1.4.0.1', CURRENT_TIMESTAMP);"
+        )
         conn.commit()
     logger.info("Cargadas %d misiones oficiales de la Wiki en %s", len(wiki_quests), db_path)
     return len(wiki_quests)
@@ -620,9 +629,11 @@ def get_all_quests(trader_filter: Optional[str] = None, db_path: str = DB_PATH) 
     if os.path.abspath(db_path) == os.path.abspath(DB_PATH) and os.path.exists(WIKI_QUESTS_JSON_PATH):
         with get_db_connection(db_path) as conn:
             cur = conn.cursor()
+            cur.execute("SELECT value FROM metadata WHERE key = 'quests_dataset_version';")
+            qver_row = cur.fetchone()
             cur.execute("SELECT COUNT(*) FROM quests;")
             cnt = cur.fetchone()[0]
-        if cnt != 459:
+        if (qver_row[0] if qver_row else "") != "eft-quests-1.4.0.1" or cnt == 0:
             seed_wiki_quests(db_path)
 
     with get_db_connection(db_path) as conn:

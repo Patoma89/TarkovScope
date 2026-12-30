@@ -656,7 +656,7 @@ class TabCommandCenter(ctk.CTkFrame):
         if not items:
             ctk.CTkLabel(
                 self.kappa_list_frame,
-                text=t_ui("🏆 ¡Todos los ítems de Collector en tu alijo!", "🏆 All 44 Collector items secured!"),
+                text=t_ui("🏆 ¡Todos los ítems de Collector en tu alijo!", "🏆 All 49 Collector items secured!"),
                 font=ui_font(12, "bold"),
                 text_color=C_GREEN_LIGHT,
             ).grid(row=0, column=0, pady=24, padx=10)

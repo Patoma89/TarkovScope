@@ -10,6 +10,8 @@ import http.server
 import logging
 import mimetypes
 mimetypes.add_type("image/webp", ".webp")
+mimetypes.add_type("image/svg+xml", ".svg")
+mimetypes.add_type("font/woff2", ".woff2")
 import os
 import socketserver
 import sys
@@ -99,7 +101,8 @@ class _TTCAssetHandler(http.server.BaseHTTPRequestHandler):
             self.send_error(403, "Forbidden")
             return
 
-        self._send_file(target, cache_max_age=0)
+        cache_max_age = 86400 if rel.startswith("/fonts/") else 0
+        self._send_file(target, cache_max_age=cache_max_age)
 
 
 def _start_local_server(web_ui_dir: str) -> tuple[_QuietThreadedTCPServer, str]:
@@ -131,6 +134,44 @@ def _register_windows_appid() -> None:
             pass
 
 
+def _get_monitor_work_area(px: int = 0, py: int = 0) -> Optional[tuple[int, int, int, int]]:
+    """Retorna (left, top, width, height) del área útil del monitor actual sin tapar la barra de tareas."""
+    if not sys.platform.startswith("win"):
+        return None
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class MONITORINFO(ctypes.Structure):
+            _fields_ = [
+                ("cbSize", wintypes.DWORD),
+                ("rcMonitor", wintypes.RECT),
+                ("rcWork", wintypes.RECT),
+                ("dwFlags", wintypes.DWORD),
+            ]
+
+        user32 = ctypes.windll.user32
+        pt = wintypes.POINT(int(px), int(py))
+        hmon = user32.MonitorFromPoint(pt, 2)  # MONITOR_DEFAULTTONEAREST
+        if hmon:
+            mi = MONITORINFO()
+            mi.cbSize = ctypes.sizeof(MONITORINFO)
+            if user32.GetMonitorInfoW(hmon, ctypes.byref(mi)):
+                r = mi.rcWork
+                w, h = r.right - r.left, r.bottom - r.top
+                if w >= 640 and h >= 480:
+                    return (int(r.left), int(r.top), int(w), int(h))
+
+        rect = wintypes.RECT()
+        if user32.SystemParametersInfoW(0x0030, 0, ctypes.byref(rect), 0):  # SPI_GETWORKAREA
+            w, h = rect.right - rect.left, rect.bottom - rect.top
+            if w >= 640 and h >= 480:
+                return (int(rect.left), int(rect.top), int(w), int(h))
+    except Exception:
+        pass
+    return None
+
+
 def main() -> None:
     _register_windows_appid()
     init_db()
@@ -141,13 +182,108 @@ def main() -> None:
     httpd, url = _start_local_server(web_ui_dir)
 
     window_holder: list[Optional[webview.Window]] = [None]
+    is_maximized = [False]
+    restore_bounds = {"x": None, "y": None, "width": 1440, "height": 900}
+    saved_geometry = {
+        "width": 1440,
+        "height": 900,
+        "x": None,
+        "y": None,
+        "was_maximized": False,
+    }
 
     def _set_topmost(enabled: bool) -> None:
         win = window_holder[0]
         if win is not None:
             win.on_top = bool(enabled)
 
-    api = TTCWebAPI(on_toggle_topmost=_set_topmost)
+    def _apply_custom_maximize(win: webview.Window) -> None:
+        try:
+            cx = int(win.x or 0) + max(0, int(win.width or 1440)) // 2
+            cy = int(win.y or 0) + max(0, int(win.height or 900)) // 2
+        except Exception:
+            cx, cy = 0, 0
+        wa = _get_monitor_work_area(cx, cy)
+        if wa is not None:
+            wx, wy, ww, wh = wa
+            win.move(wx, wy)
+            win.resize(ww, wh)
+        else:
+            win.maximize()
+        is_maximized[0] = True
+
+    def _apply_custom_restore(win: webview.Window) -> None:
+        tw = max(1160, int(restore_bounds["width"] or 1440))
+        th = max(740, int(restore_bounds["height"] or 900))
+        win.resize(tw, th)
+        if restore_bounds["x"] is not None and restore_bounds["y"] is not None:
+            win.move(int(restore_bounds["x"]), int(restore_bounds["y"]))
+        is_maximized[0] = False
+
+    def _on_window_action(action: str, payload: dict) -> Optional[dict]:
+        win = window_holder[0]
+        if win is None:
+            return None
+        try:
+            if action == "minimize":
+                win.minimize()
+                return {"ok": True}
+            if action == "toggle_maximize":
+                if is_maximized[0]:
+                    _apply_custom_restore(win)
+                else:
+                    try:
+                        restore_bounds["x"] = int(win.x) if win.x is not None else None
+                        restore_bounds["y"] = int(win.y) if win.y is not None else None
+                        restore_bounds["width"] = max(1160, int(win.width or 1440))
+                        restore_bounds["height"] = max(740, int(win.height or 900))
+                    except Exception:
+                        pass
+                    _apply_custom_maximize(win)
+                return {"maximized": is_maximized[0]}
+            if action == "close":
+                win.destroy()
+                return {"ok": True}
+            if action == "set_compact_hud":
+                enabled = bool((payload or {}).get("enabled"))
+                if enabled:
+                    saved_geometry["was_maximized"] = bool(is_maximized[0])
+                    if not is_maximized[0]:
+                        try:
+                            saved_geometry["width"] = max(1160, int(win.width or 1440))
+                            saved_geometry["height"] = max(740, int(win.height or 900))
+                            saved_geometry["x"] = win.x
+                            saved_geometry["y"] = win.y
+                        except Exception:
+                            pass
+                    else:
+                        saved_geometry["width"] = restore_bounds["width"]
+                        saved_geometry["height"] = restore_bounds["height"]
+                        saved_geometry["x"] = restore_bounds["x"]
+                        saved_geometry["y"] = restore_bounds["y"]
+                        is_maximized[0] = False
+                    win.resize(430, 780)
+                else:
+                    target_w = max(1160, int(saved_geometry["width"] or 1440))
+                    target_h = max(740, int(saved_geometry["height"] or 900))
+                    restore_bounds["width"] = target_w
+                    restore_bounds["height"] = target_h
+                    restore_bounds["x"] = saved_geometry.get("x")
+                    restore_bounds["y"] = saved_geometry.get("y")
+                    if saved_geometry.get("was_maximized"):
+                        _apply_custom_maximize(win)
+                    else:
+                        _apply_custom_restore(win)
+                return {"ok": True, "maximized": is_maximized[0]}
+        except Exception as exc:
+            logger.warning("Error ejecutando acción de ventana '%s': %s", action, exc)
+        return None
+
+    api = TTCWebAPI(
+        on_toggle_topmost=_set_topmost,
+        on_window_action=_on_window_action,
+        frameless=True,
+    )
 
     window = webview.create_window(
         title=f"TTC — Tactical Tarkov Companion v{APP_VERSION}",
@@ -155,7 +291,11 @@ def main() -> None:
         js_api=api,
         width=1440,
         height=900,
-        min_size=(1160, 740),
+        min_size=(380, 560),
+        frameless=True,
+        easy_drag=False,
+        resizable=True,
+        shadow=True,
         background_color="#101210",
     )
     window_holder[0] = window

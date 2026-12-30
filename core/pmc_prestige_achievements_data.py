@@ -660,7 +660,7 @@ ACHIEVEMENTS_CATALOG: List[Dict[str, Any]] = [
         "condition_es": "Completar 'Collector' (Fence) y reclamar el Contenedor Seguro Kappa.",
         "condition_en": "Complete 'Collector' (Fence) and obtain the Kappa Secure Container.",
         "tip_es": "Reemplazó al logro retirado 'The Kappa Path / Chris's Heir' en el parche 1.1. Usa la pestaña Collector (Kappa) de TTC.",
-        "tip_en": "Replaced the retired 'The Kappa Path / Chris's Heir' achievement in Patch 1.1. Track all 44 items in TTC's Collector tab.",
+        "tip_en": "Replaced the retired 'The Kappa Path / Chris's Heir' achievement in Patch 1.1. Track all 49 items in TTC's Collector tab.",
         "reward": "Contenedor Kappa + Armband DEADSKUL",
     },
     {

@@ -832,24 +832,26 @@ window.TTCViews.renderTerminalView = async function (container) {
           <div class="ti-card">
             <div class="ti-eyebrow">${isEn ? "EXTRACTION CAPACITY" : "CAPACIDAD DE EXTRACCIÓN"}</div>
             <h2 class="ti-section-title">${isEn ? "Zubr Boat seat table" : "Tabla de asientos del Barco Zubr"}</h2>
-            <table class="ti-scaling-table">
-              <thead>
-                <tr>
-                  <th>${isEn ? "Entrants" : "Entrantes"}</th>
-                  <th>${isEn ? "Boat seats" : "Asientos Zubr"}</th>
-                  <th>${isEn ? "Notes" : "Notas"}</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${(data.zubr_table || []).map(row => `
+            <div style="overflow-x:auto">
+              <table class="ti-scaling-table">
+                <thead>
                   <tr>
-                    <td style="font-weight:700;color:var(--ti-text)">${escapeHtml(row.entrants)}</td>
-                    <td><span class="ti-badge gold">${escapeHtml(row.seats)}</span></td>
-                    <td style="font-size:12px;color:var(--ti-text-muted)">${escapeHtml(_exPick(row.notes_es, row.notes_en))}</td>
+                    <th>${isEn ? "Entrants" : "Entrantes"}</th>
+                    <th>${isEn ? "Boat seats" : "Asientos Zubr"}</th>
+                    <th>${isEn ? "Notes" : "Notas"}</th>
                   </tr>
-                `).join("")}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  ${(data.zubr_table || []).map(row => `
+                    <tr>
+                      <td style="font-weight:700;color:var(--ti-text)">${escapeHtml(row.entrants)}</td>
+                      <td><span class="ti-badge gold">${escapeHtml(row.seats)}</span></td>
+                      <td style="font-size:12px;color:var(--ti-text-muted)">${escapeHtml(_exPick(row.notes_es, row.notes_en))}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       `;
@@ -1229,6 +1231,243 @@ window.TTCViews.renderTerminalView = async function (container) {
     });
     container.querySelector("#term-next-stage")?.addEventListener("click", () => {
       if (activeStageIdx < stages.length - 1) { activeStageIdx += 1; render(); }
+    });
+  }
+
+  render();
+};
+
+/* ================= 3. END OF THE LINE (PATCH 1.4.0.0) ================= */
+window.TTCViews.renderEndOfTheLineView = async function (container) {
+  const data = await window.pywebview.api.get_end_of_the_line_data();
+  const checked = _lsGetSet("ttc_eotl_guiding_hand_checks", []);
+  let subTab = "overview"; // overview | questline | boss | extracts
+
+  function render() {
+    const isEn = _exIsEn();
+    const meta = data.meta || {};
+    const prereqs = data.prereqs || [];
+    const questline = data.questline || [];
+    const bunkerQuests = data.bunker_quests || [];
+    const tunnelSpawns = data.tunnel_map_spawns || [];
+    const extracts = data.extracts || [];
+    const warnings = data.warnings || [];
+    const boss = data.boss || null;
+
+    const totalObjs = questline.reduce((acc, q) => acc + (q.objectives || []).length, 0);
+    const doneObjs = questline.reduce((acc, q) => acc + (q.objectives || []).filter(o => checked.has(o.id)).length, 0);
+    const pct = totalObjs ? Math.round((doneObjs / totalObjs) * 100) : 0;
+
+    container.innerHTML = `
+      <section class="ti-page-hero">
+        <div class="ti-page-hero-left">
+          <div class="ti-hero-icon-sq">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 20h18"/><path d="M5 20V8l7-5 7 5v12"/><path d="M9 20v-7h6v7"/><circle cx="12" cy="10" r="1"/></svg>
+          </div>
+          <div style="min-width:0;flex:1">
+            <div class="ti-eyebrow">${escapeHtml(meta.eyebrow || "PATCH 1.4.0.0")}</div>
+            <h1 class="ti-page-title">${escapeHtml(meta.title || "End of the Line")}</h1>
+            <p class="ti-page-sub">${escapeHtml(isEn ? meta.subtitle_en : meta.subtitle_es)}</p>
+          </div>
+        </div>
+        <div class="ti-page-hero-right">
+          <div class="ti-kpi-box" style="min-width:170px">
+            <div class="ti-kpi-lbl">The Guiding Hand</div>
+            <div class="ti-kpi-num">${doneObjs} / ${totalObjs}</div>
+            <div class="ti-kpi-sub">${pct}% ${isEn ? "unlocked" : "completado"}</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ti-panel" style="margin-bottom:16px">
+        <div class="ti-seg-tabs">
+          <button class="ti-seg-btn ${subTab === "overview" ? "active" : ""}" data-eotl-tab="overview" type="button">${isEn ? "Overview & Access" : "Resumen & Acceso"}</button>
+          <button class="ti-seg-btn ${subTab === "questline" ? "active" : ""}" data-eotl-tab="questline" type="button">The Guiding Hand (${doneObjs}/${totalObjs})</button>
+          <button class="ti-seg-btn ${subTab === "boss" ? "active" : ""}" data-eotl-tab="boss" type="button">Boss: Povodyr</button>
+          <button class="ti-seg-btn ${subTab === "extracts" ? "active" : ""}" data-eotl-tab="extracts" type="button">${isEn ? "Extracts & Tunnel Map" : "Extracciones & Tunnel Map"}</button>
+        </div>
+      </div>
+
+      ${subTab === "overview" ? `
+        <div class="ti-grid-4" style="margin-bottom:16px">
+          ${(meta.hero_stats || []).map(st => `
+            <div class="ti-kpi-box">
+              <div class="ti-kpi-lbl">${escapeHtml(isEn ? st.label_en : st.label_es)}</div>
+              <div class="ti-kpi-num">${escapeHtml(isEn ? st.value_en : st.value_es)}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="ti-grid-2" style="margin-bottom:16px">
+          <div class="ti-panel">
+            <div class="ti-eyebrow" style="margin:0;color:var(--ti-gold)">${isEn ? "ACCESS REQUIREMENTS" : "REQUISITOS DE ACCESO"}</div>
+            ${prereqs.map(p => `
+              <div class="ti-subcard">
+                <strong style="color:var(--ti-gold);font-size:13.5px">${escapeHtml(isEn ? p.title_en : p.title_es)}</strong>
+                <div style="font-size:12.5px;color:var(--ti-text-soft);line-height:1.5">${escapeHtml(isEn ? p.desc_en : p.desc_es)}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="ti-panel">
+            <div class="ti-eyebrow" style="margin:0;color:var(--ti-red)">${isEn ? "TACTICAL WARNINGS" : "AVISOS TÁCTICOS"}</div>
+            ${warnings.map(w => `
+              <div class="ti-subcard" style="border-left:3px solid var(--ti-red)">
+                <strong style="color:var(--ti-text);font-size:13.5px">${escapeHtml(isEn ? w.title_en : w.title_es)}</strong>
+                <div style="font-size:12.5px;color:var(--ti-text-muted);line-height:1.5">${escapeHtml(isEn ? w.desc_en : w.desc_es)}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      ` : subTab === "questline" ? `
+        <div class="ti-panel" style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div style="font-size:13px;color:var(--ti-text-soft)">${isEn ? "Interactive Jaeger & Prapor quest chain checklist (saved locally)." : "Checklist interactiva de la cadena de Jaeger y Prapor (guardada en local)."}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="ti-btn-dark" id="eotl-open-quests" type="button">${isEn ? "Filter in Quests →" : "Filtrar en Quests →"}</button>
+            <button class="ti-btn-dark" id="eotl-reset-checks" type="button">${isEn ? "Reset progress" : "Reiniciar progreso"}</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px">
+          ${questline.map(q => {
+            const qDone = (q.objectives || []).filter(o => checked.has(o.id)).length;
+            const qTot = (q.objectives || []).length;
+            return `
+              <div class="ti-panel">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                  <div>
+                    <div class="ti-eyebrow" style="margin:0;color:var(--ti-gold)">PASO ${escapeHtml(q.step)} · ${escapeHtml(q.trader)} · ${escapeHtml(q.map)}</div>
+                    <h3 style="margin:2px 0 0;font-size:16.5px;color:var(--ti-text)">${escapeHtml(q.name)}</h3>
+                  </div>
+                  <span class="ti-badge ${qDone === qTot && qTot ? "green" : "gold"}">${qDone}/${qTot}</span>
+                </div>
+                <div style="font-size:12.8px;color:var(--ti-text-muted);line-height:1.5">${escapeHtml(isEn ? q.summary_en : q.summary_es)}</div>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  ${(q.objectives || []).map(o => {
+                    const isChk = checked.has(o.id);
+                    return `
+                      <button class="ti-check-item ${isChk ? "is-checked" : ""}" data-eotl-chk="${escapeHtml(o.id)}" type="button">
+                        <span class="ti-check-box">${isChk ? "✓" : ""}</span>
+                        <span style="font-size:13px;color:var(--ti-text-soft)">${escapeHtml(isEn ? o.en : o.es)}</span>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+        ${bunkerQuests.length ? `
+          <div class="ti-panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+              <div>
+                <div class="ti-eyebrow" style="margin:0;color:var(--ti-blue)">${isEn ? "POST-INVITATION BUNKER QUESTS" : "MISIONES DEL BÚNKER NODE-3 (POST-INVITATION)"}</div>
+                <h3 style="margin:2px 0 0;font-size:16px;color:var(--ti-text)">${isEn ? "Synced with Quest Tracker" : "Sincronizadas con el Quest Tracker"}</h3>
+              </div>
+              <span class="ti-badge green">${bunkerQuests.filter(q => q.is_completed).length}/${bunkerQuests.length}</span>
+            </div>
+            <div class="ti-grid-2">
+              ${bunkerQuests.map(q => `
+                <div class="ti-subcard ${q.is_completed ? "is-done" : ""}" style="gap:6px">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+                    <div>
+                      <div style="font-size:11px;color:var(--ti-gold);font-weight:700">${escapeHtml(q.trader)} · +${Number(q.exp || 0).toLocaleString("es-AR")} XP</div>
+                      <strong style="font-size:14.5px;color:var(--ti-text)">${escapeHtml(q.title)}</strong>
+                    </div>
+                    <button class="ti-check-btn ${q.is_completed ? "checked" : ""}" data-eotl-qid="${q.quest_id}" type="button" title="${q.is_completed ? "Completada" : "Marcar completada"}">${window.TI.check}</button>
+                  </div>
+                  <div style="font-size:12.5px;color:var(--ti-text-soft);line-height:1.45">${escapeHtml(isEn ? q.summary_en : q.summary_es)}</div>
+                  <div style="font-size:11.5px;color:var(--ti-green)">${escapeHtml(isEn ? q.reward_en : q.reward_es)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+      ` : subTab === "boss" && boss ? `
+        <div class="ti-grid-2" style="margin-bottom:16px">
+          <div class="ti-panel">
+            <div class="ti-eyebrow" style="margin:0;color:var(--ti-gold)">${escapeHtml(boss.name)} (${escapeHtml(boss.russian_name || "")})</div>
+            <div class="ti-grid-3" style="margin-top:6px">
+              <div class="ti-kpi-box"><div class="ti-kpi-lbl">Total HP</div><div class="ti-kpi-num">${boss.total_hp}</div></div>
+              <div class="ti-kpi-box"><div class="ti-kpi-lbl">Head HP</div><div class="ti-kpi-num red">${boss.hp_breakdown?.Head || 120}</div></div>
+              <div class="ti-kpi-box"><div class="ti-kpi-lbl">Spawn</div><div class="ti-kpi-num green">${escapeHtml(boss.pvp_chance || "100%")}</div></div>
+            </div>
+            <div style="font-size:12.5px;color:var(--ti-text-muted);margin-top:4px">
+              ${Object.entries(boss.hp_breakdown || {}).map(([k, v]) => `<span class="ti-badge" style="margin-right:4px">${escapeHtml(k)}: ${v}</span>`).join("")}
+            </div>
+            <div class="ti-subcard">
+              <strong style="color:var(--ti-blue);font-size:13px">${escapeHtml(boss.followers?.name || "Seguidores")}</strong>
+              <div style="font-size:12.5px;color:var(--ti-text-soft)">${escapeHtml(boss.followers?.gear || "")}</div>
+              <div style="font-size:12px;color:var(--ti-text-muted)">${escapeHtml(boss.followers?.behavior || "")}</div>
+            </div>
+          </div>
+          <div class="ti-panel">
+            <div class="ti-eyebrow" style="margin:0;color:var(--ti-green)">${isEn ? "TACTICS & LOOT" : "TÁCTICAS Y BOTÍN"}</div>
+            <ul style="margin:0 0 0 18px;font-size:12.8px;color:var(--ti-text-soft);line-height:1.6">
+              ${(boss.tactics || []).map(t => `<li>${escapeHtml(t)}</li>`).join("")}
+            </ul>
+            <div class="ti-subcard">
+              <div class="ti-eyebrow" style="margin:0;color:var(--ti-gold)">ARMAS & LOOT DESTACADO</div>
+              <div style="font-size:12.5px;color:var(--ti-text-soft);line-height:1.55">
+                ${[...(boss.weapons || []), ...(boss.notable_loot || [])].map(x => `• ${escapeHtml(x)}`).join("<br/>")}
+              </div>
+            </div>
+          </div>
+        </div>
+      ` : `
+        <div class="ti-grid-3" style="margin-bottom:16px">
+          ${extracts.map(ex => `
+            <div class="ti-panel">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                <strong style="color:var(--ti-gold);font-size:15.5px">${escapeHtml(ex.name)}</strong>
+                <span class="ti-badge blue">${escapeHtml(ex.type)}</span>
+              </div>
+              <div style="font-size:13px;color:var(--ti-text-soft);line-height:1.55">${escapeHtml(isEn ? ex.req_en : ex.req_es)}</div>
+            </div>
+          `).join("")}
+        </div>
+        ${tunnelSpawns.length ? `
+          <div class="ti-panel">
+            <div class="ti-eyebrow" style="margin:0;color:var(--ti-gold)">${isEn ? "TUNNEL MAP SPAWNS (DIRECT QUEUE & 3× FOR STRATEGIC RESERVE)" : "SPAWNS DE TUNNEL MAP (COLA DIRECTA Y 3× PARA STRATEGIC RESERVE)"}</div>
+            <div style="font-size:12.5px;color:var(--ti-text-muted);margin:4px 0 8px">${isEn ? "2 Woods transits (Bunker + Mountain near Sniper Rock) unlock after 'In Beast's Skin'. Direct queue consumes 1 Tunnel map per squad member." : "Existen 2 tránsitos en Woods (Búnker + Montaña en Sniper Rock) tras 'In Beast's Skin'. La cola directa consume 1 Tunnel map por jugador."}</div>
+            <div class="ti-grid-2">
+              ${tunnelSpawns.map(sp => `
+                <div class="ti-subcard">
+                  <strong style="color:var(--ti-text);font-size:13.5px">${escapeHtml(isEn ? sp.loc_en : sp.loc_es)}</strong>
+                  <div style="font-size:12.5px;color:var(--ti-text-soft)">${escapeHtml(isEn ? sp.detail_en : sp.detail_es)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+      `}
+    `;
+
+    container.querySelectorAll("[data-eotl-tab]").forEach(btn => btn.addEventListener("click", () => {
+      subTab = btn.dataset.eotlTab;
+      render();
+    }));
+    container.querySelectorAll("[data-eotl-chk]").forEach(btn => btn.addEventListener("click", () => {
+      const id = btn.dataset.eotlChk;
+      if (checked.has(id)) checked.delete(id);
+      else checked.add(id);
+      _lsSaveSet("ttc_eotl_guiding_hand_checks", checked);
+      render();
+    }));
+    container.querySelector("#eotl-open-quests")?.addEventListener("click", () => window.switchTab?.("quests"));
+    container.querySelectorAll("[data-eotl-qid]").forEach(btn => btn.addEventListener("click", async () => {
+      const qid = Number(btn.dataset.eotlQid);
+      const res = await window.pywebview.api.toggle_quest_synced(qid);
+      if (res?.ok) {
+        const hit = (data.bunker_quests || []).find(x => x.quest_id === qid);
+        if (hit) hit.is_completed = res.is_completed;
+        if (res.command_center) window.renderCommandCenter?.(res.command_center);
+        showToast(res.is_completed ? "✓ Misión completada" : "↩ Misión desmarcada");
+        render();
+      }
+    }));
+    container.querySelector("#eotl-reset-checks")?.addEventListener("click", () => {
+      checked.clear();
+      _lsSaveSet("ttc_eotl_guiding_hand_checks", checked);
+      render();
+      showToast(isEn ? "✓ Checklist reset" : "✓ Checklist reiniciada");
     });
   }
 

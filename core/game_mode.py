@@ -32,8 +32,8 @@ GAME_MODE_META: Dict[str, Dict[str, str]] = {
     },
     "seasonal": {
         "title": "Seasonal",
-        "subtitle_es": "Kord Breach",
-        "subtitle_en": "Kord Breach",
+        "subtitle_es": "Season 2 · UNTAR Control",
+        "subtitle_en": "Season 2 · UNTAR Control",
         "short": "Seasonal",
     },
 }

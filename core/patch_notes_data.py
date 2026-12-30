@@ -6,6 +6,67 @@ from typing import Any, Dict, List
 
 PATCH_NOTES: List[Dict[str, Any]] = [
     {
+        "version": "3.2.0",
+        "tag": "EFT Patch 1.4.0.1 — UNTAR Control",
+        "title_es": "Actualización Escape from Tarkov 1.4.0.1: 486 Quests, End of the Line, Season 2 UNTAR Control y Povodyr",
+        "title_en": "Escape from Tarkov 1.4.0.1 Update: 486 Quests, End of the Line, Season 2 UNTAR Control & Povodyr",
+        "items": [
+            {
+                "kind": "NEW",
+                "es": "Catálogo de misiones ampliado de 459 a 486 quests con las 27 misiones nuevas de Patch 1.4.0.0/1.4.0.1 (cadena completa 'The Guiding Hand' de 8 quests incl. 'Price of Scientific Discovery' → S I C C pouch, 4 quests del búnker NODE-3, 'No One Walks Away from This Business' y las 14 quests de Season 2: UNTAR Control + Winter Drops 2027).",
+                "en": "Quest catalog expanded from 459 to 486 quests with all 27 new Patch 1.4.0.0/1.4.0.1 tasks (full 8-quest 'The Guiding Hand' chain incl. 'Price of Scientific Discovery' → S I C C pouch, 4 NODE-3 bunker quests, 'No One Walks Away from This Business', and 14 Season 2: UNTAR Control + Winter Drops 2027 tasks).",
+            },
+            {
+                "kind": "NEW",
+                "es": "Nuevo mapa subterráneo End of the Line (NODE-3 bajo Peak Likhapallo, 40 min, Sin Seguro, 2 tránsitos desde Woods) con plano esquemático offline, spawns de Tunnel map, extracciones actualizadas y Hotfix 1.4.0.1 (reglas de hostilidad UNTAR y mayor botín en el búnker).",
+                "en": "New underground bunker map End of the Line (NODE-3 beneath Peak Likhapallo, 40 min, No Insurance, 2 Woods transits) with offline schematic map, Tunnel map spawns, updated extracts, and Hotfix 1.4.0.1 (UNTAR hostility rules & boosted bunker loot).",
+            },
+            {
+                "kind": "NEW",
+                "es": "Nuevo Boss Povodyr (990 HP, 120 cabeza, 5×3 bolsillos, Benelli M3, 100% spawn, seguidores reales 665 HP + 5 fantasma), nueva facción IA UNTAR Peacekeepers, 3 nuevas armas (GIAT FAMAS G2, HK G3 SEF, HK 417A2) y munición 5.7x28mm SS201 FMJ + rebalanceo SB193.",
+                "en": "New Boss Povodyr (990 HP, 120 head, 5×3 pockets, Benelli M3, 100% spawn, 665 HP real + 5 phantom followers), new UNTAR Peacekeepers AI faction, 3 new weapons (GIAT FAMAS G2, HK G3 SEF, HK 417A2), and 5.7x28mm SS201 FMJ round + SB193 rebalance.",
+            },
+            {
+                "kind": "NEW",
+                "es": "Battle Pass Tracker nativo en galería visual de 5 columnas con las 103/103 cartas oficiales de BSG descargadas offline (Season 2: UNTAR Control + Season 1: Kord Breach), botones Track / Ignorar / Completar ✓, documentos requeridos editables (+) por tarjeta, cupos diarios por modo y recomendador de mapas.",
+                "en": "Native 5-column visual Battle Pass Tracker with all 103/103 official offline BSG reward cards (Season 2: UNTAR Control + Season 1: Kord Breach), Track / Ignore / Complete ✓ actions, editable per-card required documents (+), per-mode daily caps, and best-map recommender.",
+            },
+            {
+                "kind": "IMPROVED",
+                "es": "Road to Kappa (Collector) actualizado a los 49 ítems vigentes del parche 1.4.0 (5 nuevos posters de streamers con renders oficiales), 148/154 emblemas hexagonales oficiales de logros y sidebar consolidado en 10 hubs limpios con barra superior dinámica y menú de Patch Notes en el footer.",
+                "en": "Road to Kappa (Collector) updated to all 49 active Patch 1.4.0 items (5 new streamer posters with official renders), 148/154 official hexagonal achievement emblems, and sidebar consolidated into 10 clean hubs with dynamic top hub bar and footer Patch Notes button.",
+            },
+            {
+                "kind": "IMPROVED",
+                "es": "Selector desplegable de Skins directo en el header con íconos y muestras de color en vivo, curado a 6 temas bien diferenciados (🌙 TTC Dark, ☀️ TTC Light, 🧪 Labs NVG, 🔥 Kord Breach, 🛡️ UNTAR Control y 🎃 Halloween), corrección del checklist del Raid HUD, reordenamiento UX de Lightkeeper y fixes globales de overflow/responsividad.",
+                "en": "Header Skin Switcher popover with icons and live color swatches, curated down to 6 distinct themes (🌙 TTC Dark, ☀️ TTC Light, 🧪 Labs NVG, 🔥 Kord Breach, 🛡️ UNTAR Control, and 🎃 Halloween), Raid HUD checklist fix, Lightkeeper UX reorder, and global overflow/responsive layout fixes.",
+            },
+        ],
+    },
+    {
+        "version": "3.1.0",
+        "tag": "Next-Gen Frameless UI",
+        "title_es": "Ventana Frameless, Fuentes Offline, Command Palette Pro, Gráfico Balístico y Modo In-Raid HUD",
+        "title_en": "Frameless Window, Offline Fonts, Command Palette Pro, Ballistics Chart & In-Raid HUD Mode",
+        "items": [
+            {
+                "kind": "NEW",
+                "es": "Shell Frameless estilo Discord/VS Code con barra superior integrada (minimizar, maximizar/restaurar, cerrar y arrastre nativo), tipografía táctica 100% offline (Barlow Condensed, Inter y JetBrains Mono) y Design System 2.0 con elevación y micro-transiciones.",
+                "en": "Discord/VS Code-style frameless shell with integrated titlebar (minimize, maximize/restore, close and native drag), 100% offline tactical typography (Barlow Condensed, Inter and JetBrains Mono), and Design System 2.0 with elevation and micro-transitions.",
+            },
+            {
+                "kind": "NEW",
+                "es": "Sidebar colapsable a rail de 64 px (Ctrl+B), Command Palette Pro (Ctrl+K) con navegación completa por teclado, recientes y acciones rápidas (>), y Slide-Over Drawer lateral para inspección rápida de Armas, Quests y piezas del Weapon Builder.",
+                "en": "Collapsible 64 px icon rail sidebar (Ctrl+B), Command Palette Pro (Ctrl+K) with full keyboard navigation, recents and quick actions (>), and a Slide-Over Drawer for quick inspection of Weapons, Quests and Weapon Builder parts.",
+            },
+            {
+                "kind": "NEW",
+                "es": "Gráfico interactivo de dispersión Balística (Daño vs. Penetración con bandas Clase 1–6), preview hover-delta en tiempo real en el Weapon Builder, zoom anclado al cursor en Mapas/Lightbox y nuevo Modo In-Raid HUD compacto (430×780, Ctrl+Shift+R) para segundo monitor.",
+                "en": "Interactive Ballistics Scatter Plot (Damage vs. Penetration with Class 1–6 bands), live hover-delta preview in the Weapon Builder, cursor-anchored pan/zoom in Maps/Lightbox, and compact In-Raid HUD Mode (430×780, Ctrl+Shift+R) for second monitors.",
+            },
+        ],
+    },
+    {
         "version": "3.0.2",
         "tag": "Weapon Builder Overhaul",
         "title_es": "Weapon Builder Pro: Compatibilidad Estricta, 100% Íconos, Auto-Optimizador Realista y UI 16× Más Rápida",

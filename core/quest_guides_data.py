@@ -290,6 +290,172 @@ CURATED_QUEST_GUIDES: Dict[str, Dict[str, Any]] = {
             "⚠️ La playa no tiene cobertura sólida. Se recomienda hacer esta misión de noche o con granadas de humo para no ser blanco fácil de francotiradores desde las colinas de la gasolinera.",
             "⚠️ Sanitar y sus guardias pueden spawnear en el Pier justo al este del bote de pesca."
         ]
+    },
+    # End of the Line (Patch 1.4.0.1)
+    "The Guiding Hand - Invitation": {
+        "map_key": "endoftheline",
+        "objective_poi": "Train Station Control Room & Bloques Residenciales (NODE-3)",
+        "map_pin": (0.50, 0.45),
+        "keys_required": [
+            {
+                "name": "Tunnel map",
+                "location": "Sobre Povodyr o en Train Station Control Room / zona ferroviaria de End of the Line.",
+                "barter": "Opcional en esta misión; obligatorio para entrar directo tras completarla (1 por jugador en grupo)."
+            }
+        ],
+        "phases": [
+            {
+                "phase": "FASE 1: Tránsito desde Woods",
+                "badge": "ACCESO",
+                "desc": "Usá uno de los dos tránsitos desbloqueados en Woods (búnker o montaña cerca de Sniper Rock). Solo 1 miembro del lobby necesita haber completado 'In Beast's Skin'."
+            },
+            {
+                "phase": "FASE 2: Rastrear a Boris",
+                "badge": "INTEL",
+                "desc": "Seguí las marcas y símbolos en el búnker NODE-3 hasta encontrar el cuerpo de Boris y recuperar su último mensaje."
+            },
+            {
+                "phase": "FASE 3: Reporte Rostekhnadzor y Datos TerraGroup",
+                "badge": "OBJETIVO",
+                "desc": "Localizá el reporte Rostekhnadzor sobre la instalación bajo la montaña y los datos internos de TerraGroup en la Sala de Control. Opcionalmente recogé un Tunnel map."
+            },
+            {
+                "phase": "FASE 4: Extracción",
+                "badge": "EXTRACCIÓN",
+                "desc": "Podés drenar el agua en Train Station Control Room y salir por Flooded Basement (sin mochila), usar Povodyr's Path (con Povodyr's map) o regresar vía Transit to Woods."
+            }
+        ],
+        "danger_notes": [
+            "⚠️ Sin seguro (No Insurance): todo el equipo perdido en End of the Line no regresa.",
+            "⚠️ Povodyr tiene 100% spawn, 120 HP en cabeza y hasta 5 seguidores fantasma que desaparecen al primer disparo."
+        ]
+    },
+    "The Guiding Hand - Price of Scientific Discovery": {
+        "map_key": "endoftheline",
+        "objective_poi": "TerraGroup Lab (Lobby, Checkpoint & Operating Room)",
+        "map_pin": (0.62, 0.50),
+        "keys_required": [],
+        "phases": [
+            {
+                "phase": "FASE 1: Seguidores de Povodyr",
+                "badge": "COMBATE",
+                "desc": "Eliminá 5 seguidores reales de Povodyr. Los fantasmas no cuentan y se desvanecen de un tiro para delatar tu posición."
+            },
+            {
+                "phase": "FASE 2: Inspeccionar el Laboratorio",
+                "badge": "OBJETIVO",
+                "desc": "Registrá el Lobby del laboratorio, el Checkpoint de seguridad y la sala de operaciones (Operating Room) dentro de End of the Line."
+            },
+            {
+                "phase": "FASE 3: Recuperar la Pista",
+                "badge": "INTEL",
+                "desc": "Recogé la pista sobre la ubicación de los documentos y sobreviví para entregársela a Prapor."
+            },
+            {
+                "phase": "FASE 4: Recompensa S I C C",
+                "badge": "RECOMPENSA",
+                "desc": "+65,000 EXP, 400,000 Roubles y 1× S I C C organizational pouch."
+            }
+        ],
+        "danger_notes": [
+            "⚠️ Sin seguro (No Insurance) y máximo 4 PMCs por escuadra desde Patch 1.4.0.0.",
+            "⚠️ Llevá munición de alta penetración contra placas Clase 5."
+        ]
+    },
+    "Junction Station": {
+        "map_key": "endoftheline",
+        "objective_poi": "Estación Ferroviaria NODE-3 (Train Station)",
+        "map_pin": (0.34, 0.52),
+        "keys_required": [],
+        "phases": [
+            {
+                "phase": "FASE 1: Infiltración en NODE-3",
+                "badge": "INFILTRACIÓN",
+                "desc": "Ingresá por tránsito desde Woods o cola directa con Tunnel map."
+            },
+            {
+                "phase": "FASE 2: Facturas Logísticas",
+                "badge": "OBJETIVO",
+                "desc": "Encontrá en raid las facturas del hub logístico NODE-3 (NODE-3 logistics hub invoices) en el sector ferroviario."
+            },
+            {
+                "phase": "FASE 3: Extracción y Entrega",
+                "badge": "EXTRACCIÓN",
+                "desc": "Extraé con estado Found in Raid y entregá las facturas a Ragman (+28,000 EXP, 275,000 ₽, Gruppa 99 T30)."
+            }
+        ],
+        "danger_notes": [
+            "⚠️ Sin seguro (No Insurance): asegurá tus rutas de salida antes de entrar."
+        ]
+    },
+    "Risk Management": {
+        "map_key": "endoftheline",
+        "objective_poi": "Sala de Servidores NODE-3",
+        "map_pin": (0.48, 0.28),
+        "keys_required": [],
+        "phases": [
+            {
+                "phase": "FASE 1: Localizar Servidores",
+                "badge": "OBJETIVO",
+                "desc": "Buscá 2 unidades de servidor NODE-3 facility server Found in Raid en las zonas técnicas/servidores del búnker."
+            },
+            {
+                "phase": "FASE 2: Extracción Segura",
+                "badge": "EXTRACCIÓN",
+                "desc": "Recordá que Flooded Basement exige ir sin mochila, por lo que si llevás servidores grandes planificá usar Povodyr's Path o Transit to Woods."
+            }
+        ],
+        "danger_notes": [
+            "⚠️ La extracción Flooded Basement no permite llevar mochila equipada."
+        ]
+    },
+    "Strategic Reserve - Reconnaissance": {
+        "map_key": "endoftheline",
+        "objective_poi": "Train Station Control Room & Zona de Pallets / Povodyr",
+        "map_pin": (0.36, 0.64),
+        "keys_required": [
+            {
+                "name": "Tunnel map (×3 FiR)",
+                "location": "Sobre Povodyr, en Train Station Control Room (silla / escritorio volcado / bajo partición), pila de pallets, tráiler dañado o caja junto al camión azul.",
+                "barter": "No se puede asegurar el equipo si morís en End of the Line."
+            }
+        ],
+        "phases": [
+            {
+                "phase": "FASE 1: Buscar los 3 Tunnel Maps",
+                "badge": "LOOT",
+                "desc": "Revisá Train Station Control Room (silla, escritorio volcado, bajo partición), pallets centrales, tráiler dañado y camión azul. Povodyr también puede llevarlo."
+            },
+            {
+                "phase": "FASE 2: Extraer Found in Raid",
+                "badge": "EXTRACCIÓN",
+                "desc": "Extraé con 3 Tunnel map Found in Raid para entregárselos a Prapor (+28,000 EXP, 275,000 ₽, VSK-94)."
+            }
+        ],
+        "danger_notes": [
+            "⚠️ Cada Tunnel map es consumido al entrar en cola directa; no uses para entrar los que necesites entregar FiR."
+        ]
+    },
+    "Suspicious Med History": {
+        "map_key": "endoftheline",
+        "objective_poi": "Ala Médica / Laboratorio NODE-3",
+        "map_pin": (0.68, 0.44),
+        "keys_required": [],
+        "phases": [
+            {
+                "phase": "FASE 1: Expedientes Médicos",
+                "badge": "OBJETIVO",
+                "desc": "Encontrá en raid 6 expedientes NODE-3 patient medical records en el ala médica y zonas de laboratorio de End of the Line."
+            },
+            {
+                "phase": "FASE 2: Entrega a Therapist",
+                "badge": "EXTRACCIÓN",
+                "desc": "Extraé con estado FiR y entregalos a Therapist (+28,000 EXP, 275,000 ₽, LBT-2670 Slim Field Med Pack)."
+            }
+        ],
+        "danger_notes": [
+            "⚠️ Sin seguro (No Insurance) y presencia garantizada de Povodyr y seguidores."
+        ]
     }
 }
 
@@ -322,7 +488,7 @@ def get_quest_tactical_guide(quest: Dict[str, Any]) -> Dict[str, Any]:
     Retorna la ficha táctica integral de la misión para el Dossier Offline (estilo Wiki).
     Si existe guía curada, la provee completa con coordenadas exactas;
     en caso contrario, sintetiza de manera inteligente el protocolo táctico en español
-    para garantizar 100% de cobertura en las 459 misiones del juego.
+    para garantizar 100% de cobertura en las 486 misiones del juego.
     """
     title = quest.get("title", "")
     primary_map = quest.get("primary_map", "Cualquier Mapa")

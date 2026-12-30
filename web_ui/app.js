@@ -25,26 +25,39 @@ window.TI = {
   },
 };
 
+const LEGACY_SKIN_MAP = {
+  terragroup_clean: "tarkov_index_light",
+  tarkov_classic: "tarkov_index_dark",
+  tactical_slate: "tarkov_index_dark",
+  modern_obsidian: "tarkov_index_dark",
+};
+
 const SKINS_PALETTE = {
-  tarkov_index_dark:  { mode: "dark",  gold: "#d7b981", bright: "#e8cf9d", hover: "#242c21", bg: "#101210", shell: "#161916", card: "#191e19", inset: "#121612", border: "#252d25", borderStrong: "#394237", text: "#f2f4f0", soft: "#d6dbd3", muted: "#a6aea3", green: "#91ad7b", blue: "#a9c8df", red: "#d96b6b" },
-  tarkov_index_light: { mode: "light", gold: "#8c6d2c", bright: "#75581d", hover: "#e4eadf", bg: "#f3f5f1", shell: "#eaede7", card: "#ffffff", inset: "#f7f8f5", border: "#d8ddd3", borderStrong: "#c3cbbd", text: "#171a16", soft: "#2c312b", muted: "#586056", green: "#3f6f36", blue: "#2f658c", red: "#b83d3d" },
-  tarkov_classic:     { mode: "dark",  gold: "#c8b07e", bright: "#e2ca96", hover: "#2b2f24", bg: "#161813", shell: "#1c1f18", card: "#23271e", inset: "#131510", border: "#32372b", borderStrong: "#454c3c", text: "#f1f3ec", soft: "#d4d8cc", muted: "#9ea494", green: "#8cb06e", blue: "#8db7d2", red: "#d96b6b" },
-  labs_nvg:           { mode: "dark",  gold: "#4ade80", bright: "#86efac", hover: "#112a1d", bg: "#07100c", shell: "#0a1711", card: "#0e2017", inset: "#060d09", border: "#153625", borderStrong: "#1f5238", text: "#e6faee", soft: "#b9ebd0", muted: "#76b896", green: "#4ade80", blue: "#38bdf8", red: "#f87171" },
-  tactical_slate:     { mode: "dark",  gold: "#d4b886", bright: "#ead2a4", hover: "#26303d", bg: "#0f141b", shell: "#141b24", card: "#1a222d", inset: "#0c1016", border: "#25303f", borderStrong: "#36465c", text: "#f1f5f9", soft: "#cbd5e1", muted: "#94a3b8", green: "#6ee7b7", blue: "#7dd3fc", red: "#f87171" },
-  modern_obsidian:    { mode: "dark",  gold: "#f5b041", bright: "#f8c471", hover: "#26232b", bg: "#0d0d10", shell: "#121216", card: "#18181e", inset: "#0a0a0c", border: "#262630", borderStrong: "#383846", text: "#f4f4f6", soft: "#d4d4dc", muted: "#9696a4", green: "#4ade80", blue: "#60a5fa", red: "#f87171" },
-  terragroup_clean:   { mode: "light", gold: "#0284c7", bright: "#0369a1", hover: "#dff0f8", bg: "#f1f5f9", shell: "#e2e8f0", card: "#ffffff", inset: "#f8fafc", border: "#cbd5e1", borderStrong: "#94a3b8", text: "#0f172a", soft: "#1e293b", muted: "#475569", green: "#16a34a", blue: "#0284c7", red: "#dc2626" },
-  halloween_cultist:  { mode: "dark",  gold: "#ff8a2b", bright: "#ffaa61", hover: "#2c1b29", bg: "#120c14", shell: "#19111d", card: "#221728", inset: "#0d080f", border: "#35223d", borderStrong: "#4f325c", text: "#faf4f8", soft: "#e2d4e4", muted: "#ab92b0", green: "#84cc16", blue: "#c084fc", red: "#fb7185" },
+  tarkov_index_dark:  { mode: "dark",  icon: "🌙", name: "TTC Dark",      gold: "#d7b981", bright: "#e8cf9d", hover: "#242c21", bg: "#101210", shell: "#161916", card: "#191e19", inset: "#121612", border: "#252d25", borderStrong: "#394237", text: "#f2f4f0", soft: "#d6dbd3", muted: "#a6aea3", green: "#91ad7b", blue: "#a9c8df", red: "#d96b6b" },
+  tarkov_index_light: { mode: "light", icon: "☀️", name: "TTC Light",     gold: "#8c6d2c", bright: "#75581d", hover: "#e4eadf", bg: "#f3f5f1", shell: "#eaede7", card: "#ffffff", inset: "#f7f8f5", border: "#d8ddd3", borderStrong: "#c3cbbd", text: "#171a16", soft: "#2c312b", muted: "#586056", green: "#3f6f36", blue: "#2f658c", red: "#b83d3d" },
+  labs_nvg:           { mode: "dark",  icon: "🧪", name: "Labs NVG",      gold: "#4ade80", bright: "#86efac", hover: "#162430", bg: "#070b0e", shell: "#090f14", card: "#0e171f", inset: "#05090c", border: "#152432", borderStrong: "#243c52", text: "#f0fdf4", soft: "#d1f7e3", muted: "#b8d8e8", green: "#22c55e", blue: "#38bdf8", red: "#fb7185" },
+  kord_breach:        { mode: "dark",  icon: "🔥", name: "Kord Breach",   gold: "#e68c3a", bright: "#f2b65a", hover: "#2e261f", bg: "#121110", shell: "#191614", card: "#1f1b18", inset: "#161412", border: "#2c2621", borderStrong: "#43382f", text: "#f5f1eb", soft: "#dfd7cc", muted: "#b5aa9c", green: "#6cb378", blue: "#7fa8c4", red: "#df5a4f" },
+  untar_peacekeeper:  { mode: "dark",  icon: "🛡️", name: "UNTAR Control", gold: "#4da6e8", bright: "#74bef5", hover: "#1e324b", bg: "#0b121b", shell: "#101a28", card: "#142132", inset: "#0e1622", border: "#1f3047", borderStrong: "#2f4a6d", text: "#eff6fc", soft: "#d0e2f2", muted: "#97b4cf", green: "#57c496", blue: "#8ed0ff", red: "#e86b6b" },
+  halloween_cultist:  { mode: "dark",  icon: "🎃", name: "Halloween",     gold: "#ff8a2b", bright: "#ffaa61", hover: "#231933", bg: "#0b0710", shell: "#100b17", card: "#171122", inset: "#09060e", border: "#241b35", borderStrong: "#372a4d", text: "#fff7ed", soft: "#fde7d4", muted: "#d8c3b8", green: "#22c55e", blue: "#a78bfa", red: "#f43f5e" },
 };
 
 const I18N_UI = {
   es: {
     brand_sub: "TACTICAL TARKOV COMPANION",
-    nav_kb: "BASE DE CONOCIMIENTO",
+    nav_kb: "INICIO",
     tab_cc: "Overview",
     nav_prog: "PROGRESIÓN",
     tab_quests: "Quests",
+    tab_quests_hub: "Quests & Traders",
+    tab_expeditions_hub: "Historia & Expediciones",
+    tab_seasons_hub: "Seasons & Battle Pass",
+    tab_pmc_hub: "PMC",
+    tab_ballistics_hub: "Balística",
+    tab_economy_hub: "Ítems & Refugio",
     tab_raid_planner: "Quest Planner",
-    tab_kord_breach: "Kord Breach",
+    tab_kord_breach: "Kord Breach (Docs)",
+    tab_s2_untar: "Season 2: UNTAR",
+    tab_eotl: "End of the Line",
     tab_lightkeeper: "Lightkeeper",
     tab_icebreaker: "Icebreaker",
     tab_terminal: "Terminal",
@@ -81,9 +94,9 @@ const I18N_UI = {
     mode_pve_sub: "PvE Permanente",
     ref_library: "BASE DE DATOS TÁCTICA OFFLINE",
     cc_hero_html: `TACTICAL TARKOV<br><span>COMPANION.</span>`,
-    cc_hero_sub: "Quests con pines exactos en mapa, Quest Planner, mapa interactivo Kord Breach, Lightkeeper, Skills 0–51, armas, munición y refugio en tu PC.",
+    cc_hero_sub: "Quests con pines exactos en mapa, Quest Planner, Season 2 UNTAR Control (1.4.0.0), End of the Line, Lightkeeper, Skills 0–51, armas, munición y refugio en tu PC.",
     btn_plan_raid: "Abrir Quest Planner →",
-    btn_open_kord: "Abrir Kord Breach →",
+    btn_open_kord: "Abrir Season 2: UNTAR →",
     btn_explore_db: "Explorar la base de datos ↓",
     browse_db: "Explorar la base de datos",
     browse_db_sub: "Todo lo que necesitás, organizado en un solo lugar.",
@@ -99,11 +112,15 @@ const I18N_UI = {
     pn_modal_sub: "Historial de actualizaciones de Tactical Tarkov Companion",
     upd_modal_title: "Actualizador GitHub — TTC",
     card_quests_t: "Quests",
-    card_quests_d: "Objetivos con pines marcados en mapa, recompensas y guías de los 11 traders.",
+    card_quests_d: "486 misiones (incl. End of the Line y Season 2) con pines en mapa y guías de los 11 traders.",
     card_planner_t: "Quest Planner",
     card_planner_d: "Secuencia óptima de raids según tus metas y ruta mínima desde el spawn.",
-    card_kord_t: "Kord Breach",
+    card_s2_t: "Season 2: UNTAR",
+    card_s2_d: "Modificadores globales UNTAR Control (1.4.0.0), GPS Navigator y Battle Pass.",
+    card_kord_t: "Kord Breach (Docs)",
     card_kord_d: "Mapa interactivo de documentos Season 1 (kordmap.wiki) y guía offline.",
+    card_eotl_t: "End of the Line",
+    card_eotl_d: "Búnker bajo Peak Likhapallo (1.4.0.0), cadena The Guiding Hand y boss Povodyr.",
     card_lk_t: "Lightkeeper",
     card_lk_d: "Guía completa de acceso a la isla (To the Light 01–09), DSP y recompensas.",
     card_icebreaker_t: "Icebreaker",
@@ -113,7 +130,7 @@ const I18N_UI = {
     card_story_t: "Main Story",
     card_story_d: "Los 10 capítulos de la campaña principal, investigaciones, finales y galerías.",
     card_kappa_t: "Road to Kappa",
-    card_kappa_d: "Misiones obligatorias de Collector y los 44 ítems Found in Raid del alijo Kappa.",
+    card_kappa_d: "Misiones obligatorias de Collector y los 49 ítems Found in Raid del alijo Kappa.",
     card_skills_t: "Skills & Mastery",
     card_skills_d: "Simulador interactivo 0–51, efectos por nivel, Perks Élite y Prestige 1–6.",
     card_ach_t: "Achievements",
@@ -123,11 +140,11 @@ const I18N_UI = {
     card_cont_t: "Secure Containers",
     card_cont_d: "Contenedores seguros, rigs, mochilas y comparativa SICC vs Docs.",
     card_weapons_t: "Weapons",
-    card_weapons_d: "Las 118 armas con calibre, cadencia RPM, ergonomía y builds meta.",
+    card_weapons_d: "Las 121 armas con calibre, cadencia RPM, ergonomía y builds meta (incl. 1.4.0).",
     card_builder_t: "Weapon Builder",
     card_builder_d: "Workbench interactivo de accesorios por ranura con stats y miniaturas reales.",
     card_ammo_t: "Ammunition",
-    card_ammo_d: "Compará daño, penetración, daño de armadura y velocidad de 203 proyectiles.",
+    card_ammo_d: "Compará daño, penetración, daño de armadura y velocidad de 204 proyectiles.",
     card_armour_t: "Armour",
     card_armour_d: "261 chalecos, placas balísticas Clases 1–6, cascos, visores y auriculares.",
     card_duel_t: "Ammo vs Armour",
@@ -135,7 +152,7 @@ const I18N_UI = {
     card_maps_t: "Maps",
     card_maps_d: "Ubicaciones, extracciones PMC/Scav, zonas de bosses y marcadores propios.",
     card_bosses_t: "Bosses & Enemies",
-    card_bosses_d: "Bosses con tasas PvP/PvE, escoltas, vida total y las 6 facciones enemigas.",
+    card_bosses_d: "14 bosses con tasas PvP/PvE, escoltas, Povodyr y las 7 facciones enemigas.",
     card_traders_t: "Traders",
     card_traders_d: "Comerciantes, inventario por nivel LL1–LL4, requisitos y desbloqueos.",
     card_hideout_t: "Hideout",
@@ -147,12 +164,20 @@ const I18N_UI = {
   },
   en: {
     brand_sub: "TACTICAL TARKOV COMPANION",
-    nav_kb: "KNOWLEDGE BASE",
+    nav_kb: "HOME",
     tab_cc: "Overview",
     nav_prog: "PROGRESSION",
     tab_quests: "Quests",
+    tab_quests_hub: "Quests & Traders",
+    tab_expeditions_hub: "Story & Expeditions",
+    tab_seasons_hub: "Seasons & Battle Pass",
+    tab_pmc_hub: "PMC",
+    tab_ballistics_hub: "Ballistics",
+    tab_economy_hub: "Items & Hideout",
     tab_raid_planner: "Quest Planner",
-    tab_kord_breach: "Kord Breach",
+    tab_kord_breach: "Kord Breach (Docs)",
+    tab_s2_untar: "Season 2: UNTAR",
+    tab_eotl: "End of the Line",
     tab_lightkeeper: "Lightkeeper",
     tab_icebreaker: "Icebreaker",
     tab_terminal: "Terminal",
@@ -189,9 +214,9 @@ const I18N_UI = {
     mode_pve_sub: "Permanent PvE",
     ref_library: "OFFLINE TACTICAL DATABASE",
     cc_hero_html: `TACTICAL TARKOV<br><span>COMPANION.</span>`,
-    cc_hero_sub: "Pinned quest objectives on tactical maps, Quest Planner, Kord Breach interactive document map, Lightkeeper, Skills 0–51, weapons, ammo and hideout.",
+    cc_hero_sub: "Pinned quest objectives on tactical maps, Quest Planner, Season 2 UNTAR Control (1.4.0.0), End of the Line, Lightkeeper, Skills 0–51, weapons, ammo and hideout.",
     btn_plan_raid: "Open Quest Planner →",
-    btn_open_kord: "Open Kord Breach →",
+    btn_open_kord: "Open Season 2: UNTAR →",
     btn_explore_db: "Browse the database ↓",
     browse_db: "Browse the database",
     browse_db_sub: "Everything you need, organised in one place.",
@@ -207,11 +232,15 @@ const I18N_UI = {
     pn_modal_sub: "Release changelog for Tactical Tarkov Companion",
     upd_modal_title: "GitHub Updater — TTC",
     card_quests_t: "Quests",
-    card_quests_d: "Pinned quest map objectives, rewards and full walkthroughs across 11 traders.",
+    card_quests_d: "486 quests (incl. End of the Line & Season 2) with map pins and guides across 11 traders.",
     card_planner_t: "Quest Planner",
     card_planner_d: "Optimal raid sequence from your Trader or Kappa goals and shortest spawn route.",
-    card_kord_t: "Kord Breach",
+    card_s2_t: "Season 2: UNTAR",
+    card_s2_d: "UNTAR Control global modifiers (1.4.0.0), GPS Navigator and Battle Pass.",
+    card_kord_t: "Kord Breach (Docs)",
     card_kord_d: "Season 1 interactive documents map (kordmap.wiki) and offline guide.",
+    card_eotl_t: "End of the Line",
+    card_eotl_d: "Underground bunker beneath Peak Likhapallo (1.4.0.0), The Guiding Hand & Povodyr boss.",
     card_lk_t: "Lightkeeper",
     card_lk_d: "Full island unlock guide (To the Light 01–09), DSP transmitter and rewards.",
     card_icebreaker_t: "Icebreaker",
@@ -221,7 +250,7 @@ const I18N_UI = {
     card_story_t: "Main Story",
     card_story_d: "All 10 main campaign chapters, investigations, endings and galleries.",
     card_kappa_t: "Road to Kappa",
-    card_kappa_d: "Collector required quests and all 44 Found in Raid items.",
+    card_kappa_d: "Collector required quests and all 49 Found in Raid items.",
     card_skills_t: "Skills & Mastery",
     card_skills_d: "Interactive 0–51 skill simulator, level bonuses, Elite perks and Prestige 1–6.",
     card_ach_t: "Achievements",
@@ -231,11 +260,11 @@ const I18N_UI = {
     card_cont_t: "Secure Containers",
     card_cont_d: "Secure containers, rigs, backpacks and SICC vs Docs comparison.",
     card_weapons_t: "Weapons",
-    card_weapons_d: "All 118 weapons with fire rate, ergonomics and meta builds.",
+    card_weapons_d: "All 121 weapons with fire rate, ergonomics and meta builds (incl. 1.4.0).",
     card_builder_t: "Weapon Builder",
     card_builder_d: "Interactive attachment workbench with live stats and real thumbnails.",
     card_ammo_t: "Ammunition",
-    card_ammo_d: "Compare damage, penetration, armour damage and velocity across 203 rounds.",
+    card_ammo_d: "Compare damage, penetration, armour damage and velocity across 204 rounds.",
     card_armour_t: "Armour",
     card_armour_d: "261 armour vests, ballistic plates Class 1–6, helmets and headsets.",
     card_duel_t: "Ammo vs Armour",
@@ -243,7 +272,7 @@ const I18N_UI = {
     card_maps_t: "Maps",
     card_maps_d: "Locations, PMC/Scav extracts, boss zones and interactive custom pins.",
     card_bosses_t: "Bosses & Enemies",
-    card_bosses_d: "Bosses with live PvP/PvE spawn rates, guards and 6 enemy factions.",
+    card_bosses_d: "Bosses with live PvP/PvE spawn rates, guards and 7 enemy factions.",
     card_traders_t: "Traders",
     card_traders_d: "Traders, LL1–LL4 stock assortments, loyalty requirements and unlocks.",
     card_hideout_t: "Hideout",
@@ -264,9 +293,13 @@ const state = {
   skinId: "tarkov_index_dark",
   pmcLevel: 1,
   alwaysOnTop: false,
+  frameless: false,
+  maximized: false,
+  sidebarCollapsed: false,
   navHistory: [],
   searchDebounce: null,
 };
+window.TTCState = state;
 
 function escapeHtml(str) {
   return String(str || "")
@@ -278,7 +311,11 @@ function escapeHtml(str) {
 }
 window.escapeHtml = escapeHtml;
 
-function showToast(msg) {
+function showToast(msg, type = "info") {
+  if (window.TTCKit?.showToast) {
+    window.TTCKit.showToast(msg, type);
+    return;
+  }
   const el = document.getElementById("toast");
   if (!el) return;
   el.textContent = msg;
@@ -289,11 +326,12 @@ function showToast(msg) {
 window.showToast = showToast;
 
 function applySkin(skinId) {
-  const clean = SKINS_PALETTE[skinId] ? skinId : "tarkov_index_dark";
+  const mapped = LEGACY_SKIN_MAP[skinId] || skinId;
+  const clean = SKINS_PALETTE[mapped] ? mapped : "tarkov_index_dark";
   state.skinId = clean;
   const raw = state.bootstrap?.skins?.[clean] || {};
   const fb = SKINS_PALETTE[clean];
-  const isLight = clean === "tarkov_index_light" || clean === "terragroup_clean";
+  const isLight = fb.mode === "light";
   const root = document.documentElement;
   root.setAttribute("data-skin", clean);
   root.setAttribute("data-theme-mode", isLight ? "light" : "dark");
@@ -308,18 +346,81 @@ function applySkin(skinId) {
   setVar("--ti-divider", raw.border || raw.bg_inset || fb.border);
   setVar("--ti-gold", raw.accent_gold || fb.gold);
   setVar("--ti-gold-bright", fb.bright || raw.accent_gold || fb.gold);
+  setVar("--ti-gold-text", fb.bright || raw.accent_gold || fb.gold);
   setVar("--ti-text", raw.text_main || fb.text);
   setVar("--ti-text-soft", raw.text_soft || fb.soft);
   setVar("--ti-text-muted", raw.text_muted || fb.muted);
   setVar("--ti-text-dim", raw.text_dim || raw.text_muted || fb.muted);
   setVar("--ti-green", raw.accent_green || fb.green);
+  setVar("--ti-green-bright", raw.accent_green || fb.green);
   setVar("--ti-blue", raw.accent_blue || fb.blue);
   setVar("--ti-red", raw.accent_red || fb.red);
 
+  const ico = document.getElementById("theme-toggle-ico");
+  if (ico) ico.textContent = fb.icon || "🌙";
   const lbl = document.getElementById("theme-toggle-lbl");
-  if (lbl) lbl.textContent = isLight ? "Light" : "Dark";
+  if (lbl) lbl.textContent = fb.name || clean;
   const sel = document.getElementById("prof-skin-sel");
   if (sel) sel.value = clean;
+  document.querySelectorAll("#skin-picker-menu .skin-picker-opt").forEach(opt => {
+    const active = opt.dataset.skinId === clean;
+    opt.classList.toggle("active", active);
+    opt.setAttribute("aria-checked", String(active));
+    const chk = opt.querySelector(".skin-picker-check");
+    if (chk) chk.textContent = active ? "✓" : "";
+  });
+}
+
+function closeSkinPickerMenu() {
+  const menu = document.getElementById("skin-picker-menu");
+  const trig = document.getElementById("btn-theme-toggle");
+  menu?.classList.remove("open");
+  trig?.setAttribute("aria-expanded", "false");
+}
+
+function renderSkinPickerMenu() {
+  const menu = document.getElementById("skin-picker-menu");
+  if (!menu) return;
+  menu.innerHTML = Object.entries(SKINS_PALETTE).map(([sid, p]) => {
+    const active = sid === state.skinId;
+    return `
+      <button class="skin-picker-opt ${active ? "active" : ""}" data-skin-id="${escapeHtml(sid)}" type="button" role="menuitemradio" aria-checked="${active}">
+        <span class="skin-picker-opt-ico" aria-hidden="true">${escapeHtml(p.icon)}</span>
+        <span class="skin-picker-opt-lbl">${escapeHtml(p.name)}</span>
+        <span class="skin-swatch-pair" aria-hidden="true">
+          <span class="skin-swatch-dot" style="background:${escapeHtml(p.bg)}"></span>
+          <span class="skin-swatch-dot" style="background:${escapeHtml(p.gold)}"></span>
+        </span>
+        <span class="skin-picker-check" aria-hidden="true">${active ? "✓" : ""}</span>
+      </button>
+    `;
+  }).join("");
+  menu.querySelectorAll("[data-skin-id]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const sid = btn.dataset.skinId;
+      const p = SKINS_PALETTE[sid];
+      applySkin(sid);
+      closeSkinPickerMenu();
+      await window.pywebview?.api?.set_skin?.(sid);
+      if (p) showToast(`✓ ${p.icon} ${p.name}`);
+    });
+  });
+}
+
+function toggleSkinPickerMenu() {
+  const menu = document.getElementById("skin-picker-menu");
+  const trig = document.getElementById("btn-theme-toggle");
+  if (!menu || !trig) return;
+  if (menu.classList.contains("open")) {
+    closeSkinPickerMenu();
+    return;
+  }
+  if (!menu.children.length) renderSkinPickerMenu();
+  const rect = trig.getBoundingClientRect();
+  menu.style.top = `${Math.round(rect.bottom + 6)}px`;
+  menu.style.right = `${Math.max(8, Math.round(window.innerWidth - rect.right))}px`;
+  menu.classList.add("open");
+  trig.setAttribute("aria-expanded", "true");
 }
 
 function applyLanguageTexts(lang) {
@@ -345,6 +446,9 @@ function applyLanguageTexts(lang) {
   const ql = document.getElementById("btn-lang-quick");
   if (ql) ql.textContent = clean.toUpperCase();
   updateProfileLabel();
+  if (typeof renderHubBar === "function" && state.activeTab) {
+    renderHubBar(state.activeTab, state.activeSubtab);
+  }
 }
 
 async function setLanguage(lang) {
@@ -388,7 +492,9 @@ function getEntryTitle(tabKey, subtab = "") {
   if (tabKey === "quests" && subtab === "traders") return "Traders";
   if (tabKey === "quests") return "Quests";
   if (tabKey === "raid_planner") return "Quest Planner";
-  if (tabKey === "season_docs") return "Kord Breach";
+  if (tabKey === "season_docs") return "Kord Breach (Docs)";
+  if (tabKey === "season_2_untar") return "Season 2: UNTAR";
+  if (tabKey === "end_of_the_line") return "End of the Line";
   if (tabKey === "lightkeeper") return "Lightkeeper";
   if (tabKey === "icebreaker") return "Icebreaker";
   if (tabKey === "terminal") return "Terminal";
@@ -410,19 +516,98 @@ function getEntryTitle(tabKey, subtab = "") {
   return tabKey;
 }
 
-function syncSidebarActiveItem(resolved, subtab) {
+const NAV_HUBS = {
+  quests_hub: [
+    { tab: "quests", subtab: "quests", es: "Quests", en: "Quests" },
+    { tab: "raid_planner", subtab: "progression", es: "Quest Planner", en: "Quest Planner" },
+    { tab: "road_to_kappa", subtab: "", es: "Road to Kappa", en: "Road to Kappa" },
+    { tab: "quests", subtab: "traders", es: "Traders", en: "Traders" },
+  ],
+  expeditions_hub: [
+    { tab: "story_quests", subtab: "", es: "Main Story", en: "Main Story" },
+    { tab: "end_of_the_line", subtab: "", es: "End of the Line", en: "End of the Line" },
+    { tab: "lightkeeper", subtab: "", es: "Lightkeeper", en: "Lightkeeper" },
+    { tab: "icebreaker", subtab: "", es: "Icebreaker", en: "Icebreaker" },
+    { tab: "terminal", subtab: "", es: "Terminal", en: "Terminal" },
+  ],
+  seasons_hub: [
+    { tab: "season_2_untar", subtab: "", es: "Season 2: UNTAR & Battle Pass", en: "Season 2: UNTAR & Battle Pass" },
+    { tab: "season_docs", subtab: "", es: "Kord Breach (kordmap.wiki)", en: "Kord Breach (kordmap.wiki)" },
+  ],
+  pmc_hub: [
+    { tab: "pmc_systems", subtab: "skills", es: "Skills & Mastery", en: "Skills & Mastery" },
+    { tab: "pmc_systems", subtab: "achievements", es: "Achievements", en: "Achievements" },
+  ],
+  weapons_hub: [
+    { tab: "weapons", subtab: "arsenal", es: "Arsenal", en: "Arsenal" },
+    { tab: "weapons", subtab: "builder", es: "Weapon Builder", en: "Weapon Builder" },
+  ],
+  ballistics_hub: [
+    { tab: "ballistics", subtab: "matrix", es: "Ammunition", en: "Ammunition" },
+    { tab: "ballistics", subtab: "armor", es: "Armour", en: "Armour" },
+    { tab: "ballistics", subtab: "duel", es: "Ammo vs Armour", en: "Ammo vs Armour" },
+  ],
+  economy_hub: [
+    { tab: "flea", subtab: "fir", es: "Items FiR", en: "Items FiR" },
+    { tab: "containers", subtab: "", es: "Secure Containers", en: "Secure Containers" },
+    { tab: "flea", subtab: "hideout", es: "Hideout", en: "Hideout" },
+    { tab: "flea", subtab: "crafts", es: "Crafting", en: "Crafting" },
+  ],
+};
+
+function resolveHubId(resolved, subtab = "") {
   const defaultSub = {
     quests: "quests", weapons: "arsenal", ballistics: "matrix", flea: "fir", pmc_systems: "skills",
   };
   const targetSub = subtab || defaultSub[resolved] || "";
+  for (const [hubId, items] of Object.entries(NAV_HUBS)) {
+    for (const it of items) {
+      if (it.tab === resolved && ((it.subtab || "") === targetSub || !it.subtab)) return hubId;
+    }
+  }
+  return "";
+}
+
+function renderHubBar(resolved, subtab = "") {
+  const bar = document.getElementById("ti-hub-bar");
+  if (!bar) return;
+  const hubId = resolveHubId(resolved, subtab);
+  if (!hubId || resolved === "command_center") {
+    bar.style.display = "none";
+    bar.innerHTML = "";
+    return;
+  }
+  const isEn = window.TTC_LANG === "en";
+  const defaultSub = {
+    quests: "quests", weapons: "arsenal", ballistics: "matrix", flea: "fir", pmc_systems: "skills",
+  };
+  const targetSub = subtab || defaultSub[resolved] || "";
+  const items = NAV_HUBS[hubId] || [];
+  bar.style.display = "flex";
+  bar.innerHTML = items.map(it => {
+    const itSub = it.subtab || "";
+    const isActive = it.tab === resolved && (
+      itSub === targetSub || (!itSub && !targetSub) || (it.tab === "raid_planner" && resolved === "raid_planner")
+    );
+    return `<button class="ti-hub-tab ${isActive ? "active" : ""}" type="button" role="tab" aria-selected="${isActive}" data-hub-tab="${escapeHtml(it.tab)}" data-hub-sub="${escapeHtml(itSub)}">${escapeHtml(isEn ? it.en : it.es)}</button>`;
+  }).join("");
+  bar.querySelectorAll("[data-hub-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      switchTab(btn.dataset.hubTab, { subtab: btn.dataset.hubSub || "" });
+    });
+  });
+}
+
+function syncSidebarActiveItem(resolved, subtab) {
+  const hubId = resolveHubId(resolved, subtab);
   const items = Array.from(document.querySelectorAll(".nav-item[data-tab]"));
   let matched = false;
   for (const btn of items) {
-    const bt = btn.dataset.tab;
-    const bs = btn.dataset.subtab || defaultSub[bt] || "";
-    const exact = bt === resolved && bs === targetSub;
-    if (exact) matched = true;
-    btn.classList.toggle("active", exact);
+    const isHubMatch = hubId && btn.dataset.hub === hubId;
+    const isTabMatch = !hubId && btn.dataset.tab === resolved;
+    const active = Boolean(isHubMatch || isTabMatch);
+    if (active) matched = true;
+    btn.classList.toggle("active", active);
   }
   if (!matched) {
     for (const btn of items) {
@@ -471,6 +656,7 @@ async function switchTab(tabKey, opts = {}) {
 
   syncSidebarActiveItem(resolved, subtab);
   updateBreadcrumbBar(resolved, subtab);
+  renderHubBar(resolved, subtab);
 
   const ccSec = document.getElementById("view-command_center");
   const kbSec = document.getElementById("view-kord_breach");
@@ -501,7 +687,8 @@ async function switchTab(tabKey, opts = {}) {
   ccSec.style.display = "none";
   if (kbSec) kbSec.style.display = "none";
   dynSec.style.display = "block";
-  dynSec.innerHTML = `<div style="padding:36px;text-align:center;color:var(--ti-text-muted)">Cargando…</div>`;
+  dynSec.classList.remove("ttc-view-enter");
+  dynSec.innerHTML = window.TTCKit?.skeletonHtml ? window.TTCKit.skeletonHtml(3) : `<div style="padding:36px;text-align:center;color:var(--ti-text-muted)">Cargando…</div>`;
 
   const V = window.TTCViews || {};
   try {
@@ -512,6 +699,8 @@ async function switchTab(tabKey, opts = {}) {
     } else if (resolved === "lightkeeper" && V.renderLightkeeperView) await V.renderLightkeeperView(dynSec);
     else if (resolved === "icebreaker" && V.renderIcebreakerView) await V.renderIcebreakerView(dynSec);
     else if (resolved === "terminal" && V.renderTerminalView) await V.renderTerminalView(dynSec);
+    else if (resolved === "end_of_the_line" && V.renderEndOfTheLineView) await V.renderEndOfTheLineView(dynSec);
+    else if (resolved === "season_2_untar" && V.renderSeason2UntarView) await V.renderSeason2UntarView(dynSec);
     else if (resolved === "story_quests" && V.renderStoryView) await V.renderStoryView(dynSec);
     else if (resolved === "road_to_kappa" && V.renderKappaView) await V.renderKappaView(dynSec);
     else if (resolved === "pmc_systems") {
@@ -531,6 +720,8 @@ async function switchTab(tabKey, opts = {}) {
       else if (V.renderAmmunitionView) await V.renderAmmunitionView(dynSec);
     } else if (resolved === "maps" && V.renderMapsView) await V.renderMapsView(dynSec);
     else if (resolved === "bosses" && V.renderBossesView) await V.renderBossesView(dynSec);
+    void dynSec.offsetWidth;
+    dynSec.classList.add("ttc-view-enter");
   } catch (err) {
     console.error("View render error:", err);
     dynSec.innerHTML = `<div class="ti-panel" style="color:var(--ti-red)">Error cargando vista: ${escapeHtml(err?.message || err)}</div>`;
@@ -546,11 +737,18 @@ function closeTopModal() {
     return;
   }
   const open = Array.from(document.querySelectorAll(".modal-backdrop.open"));
-  if (open.length) open[open.length - 1].classList.remove("open");
+  if (open.length) {
+    open[open.length - 1].classList.remove("open");
+    return;
+  }
+  if (window.TTCKit?.isDrawerOpen?.()) {
+    window.TTCKit.closeDrawer();
+  }
 }
 
 function closeModals() {
   document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+  window.TTCKit?.closeDrawer?.();
 }
 
 async function openPatchNotesModal() {
@@ -644,79 +842,227 @@ async function openUpdateModal() {
   }
 }
 
+/* ================= COMMAND PALETTE PRO (CTRL+K) ================= */
+const CMD_RECENTS_KEY = "ttc_cmd_recents_v1";
+let cmdItems = [];
+let cmdSelectedIdx = 0;
+
+function _getCmdRecents() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CMD_RECENTS_KEY) || "[]");
+    return Array.isArray(raw) ? raw.slice(0, 5) : [];
+  } catch (_e) {
+    return [];
+  }
+}
+
+function _pushCmdRecent(entry) {
+  try {
+    const cur = _getCmdRecents().filter(x => x.title !== entry.title);
+    cur.unshift({ title: entry.title, subtitle: entry.subtitle || "", category: entry.category || "DB", badge_color: entry.badge_color || "#394237", tab: entry.tab || "command_center", subtab: entry.subtab || "" });
+    localStorage.setItem(CMD_RECENTS_KEY, JSON.stringify(cur.slice(0, 5)));
+  } catch (_e) {}
+}
+
+function _getQuickActions() {
+  const isEn = window.TTC_LANG === "en";
+  return [
+    { id: "act_pvp", kind: "action", category: isEn ? "MODE" : "MODO", badge_color: "#91ad7b", title: isEn ? "Switch profile to PvP" : "Cambiar perfil a PvP", subtitle: "PvP Permanente", run: async () => { const r = await window.pywebview?.api?.set_game_mode?.("pvp"); if (r?.ok) { syncGameModeUI("pvp"); if (r.command_center) renderCommandCenter(r.command_center); if (state.activeTab !== "command_center") switchTab(state.activeTab, { subtab: state.activeSubtab, recordHistory: false }); showToast("✓ Perfil: PVP"); } } },
+    { id: "act_pve", kind: "action", category: isEn ? "MODE" : "MODO", badge_color: "#a9c8df", title: isEn ? "Switch profile to PvE" : "Cambiar perfil a PvE", subtitle: "PvE Permanente", run: async () => { const r = await window.pywebview?.api?.set_game_mode?.("pve"); if (r?.ok) { syncGameModeUI("pve"); if (r.command_center) renderCommandCenter(r.command_center); if (state.activeTab !== "command_center") switchTab(state.activeTab, { subtab: state.activeSubtab, recordHistory: false }); showToast("✓ Perfil: PVE"); } } },
+    { id: "act_seasonal", kind: "action", category: isEn ? "MODE" : "MODO", badge_color: "#d7b981", title: isEn ? "Switch profile to Seasonal" : "Cambiar perfil a Seasonal", subtitle: "UNTAR Control (S2)", run: async () => { const r = await window.pywebview?.api?.set_game_mode?.("seasonal"); if (r?.ok) { syncGameModeUI("seasonal"); if (r.command_center) renderCommandCenter(r.command_center); if (state.activeTab !== "command_center") switchTab(state.activeTab, { subtab: state.activeSubtab, recordHistory: false }); showToast("✓ Perfil: SEASONAL"); } } },
+    { id: "act_eotl", kind: "action", category: "1.4", badge_color: "#d96b6b", title: isEn ? "Go to End of the Line (Povodyr)" : "Abrir End of the Line (Povodyr)", subtitle: "The Guiding Hand · Patch 1.4.0.0", run: () => switchTab("end_of_the_line") },
+    { id: "act_s2", kind: "action", category: "1.4", badge_color: "#38bdf8", title: isEn ? "Go to Season 2: UNTAR Control" : "Abrir Season 2: UNTAR Control", subtitle: "Modifiers · GPS Navigator · Battle Pass", run: () => switchTab("season_2_untar") },
+    { id: "act_docs", kind: "action", category: "DOCS", badge_color: "#c2b28b", title: isEn ? "Go to Kord Breach Docs Map" : "Abrir Mapa de Documentos (Kord Breach)", subtitle: "kordmap.wiki · Offline Guide", run: () => switchTab("season_docs") },
+    { id: "act_raid_hud", kind: "action", category: "HUD", badge_color: "#c2b28b", title: isEn ? "Toggle Compact In-Raid HUD" : "Alternar Modo In-Raid Compacto", subtitle: "Ctrl+Shift+R", run: () => window.TTCRaidHUD?.toggle?.() },
+    { id: "act_sidebar", kind: "action", category: "UI", badge_color: "#576055", title: isEn ? "Toggle Sidebar Rail" : "Colapsar / expandir barra lateral", subtitle: "Ctrl+B", run: () => toggleSidebarCollapsed() },
+    { id: "act_theme", kind: "action", category: "UI", badge_color: "#576055", title: isEn ? "Toggle Light / Dark Theme" : "Alternar tema Claro / Oscuro", subtitle: "Tarkov Index Dark / Light", run: () => document.getElementById("btn-theme-toggle")?.click() },
+    { id: "act_builder", kind: "action", category: "NAV", badge_color: "#8c6d2c", title: isEn ? "Go to Weapon Builder" : "Abrir Weapon Builder", subtitle: "Modding Studio", run: () => switchTab("weapons", { subtab: "builder" }) },
+    { id: "act_planner", kind: "action", category: "NAV", badge_color: "#8c6d2c", title: isEn ? "Go to Quest Planner" : "Abrir Quest Planner", subtitle: "Rutas óptimas", run: () => switchTab("raid_planner") },
+    { id: "act_ammo", kind: "action", category: "NAV", badge_color: "#d96b6b", title: isEn ? "Go to Ammunition & Scatter Chart" : "Abrir Munición y Gráfico Balístico", subtitle: "Daño vs Penetración", run: () => switchTab("ballistics", { subtab: "matrix" }) },
+    { id: "act_maps", kind: "action", category: "NAV", badge_color: "#2f658c", title: isEn ? "Go to Tactical Maps" : "Abrir Mapas Tácticos", subtitle: "Extracciones y Pines", run: () => switchTab("maps") },
+    { id: "act_bosses", kind: "action", category: "NAV", badge_color: "#b83d3d", title: isEn ? "Go to Bosses & Cultist Clock" : "Abrir Bosses y Reloj Cultistas", subtitle: "PvP / PvE / Seasonal", run: () => switchTab("bosses") },
+    { id: "act_sync", kind: "action", category: "DATA", badge_color: "#3f6f36", title: isEn ? "Sync Local Cache" : "Sincronizar Caché Local", subtitle: "tarkov.dev + eftboss", run: () => document.getElementById("prof-sync")?.click() },
+  ];
+}
+
+function _renderCmdList(groups) {
+  const container = document.getElementById("spotlight-results");
+  if (!container) return;
+  cmdItems = [];
+  let html = "";
+  for (const grp of groups) {
+    if (!grp.items.length) continue;
+    html += `<div class="cmd-group-label">${escapeHtml(grp.label)}</div>`;
+    for (const item of grp.items) {
+      const idx = cmdItems.length;
+      cmdItems.push(item);
+      html += `
+        <div class="search-row ${idx === cmdSelectedIdx ? "is-selected" : ""}" data-cmd-idx="${idx}">
+          <span class="search-cat" style="background:${escapeHtml(item.badge_color || "#394237")}">${escapeHtml(item.category || "DB")}</span>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13.5px;font-weight:700;color:var(--ti-text)">${escapeHtml(item.title)}</div>
+            <div style="font-size:11.5px;color:var(--ti-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(item.subtitle || "")}</div>
+          </div>
+          <span style="font-size:11px;color:var(--ti-text-subtle)">↵</span>
+        </div>
+      `;
+    }
+  }
+  if (!cmdItems.length) {
+    container.innerHTML = `<div style="padding:24px;text-align:center;color:var(--ti-text-muted)">Sin resultados. Probá con otro término o escribí <strong>&gt;</strong> para ver acciones.</div>`;
+    return;
+  }
+  if (cmdSelectedIdx >= cmdItems.length) cmdSelectedIdx = 0;
+  container.innerHTML = html;
+  container.querySelectorAll(".search-row").forEach(row => {
+    const idx = Number(row.dataset.cmdIdx);
+    row.addEventListener("mouseenter", () => {
+      cmdSelectedIdx = idx;
+      _syncCmdSelection(false);
+    });
+    row.addEventListener("click", () => _executeCmdIndex(idx));
+  });
+}
+
+function _syncCmdSelection(scrollInto = true) {
+  const container = document.getElementById("spotlight-results");
+  if (!container) return;
+  container.querySelectorAll(".search-row").forEach((el, i) => {
+    const sel = i === cmdSelectedIdx;
+    el.classList.toggle("is-selected", sel);
+    if (sel && scrollInto) el.scrollIntoView({ block: "nearest" });
+  });
+}
+
+function _executeCmdIndex(idx) {
+  const item = cmdItems[idx];
+  if (!item) return;
+  closeModals();
+  if (item.kind === "action" && typeof item.run === "function") {
+    item.run();
+    return;
+  }
+  _pushCmdRecent(item);
+  switchTab(item.tab || "command_center", { subtab: item.subtab || "" });
+}
+
 function openSpotlight() {
   const modal = document.getElementById("modal-spotlight");
   const input = document.getElementById("spotlight-input");
   if (!modal || !input) return;
   modal.classList.add("open");
   input.value = "";
+  cmdSelectedIdx = 0;
+  runSpotlightSearch("");
   input.focus();
-  document.getElementById("spotlight-results").innerHTML =
-    `<div style="padding:20px;text-align:center;color:var(--ti-text-muted);font-size:13px">Escribí al menos 2 caracteres para buscar en todo el catálogo…</div>`;
 }
 
 async function runSpotlightSearch(q) {
-  const container = document.getElementById("spotlight-results");
-  if (!container) return;
-  if (!q || q.trim().length < 2) {
-    container.innerHTML = `<div style="padding:20px;text-align:center;color:var(--ti-text-muted);font-size:13px">Escribí al menos 2 caracteres…</div>`;
+  const raw = String(q || "").trim();
+  const isActionMode = raw.startsWith(">");
+  const needle = (isActionMode ? raw.slice(1) : raw).trim().toLowerCase();
+  const isEn = window.TTC_LANG === "en";
+
+  const actions = _getQuickActions().filter(a => !needle || `${a.title} ${a.subtitle} ${a.category}`.toLowerCase().includes(needle));
+  if (!raw || isActionMode) {
+    const groups = [];
+    if (!raw) {
+      const recents = _getCmdRecents();
+      if (recents.length) groups.push({ label: isEn ? "RECENT" : "RECIENTES", items: recents });
+    }
+    groups.push({ label: isEn ? "QUICK ACTIONS" : "ACCIONES RÁPIDAS", items: actions });
+    cmdSelectedIdx = 0;
+    _renderCmdList(groups);
     return;
   }
-  const results = await window.pywebview?.api?.global_search?.(q.trim());
-  if (!results || !results.length) {
-    container.innerHTML = `<div style="padding:24px;text-align:center;color:var(--ti-text-muted)">Sin resultados para "${escapeHtml(q)}"</div>`;
-    return;
+
+  const dbResults = raw.length >= 2 ? (await window.pywebview?.api?.global_search?.(raw)) || [] : [];
+  const groups = [];
+  if (actions.length) groups.push({ label: isEn ? "QUICK ACTIONS" : "ACCIONES RÁPIDAS", items: actions.slice(0, 5) });
+  if (dbResults.length) {
+    const byCat = new Map();
+    for (const r of dbResults) {
+      const k = r.category || "DB";
+      if (!byCat.has(k)) byCat.set(k, []);
+      byCat.get(k).push(r);
+    }
+    for (const [label, items] of byCat.entries()) {
+      groups.push({ label, items });
+    }
   }
-  container.innerHTML = results.map(r => `
-    <div class="search-row" data-tab="${escapeHtml(r.tab || "command_center")}">
-      <span class="search-cat" style="background:${escapeHtml(r.badge_color || "#394237")}">${escapeHtml(r.category || "DB")}</span>
-      <div style="flex:1;min-width:0">
-        <div style="font-size:13.5px;font-weight:700;color:var(--ti-text)">${escapeHtml(r.title)}</div>
-        <div style="font-size:11.5px;color:var(--ti-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(r.subtitle || "")}</div>
-      </div>
-    </div>
-  `).join("");
-  container.querySelectorAll(".search-row").forEach(row => {
-    row.addEventListener("click", () => {
-      closeModals();
-      switchTab(row.dataset.tab || "command_center");
-    });
-  });
+  cmdSelectedIdx = 0;
+  _renderCmdList(groups);
 }
 
+/* ================= LIGHTBOX SMART PAN/ZOOM ================= */
 (function setupLightbox() {
-  let zoom = 1, panX = 0, panY = 0, dragging = false, sx = 0, sy = 0;
-  function apply() {
-    const canvas = document.getElementById("lightbox-canvas");
-    if (canvas) canvas.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
-  }
+  let pz = null;
+  let stageAbort = null;
   window.openImageLightbox = function (src, title = "Mapa", subtitle = "", overlayHtml = "") {
     const modal = document.getElementById("modal-lightbox");
     const img = document.getElementById("lightbox-img");
     const overlay = document.getElementById("lightbox-overlay");
+    const stage = document.getElementById("lightbox-stage");
+    const canvas = document.getElementById("lightbox-canvas");
     if (!modal || !img || !src) return;
     img.src = src;
     if (overlay) overlay.innerHTML = overlayHtml || "";
     document.getElementById("lightbox-title").textContent = title;
     document.getElementById("lightbox-sub").textContent = subtitle;
-    zoom = 1; panX = 0; panY = 0;
-    apply();
     modal.classList.add("open");
+
+    if (stageAbort) stageAbort.abort();
+    stageAbort = new AbortController();
+    if (stage && canvas && window.TTCKit?.attachSmartPanZoom) {
+      pz = window.TTCKit.attachSmartPanZoom(stage, canvas, {
+        initialZoom: 1,
+        minZoom: 0.45,
+        maxZoom: 4.5,
+        signal: stageAbort.signal,
+      });
+    } else if (canvas) {
+      canvas.style.transform = "translate(0px, 0px) scale(1)";
+    }
   };
   window.addEventListener("DOMContentLoaded", () => {
-    const stage = document.getElementById("lightbox-stage");
-    document.getElementById("lightbox-zoom-in")?.addEventListener("click", () => { zoom = Math.min(4.5, zoom + 0.3); apply(); });
-    document.getElementById("lightbox-zoom-out")?.addEventListener("click", () => { zoom = Math.max(0.5, zoom - 0.3); apply(); });
-    document.getElementById("lightbox-zoom-reset")?.addEventListener("click", () => { zoom = 1; panX = 0; panY = 0; apply(); });
+    document.getElementById("lightbox-zoom-in")?.addEventListener("click", () => pz?.zoomIn?.());
+    document.getElementById("lightbox-zoom-out")?.addEventListener("click", () => pz?.zoomOut?.());
+    document.getElementById("lightbox-zoom-reset")?.addEventListener("click", () => pz?.reset?.(1, true));
     document.getElementById("lightbox-close")?.addEventListener("click", closeTopModal);
-    stage?.addEventListener("wheel", (e) => {
-      e.preventDefault(); zoom = Math.max(0.5, Math.min(4.5, zoom + (e.deltaY < 0 ? 0.18 : -0.18))); apply();
-    }, { passive: false });
-    stage?.addEventListener("mousedown", (e) => { dragging = true; sx = e.clientX - panX; sy = e.clientY - panY; stage.style.cursor = "grabbing"; });
-    window.addEventListener("mousemove", (e) => { if (!dragging) return; panX = e.clientX - sx; panY = e.clientY - sy; apply(); });
-    window.addEventListener("mouseup", () => { if (!dragging) return; dragging = false; if (stage) stage.style.cursor = "grab"; });
+    window.addEventListener("keydown", (e) => {
+      const lb = document.getElementById("modal-lightbox");
+      if (!lb || !lb.classList.contains("open")) return;
+      if (e.key === "+" || e.key === "=") pz?.zoomIn?.();
+      else if (e.key === "-") pz?.zoomOut?.();
+      else if (e.key === "0") pz?.reset?.(1, true);
+    });
   });
 })();
+
+/* ================= SIDEBAR & VENTANA FRAMELESS ================= */
+function applySidebarCollapsed(collapsed) {
+  state.sidebarCollapsed = Boolean(collapsed);
+  document.getElementById("app-shell")?.classList.toggle("sidebar-collapsed", state.sidebarCollapsed);
+}
+
+async function toggleSidebarCollapsed() {
+  applySidebarCollapsed(!state.sidebarCollapsed);
+  await window.pywebview?.api?.set_sidebar_collapsed?.(state.sidebarCollapsed);
+}
+
+function updateMaximizeIcon(isMax) {
+  state.maximized = Boolean(isMax);
+  document.getElementById("app-shell")?.classList.toggle("is-maximized", state.maximized);
+  const svg = document.getElementById("icon-win-max");
+  const btn = document.getElementById("btn-win-max");
+  if (btn) btn.title = state.maximized ? "Restaurar" : "Maximizar";
+  if (!svg) return;
+  if (state.maximized) {
+    svg.innerHTML = `<path d="M3.5 3.5V1.5h7v7h-2" stroke="currentColor" stroke-width="1.1" fill="none"/><rect x="1.5" y="3.5" width="7" height="7" stroke="currentColor" stroke-width="1.15" fill="none"/>`;
+  } else {
+    svg.innerHTML = `<rect x="1.5" y="1.5" width="9" height="9" stroke="currentColor" stroke-width="1.15" fill="none"/>`;
+  }
+}
 
 /* ================= ARRANQUE & EVENTOS ================= */
 async function hydrateApp() {
@@ -725,6 +1071,10 @@ async function hydrateApp() {
   state.bootstrap = boot;
   state.pmcLevel = Number(boot.pmc_level || 1);
   state.alwaysOnTop = Boolean(boot.always_on_top);
+  state.frameless = Boolean(boot.frameless);
+  document.getElementById("app-shell")?.classList.toggle("is-frameless", state.frameless);
+  updateMaximizeIcon(Boolean(boot.maximized));
+  applySidebarCollapsed(Boolean(boot.sidebar_collapsed));
   applySkin(boot.skin_id || "tarkov_index_dark");
   applyLanguageTexts(boot.lang || "es");
   if (boot.command_center) renderCommandCenter(boot.command_center);
@@ -746,11 +1096,27 @@ async function hydrateApp() {
       .join("");
     skinSel.value = state.skinId;
   }
+  renderSkinPickerMenu();
 }
 
 function bindEvents() {
   document.querySelectorAll(".nav-item[data-tab], .brand-home-btn[data-tab]").forEach(btn => {
+    const lbl = btn.querySelector(".nav-label")?.textContent?.trim();
+    if (lbl && !btn.title) btn.title = lbl;
     btn.addEventListener("click", () => switchTab(btn.dataset.tab, { subtab: btn.dataset.subtab || "" }));
+  });
+  document.getElementById("btn-sidebar-toggle")?.addEventListener("click", toggleSidebarCollapsed);
+  document.getElementById("btn-raid-hud")?.addEventListener("click", () => window.TTCRaidHUD?.toggle?.());
+  document.getElementById("btn-win-min")?.addEventListener("click", () => window.pywebview?.api?.window_minimize?.());
+  document.getElementById("btn-win-max")?.addEventListener("click", async () => {
+    const r = await window.pywebview?.api?.window_toggle_maximize?.();
+    if (r?.ok) updateMaximizeIcon(r.maximized);
+  });
+  document.getElementById("btn-win-close")?.addEventListener("click", () => window.pywebview?.api?.window_close?.());
+  document.getElementById("win-drag-spacer")?.addEventListener("dblclick", async () => {
+    if (!state.frameless) return;
+    const r = await window.pywebview?.api?.window_toggle_maximize?.();
+    if (r?.ok) updateMaximizeIcon(r.maximized);
   });
   document.querySelectorAll(".ti-db-card[data-goto], [data-goto]").forEach(btn => {
     btn.addEventListener("click", () => switchTab(btn.dataset.goto, { subtab: btn.dataset.subtab || "" }));
@@ -789,11 +1155,18 @@ function bindEvents() {
     btn.addEventListener("click", () => setLanguage(btn.dataset.profLang));
   });
 
-  document.getElementById("btn-theme-toggle")?.addEventListener("click", async () => {
-    const next = SKINS_PALETTE[state.skinId]?.mode === "light" ? "tarkov_index_dark" : "tarkov_index_light";
-    applySkin(next);
-    await window.pywebview?.api?.set_skin?.(next);
+  document.getElementById("btn-theme-toggle")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggleSkinPickerMenu();
   });
+  document.addEventListener("click", (e) => {
+    const menu = document.getElementById("skin-picker-menu");
+    if (!menu?.classList.contains("open")) return;
+    if (!menu.contains(e.target) && !document.getElementById("btn-theme-toggle")?.contains(e.target)) {
+      closeSkinPickerMenu();
+    }
+  });
+  window.addEventListener("resize", closeSkinPickerMenu);
 
   document.getElementById("prof-skin-sel")?.addEventListener("change", async (e) => {
     applySkin(e.target.value);
@@ -858,7 +1231,13 @@ function bindEvents() {
   document.getElementById("spotlight-close")?.addEventListener("click", closeModals);
   document.getElementById("spotlight-input")?.addEventListener("input", (e) => {
     clearTimeout(state.searchDebounce);
-    state.searchDebounce = setTimeout(() => runSpotlightSearch(e.target.value), 160);
+    state.searchDebounce = setTimeout(() => runSpotlightSearch(e.target.value), 120);
+  });
+  document.getElementById("spotlight-input")?.addEventListener("keydown", (e) => {
+    if (!cmdItems.length) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); cmdSelectedIdx = (cmdSelectedIdx + 1) % cmdItems.length; _syncCmdSelection(true); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); cmdSelectedIdx = (cmdSelectedIdx - 1 + cmdItems.length) % cmdItems.length; _syncCmdSelection(true); }
+    else if (e.key === "Enter") { e.preventDefault(); _executeCmdIndex(cmdSelectedIdx); }
   });
 
   document.querySelectorAll(".modal-backdrop").forEach(bd => {
@@ -866,7 +1245,9 @@ function bindEvents() {
   });
   window.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSpotlight(); }
-    else if (e.key === "Escape") closeTopModal();
+    else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") { e.preventDefault(); toggleSidebarCollapsed(); }
+    else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "r") { e.preventDefault(); window.TTCRaidHUD?.toggle?.(); }
+    else if (e.key === "Escape") { closeSkinPickerMenu(); closeTopModal(); }
   });
 }
 

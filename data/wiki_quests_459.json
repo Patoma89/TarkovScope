@@ -13900,5 +13900,763 @@
     ],
     "is_lightkeeper": false,
     "is_kappa": false
+  },
+  {
+    "id": 1601,
+    "title": "The Guiding Hand - Failed Retreat",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Failed_Retreat",
+    "trader_name": "Jaeger",
+    "trader_order": 61,
+    "exp": 28000,
+    "primary_map": "Reserve",
+    "all_maps": [
+      "Reserve"
+    ],
+    "objectives_lines": [
+      "• Investigate the Woods transit area on Reserve",
+      "• Investigate the first guard barracks on Reserve",
+      "• Investigate the second guard barracks on Reserve"
+    ],
+    "rewards_lines": [
+      "• +28,000 EXP",
+      "• 275,000 Roubles"
+    ],
+    "is_arena_only": false,
+    "level_req": 15,
+    "prereq_ids": [],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1602,
+    "title": "The Guiding Hand - Trails",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Trails",
+    "trader_name": "Jaeger",
+    "trader_order": 62,
+    "exp": 28000,
+    "primary_map": "Lighthouse",
+    "all_maps": [
+      "Lighthouse",
+      "Woods",
+      "Customs"
+    ],
+    "objectives_lines": [
+      "• Find traces of Povodyr at the transition area between Lighthouse and Shoreline",
+      "• Find traces of Povodyr at the transition area between Lighthouse and Woods",
+      "• Find traces of Povodyr at the transition area between Customs and Reserve"
+    ],
+    "rewards_lines": [
+      "• +28,000 EXP",
+      "• 275,000 Roubles",
+      "• 3× Aquamari water bottle with filter"
+    ],
+    "is_arena_only": false,
+    "level_req": 15,
+    "prereq_ids": [
+      1601
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1603,
+    "title": "The Guiding Hand - In Beast's Skin",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_In_Beast%27s_Skin",
+    "trader_name": "Jaeger",
+    "trader_order": 63,
+    "exp": 0,
+    "primary_map": "Cualquier Mapa",
+    "all_maps": [],
+    "objectives_lines": [
+      "• Complete all three Povodyr's trials (The Mark, Blind Ones, Master of The Dark)"
+    ],
+    "rewards_lines": [
+      "• Unlocks the End of the Line transits on Woods"
+    ],
+    "is_arena_only": false,
+    "level_req": 15,
+    "prereq_ids": [
+      1602
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1604,
+    "title": "The Guiding Hand - The Mark",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_The_Mark",
+    "trader_name": "Jaeger",
+    "trader_order": 64,
+    "exp": 28000,
+    "primary_map": "Lighthouse",
+    "all_maps": [
+      "Lighthouse",
+      "Reserve",
+      "Shoreline"
+    ],
+    "objectives_lines": [
+      "• Stash a Killer's knife at the sandbags near the Mountain Pass exit on Lighthouse",
+      "• Stash a Killer's knife at the red sand container near the Cliff Descent exit on Reserve",
+      "• Stash a Killer's knife at the spruce tree next to the Climber's Trail exit on Shoreline"
+    ],
+    "rewards_lines": [
+      "• +28,000 EXP",
+      "• 275,000 Roubles",
+      "• 2× Tokarev SVT-40 7.62x54R rifle"
+    ],
+    "is_arena_only": false,
+    "level_req": 15,
+    "prereq_ids": [
+      1602
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1605,
+    "title": "The Guiding Hand - Blind Ones",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Blind_Ones",
+    "trader_name": "Jaeger",
+    "trader_order": 65,
+    "exp": 28000,
+    "primary_map": "Woods",
+    "all_maps": [
+      "Woods",
+      "Lighthouse",
+      "Reserve"
+    ],
+    "objectives_lines": [
+      "• Eliminate 2 PMC operatives without dying on Woods, Lighthouse, or Reserve"
+    ],
+    "rewards_lines": [
+      "• +28,000 EXP",
+      "• 275,000 Roubles"
+    ],
+    "is_arena_only": false,
+    "level_req": 15,
+    "prereq_ids": [
+      1602
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1606,
+    "title": "The Guiding Hand - Master of The Dark",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Master_of_The_Dark",
+    "trader_name": "Jaeger",
+    "trader_order": 66,
+    "exp": 28000,
+    "primary_map": "Woods",
+    "all_maps": [
+      "Woods",
+      "Interchange",
+      "Lighthouse",
+      "Customs"
+    ],
+    "objectives_lines": [
+      "• Eliminate 3 any target during 22:00 to 06:00 on Woods",
+      "• Eliminate 3 any target during 22:00 to 06:00 on Interchange",
+      "• Eliminate 3 any target during 22:00 to 06:00 on Lighthouse",
+      "• Eliminate 3 any target during 22:00 to 06:00 on Customs"
+    ],
+    "rewards_lines": [
+      "• +28,000 EXP",
+      "• 275,000 Roubles",
+      "• 2× SV-98 7.62x54R bolt-action sniper rifle (variant OV)"
+    ],
+    "is_arena_only": false,
+    "level_req": 15,
+    "prereq_ids": [
+      1602
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1607,
+    "title": "The Guiding Hand - Invitation",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Invitation",
+    "trader_name": "Jaeger",
+    "trader_order": 67,
+    "exp": 65000,
+    "primary_map": "End of the Line",
+    "all_maps": [
+      "End of the Line",
+      "Woods"
+    ],
+    "objectives_lines": [
+      "• Use the transit from Woods to End of the Line",
+      "• Follow the symbols and find Boris",
+      "• Find Boris's last message",
+      "• (Optional) Investigate the place where Povodyr held his prisoners and torture room",
+      "• Locate, obtain and hand over the Rostekhnadzor report on the facility beneath the mountain",
+      "• (Optional) Locate and obtain a Tunnel map providing direct access to the bunker",
+      "• Locate, obtain and hand over the internal TerraGroup data on the facility"
+    ],
+    "rewards_lines": [
+      "• +65,000 EXP",
+      "• 400,000 Roubles",
+      "• 2× Grizzly medical kit",
+      "• Unlocks direct access to End of the Line (requires Tunnel map)"
+    ],
+    "is_arena_only": false,
+    "level_req": 15,
+    "prereq_ids": [
+      1603,
+      1604,
+      1605,
+      1606
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1608,
+    "title": "The Guiding Hand - Price of Scientific Discovery",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Price_of_Scientific_Discovery",
+    "trader_name": "Prapor",
+    "trader_order": 61,
+    "exp": 65000,
+    "primary_map": "End of the Line",
+    "all_maps": [
+      "End of the Line"
+    ],
+    "objectives_lines": [
+      "• Eliminate 5 Povodyr's followers",
+      "• Search the laboratory lobby on End of the Line",
+      "• Search the laboratory checkpoint on End of the Line",
+      "• Search the laboratory operating room on End of the Line",
+      "• Locate, obtain and hand over a clue about where the documents might be"
+    ],
+    "rewards_lines": [
+      "• +65,000 EXP",
+      "• 400,000 Roubles",
+      "• 1× S I C C organizational pouch"
+    ],
+    "is_arena_only": false,
+    "level_req": 15,
+    "prereq_ids": [
+      1607
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1609,
+    "title": "Junction Station",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Junction_Station",
+    "trader_name": "Ragman",
+    "trader_order": 57,
+    "exp": 28000,
+    "primary_map": "End of the Line",
+    "all_maps": [
+      "End of the Line"
+    ],
+    "objectives_lines": [
+      "• Find the item in raid: NODE-3 logistics hub invoices",
+      "• Hand over the found items"
+    ],
+    "rewards_lines": [
+      "• +28,000 EXP",
+      "• 275,000 Roubles",
+      "• 1× Gruppa 99 T30 backpack (Black)"
+    ],
+    "is_arena_only": false,
+    "level_req": 15,
+    "prereq_ids": [
+      1607
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1610,
+    "title": "Risk Management",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Risk_Management",
+    "trader_name": "Peacekeeper",
+    "trader_order": 50,
+    "exp": 28000,
+    "primary_map": "End of the Line",
+    "all_maps": [
+      "End of the Line"
+    ],
+    "objectives_lines": [
+      "• Find the item in raid: 2 NODE-3 facility server",
+      "• Hand over the found items"
+    ],
+    "rewards_lines": [
+      "• +28,000 EXP",
+      "• 1,650 Euros",
+      "• 1× HK G36 5.56x45 assault rifle"
+    ],
+    "is_arena_only": false,
+    "level_req": 15,
+    "prereq_ids": [
+      1607
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1611,
+    "title": "Strategic Reserve - Reconnaissance",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Strategic_Reserve_-_Reconnaissance",
+    "trader_name": "Prapor",
+    "trader_order": 62,
+    "exp": 28000,
+    "primary_map": "End of the Line",
+    "all_maps": [
+      "End of the Line"
+    ],
+    "objectives_lines": [
+      "• Find the item in raid: 3 Tunnel map",
+      "• Hand over the found items"
+    ],
+    "rewards_lines": [
+      "• +28,000 EXP",
+      "• 275,000 Roubles",
+      "• 1× KBP VSK-94 9x39 rifle"
+    ],
+    "is_arena_only": false,
+    "level_req": 15,
+    "prereq_ids": [
+      1607
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1612,
+    "title": "Suspicious Med History",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Suspicious_Med_History",
+    "trader_name": "Therapist",
+    "trader_order": 46,
+    "exp": 28000,
+    "primary_map": "End of the Line",
+    "all_maps": [
+      "End of the Line"
+    ],
+    "objectives_lines": [
+      "• Hand over the found in raid item: 6 NODE-3 patient medical records"
+    ],
+    "rewards_lines": [
+      "• +28,000 EXP",
+      "• 275,000 Roubles",
+      "• 1× LBT-2670 Slim Field Med Pack (Black)"
+    ],
+    "is_arena_only": false,
+    "level_req": 15,
+    "prereq_ids": [
+      1607
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1613,
+    "title": "No One Walks Away from This Business",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/No_One_Walks_Away_from_This_Business",
+    "trader_name": "Ragman",
+    "trader_order": 58,
+    "exp": 10000,
+    "primary_map": "Customs",
+    "all_maps": [
+      "Customs",
+      "Shoreline"
+    ],
+    "objectives_lines": [
+      "• Mark the Trailer Park extract with an MS2000 Marker on Customs",
+      "• Mark the Road to Customs extract with an MS2000 Marker on Shoreline",
+      "• Locate and obtain Ragman's case marked by the GPS",
+      "• Hand over the case",
+      "• Eliminate 10 Scavs at the cottage village on Shoreline"
+    ],
+    "rewards_lines": [
+      "• +10,000 EXP",
+      "• Ragman Rep +0.25",
+      "• 165,000 Roubles"
+    ],
+    "is_arena_only": false,
+    "level_req": 17,
+    "prereq_ids": [],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1614,
+    "title": "Reshaping the Market",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Reshaping_the_Market",
+    "trader_name": "Peacekeeper",
+    "trader_order": 51,
+    "exp": 0,
+    "primary_map": "Cualquier Mapa",
+    "all_maps": [],
+    "objectives_lines": [
+      "• Hand over the item: Expeditionary fuel tank (100% resource)",
+      "• Hand over the item: Metal fuel tank (100% resource)"
+    ],
+    "rewards_lines": [
+      "• Unlocks the Flea Market for everyone playing Season 2: UNTAR Control",
+      "• Unlocks achievement Peace Market"
+    ],
+    "is_arena_only": false,
+    "level_req": 1,
+    "prereq_ids": [],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1615,
+    "title": "Peace Begins with Me",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Peace_Begins_with_Me",
+    "trader_name": "Peacekeeper",
+    "trader_order": 52,
+    "exp": 8000,
+    "primary_map": "Ground Zero",
+    "all_maps": [
+      "Ground Zero",
+      "Customs",
+      "Interchange",
+      "Lighthouse",
+      "Shoreline",
+      "Streets of Tarkov",
+      "Woods"
+    ],
+    "objectives_lines": [
+      "• Eliminate 5 Scavs on Ground Zero, Interchange, Streets of Tarkov, Customs, Woods, Shoreline or Lighthouse",
+      "• Do not attack UNTAR officers"
+    ],
+    "rewards_lines": [
+      "• +8,000 EXP",
+      "• 150 Euros",
+      "• 1× Colt M4A1 5.56x45 assault rifle"
+    ],
+    "is_arena_only": false,
+    "level_req": 1,
+    "prereq_ids": [],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1616,
+    "title": "Lay the Cable",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Lay_the_Cable",
+    "trader_name": "Peacekeeper",
+    "trader_order": 53,
+    "exp": 13000,
+    "primary_map": "Customs",
+    "all_maps": [
+      "Customs",
+      "Interchange"
+    ],
+    "objectives_lines": [
+      "• Stash any Electronics or Energy Elements item at the tables near the Ural truck at the Customs transit on Interchange",
+      "• Stash any Electronics or Energy Elements item in the storage area of the UNTAR camp south of ULTRA mall on Interchange",
+      "• Stash any Electronics or Energy Elements item at the UN Checkpoint extract on Customs",
+      "• Stash any Electronics or Energy Elements item in the shack at the UNTAR observation post above new gas station on Customs",
+      "• Do not attack UNTAR officers"
+    ],
+    "rewards_lines": [
+      "• +13,000 EXP",
+      "• 750 Euros",
+      "• 2× Bottle of Dan Jackiel whiskey"
+    ],
+    "is_arena_only": false,
+    "level_req": 1,
+    "prereq_ids": [
+      1615
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1617,
+    "title": "Rerouting...",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Rerouting...",
+    "trader_name": "Peacekeeper",
+    "trader_order": 54,
+    "exp": 14000,
+    "primary_map": "Woods",
+    "all_maps": [
+      "Woods"
+    ],
+    "objectives_lines": [
+      "• Locate and obtain the UNTAR mobile unit's intelligence reports on Woods",
+      "• Hand over the item",
+      "• Eliminate any 10 targets on Woods",
+      "• Do not attack UNTAR officers"
+    ],
+    "rewards_lines": [
+      "• +14,000 EXP",
+      "• 1,050 Euros"
+    ],
+    "is_arena_only": false,
+    "level_req": 1,
+    "prereq_ids": [
+      1616
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1618,
+    "title": "Decapitate the Hydra",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Decapitate_the_Hydra",
+    "trader_name": "Peacekeeper",
+    "trader_order": 55,
+    "exp": 35000,
+    "primary_map": "Cualquier Mapa",
+    "all_maps": [],
+    "objectives_lines": [
+      "• Locate and neutralize any 3 Bosses (Not including Santa Claus)"
+    ],
+    "rewards_lines": [
+      "• +35,000 EXP",
+      "• Unlocks purchase of AFAK tactical individual first aid kit at Peacekeeper LL1",
+      "• Unlocks purchase of Surv12 field surgical kit at Peacekeeper LL1"
+    ],
+    "is_arena_only": false,
+    "level_req": 1,
+    "prereq_ids": [
+      1617
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1619,
+    "title": "In and Out (UNTAR Control)",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/In_and_Out_(UNTAR_Control)",
+    "trader_name": "Peacekeeper",
+    "trader_order": 56,
+    "exp": 35000,
+    "primary_map": "Reserve",
+    "all_maps": [
+      "Reserve"
+    ],
+    "objectives_lines": [
+      "• Stash an RB-PSP1 key or RB-PSP2 key in the lockers between the PSP Warehouse on Reserve",
+      "• Stash an RB-PSV1 key or RB-PSV2 key in the yellow forklift near the PSV2 Warehouse on Reserve",
+      "• Survive and extract from Reserve through the Exit to Woods"
+    ],
+    "rewards_lines": [
+      "• +35,000 EXP",
+      "• 294,560 Roubles (with Intelligence Center LL1)"
+    ],
+    "is_arena_only": false,
+    "level_req": 1,
+    "prereq_ids": [
+      1617
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1620,
+    "title": "Full Disclosure",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Full_Disclosure",
+    "trader_name": "Peacekeeper",
+    "trader_order": 57,
+    "exp": 35000,
+    "primary_map": "Cualquier Mapa",
+    "all_maps": [],
+    "objectives_lines": [
+      "• Find and hand over 10 Scav weapons not associated with UNTAR in raid",
+      "• Find and hand over 10 Scav body armors not associated with UNTAR in raid",
+      "• Find and hand over 10 Scav backpacks not associated with UNTAR in raid",
+      "• Find and hand over 10 Scav chest rigs or plate carriers not associated with UNTAR in raid",
+      "• Find and hand over 10 face masks in raid"
+    ],
+    "rewards_lines": [
+      "• +35,000 EXP",
+      "• 1,893 Euros",
+      "• 2× TerraGroup Labs access keycard",
+      "• Unlocks purchase of GIAT FAMAS G2 5.56x45 assault rifle at Peacekeeper LL3",
+      "• Unlocks purchase of Propital regenerative stimulant injector at Peacekeeper LL1"
+    ],
+    "is_arena_only": false,
+    "level_req": 1,
+    "prereq_ids": [
+      1618
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1621,
+    "title": "Undesirable Elements",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Undesirable_Elements",
+    "trader_name": "Peacekeeper",
+    "trader_order": 58,
+    "exp": 3000,
+    "primary_map": "Cualquier Mapa",
+    "all_maps": [],
+    "objectives_lines": [
+      "• Eliminate 30 Scavs while using 5.56x45 caliber weapons"
+    ],
+    "rewards_lines": [
+      "• +3,000 EXP",
+      "• 2× Twitch UNTAR CONTROL 2027 case (Rare)"
+    ],
+    "is_arena_only": false,
+    "level_req": 1,
+    "prereq_ids": [
+      1615
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1622,
+    "title": "A Package for Good People",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/A_Package_for_Good_People",
+    "trader_name": "Peacekeeper",
+    "trader_order": 59,
+    "exp": 3000,
+    "primary_map": "Cualquier Mapa",
+    "all_maps": [],
+    "objectives_lines": [
+      "• Assemble and hand over an HK G36 with a SilencerCo Hybrid 46 suppressor, Walther MRS reflex sight, and black Magpul RVG foregrip",
+      "• Hand over any UNTAR helmet",
+      "• Hand over any UNTAR body armor"
+    ],
+    "rewards_lines": [
+      "• +3,000 EXP",
+      "• 3× Twitch UNTAR CONTROL 2027 case (Rare)"
+    ],
+    "is_arena_only": false,
+    "level_req": 1,
+    "prereq_ids": [
+      1621
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1623,
+    "title": "Supply Disruptions",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Supply_Disruptions",
+    "trader_name": "Prapor",
+    "trader_order": 63,
+    "exp": 3000,
+    "primary_map": "Cualquier Mapa",
+    "all_maps": [],
+    "objectives_lines": [
+      "• Hand over any 5 5.45x39, 7.62x39, or 7.62x54R ammo packs"
+    ],
+    "rewards_lines": [
+      "• +3,000 EXP",
+      "• 2× Twitch UNTAR CONTROL 2027 case (Common)"
+    ],
+    "is_arena_only": false,
+    "level_req": 1,
+    "prereq_ids": [
+      1621
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1624,
+    "title": "Empty Shelves",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Empty_Shelves",
+    "trader_name": "Therapist",
+    "trader_order": 47,
+    "exp": 3000,
+    "primary_map": "Cualquier Mapa",
+    "all_maps": [],
+    "objectives_lines": [
+      "• Hand over any 10 found in raid medicine items"
+    ],
+    "rewards_lines": [
+      "• +3,000 EXP",
+      "• 2× Twitch UNTAR CONTROL 2027 case (Common)"
+    ],
+    "is_arena_only": false,
+    "level_req": 1,
+    "prereq_ids": [
+      1621
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1625,
+    "title": "Shortage (Winter Drops 2027)",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Shortage_(Winter_Drops_2027)",
+    "trader_name": "Ragman",
+    "trader_order": 59,
+    "exp": 3000,
+    "primary_map": "Cualquier Mapa",
+    "all_maps": [],
+    "objectives_lines": [
+      "• Hand over any 7 found in raid backpacks"
+    ],
+    "rewards_lines": [
+      "• +3,000 EXP",
+      "• 2× Twitch UNTAR CONTROL 2027 case (Common)"
+    ],
+    "is_arena_only": false,
+    "level_req": 1,
+    "prereq_ids": [
+      1621
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1626,
+    "title": "Winter Stockpile",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Winter_Stockpile",
+    "trader_name": "Jaeger",
+    "trader_order": 68,
+    "exp": 3000,
+    "primary_map": "Cualquier Mapa",
+    "all_maps": [],
+    "objectives_lines": [
+      "• Hand over any 5 found in raid canned food"
+    ],
+    "rewards_lines": [
+      "• +3,000 EXP",
+      "• 2× Twitch UNTAR CONTROL 2027 case (Common)"
+    ],
+    "is_arena_only": false,
+    "level_req": 1,
+    "prereq_ids": [
+      1621
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
+  },
+  {
+    "id": 1627,
+    "title": "Who's in Charge Here",
+    "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Who%27s_in_Charge_Here",
+    "trader_name": "Peacekeeper",
+    "trader_order": 60,
+    "exp": 10000,
+    "primary_map": "Streets of Tarkov",
+    "all_maps": [
+      "Streets of Tarkov"
+    ],
+    "objectives_lines": [
+      "• Locate and neutralize Kaban"
+    ],
+    "rewards_lines": [
+      "• +10,000 EXP",
+      "• 2× Twitch UNTAR CONTROL 2027 case (Epic)"
+    ],
+    "is_arena_only": false,
+    "level_req": 1,
+    "prereq_ids": [
+      1622,
+      1623,
+      1624,
+      1625,
+      1626
+    ],
+    "is_lightkeeper": false,
+    "is_kappa": false
   }
 ]

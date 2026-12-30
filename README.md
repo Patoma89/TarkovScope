@@ -55,9 +55,9 @@
 El proyecto sigue una separación estricta de responsabilidades (Clean Architecture & SOLID):
 
 - **`core/`**: Lógica de negocio pura, cálculo de stats balísticos, exportadores, esquemas SQLite, puente `web_api` y sincronización GraphQL. Cero dependencias de interfaz gráfica (100% testeable).
-- **`web_ui/` + `TTC_v2.py`**: Interfaz principal **Next-Gen v3.0** acelerada por GPU sobre WebView2 (`pywebview`), con perfiles independientes PvP/PvE/Seasonal, Quest Planner, Lightkeeper, Icebreaker y Terminal modulares, reloj de Cultistas en vivo y atajo global `Ctrl+Alt+T`.
+- **`web_ui/` + `TTC_v2.py`**: Interfaz principal **Next-Gen v3.2** frameless acelerada por GPU sobre WebView2 (`pywebview`), actualizada a **EFT Patch 1.4.0.1 (486 quests, Season 2: UNTAR Control & End of the Line)**, con tipografía local offline, sidebar colapsable (`Ctrl+B`), Command Palette Pro (`Ctrl+K`), gráfico balístico interactivo, Slide-Over Drawer, perfiles independientes PvP/PvE/Seasonal, reloj de Cultistas en vivo, Modo In-Raid HUD compacto (`Ctrl+Shift+R`) y atajo global `Ctrl+Alt+T`.
 - **`ui/` + `TarkovScope.py`**: Interfaz clásica de escritorio construida con CustomTkinter, modales tácticos, renderizado en lotes (*batch rendering*) y paleta táctica unificada (`THEME`).
-- **`tests/`**: Suite exhaustiva de pruebas unitarias y de integración (170 tests automáticos).
+- **`tests/`**: Suite exhaustiva de pruebas unitarias y de integración (195 tests automáticos).
 
 ---
 
@@ -85,7 +85,7 @@ pip install -r requirements.txt
 
 #### Iniciar la Aplicación
 
-- **v2.1 Next-Gen (GPU WebView2 — Recomendado):** Haz doble clic en `Ejecutar_TTC_v2.bat` o ejecuta:
+- **v3.2 Next-Gen Frameless (GPU WebView2 — Recomendado):** Haz doble clic en `Ejecutar_TTC_v2.bat` o ejecuta:
   ```bash
   python TTC_v2.py
   ```

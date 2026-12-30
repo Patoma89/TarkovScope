@@ -1,9 +1,12 @@
 """Tests del Quest Tracker: dataset de rutas de tarkov.dev, proyección y planificador de rutas."""
 import itertools
 import os
+import shutil
 import tempfile
 import unittest
 
+from core.config import DB_PATH
+from core.datastore import DataStore
 from core.quest_route_data import (
     FOREIGN_EXTRACTS_BY_MAP,
     _build_map_entry,
@@ -235,8 +238,22 @@ class TestPlanner(unittest.TestCase):
 
 
 class TestExtractDataAndRoutingRegression(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp_dir = tempfile.TemporaryDirectory()
+        cls._tmp_db = os.path.join(cls._tmp_dir.name, "tarkov_data.db")
+        if os.path.isfile(DB_PATH):
+            shutil.copy2(DB_PATH, cls._tmp_db)
+        cls._ds = DataStore(db_path=cls._tmp_db)
+        cls._ds.ensure_loaded()
+        cls._api = TTCWebAPI(datastore=cls._ds, db_path=cls._tmp_db)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp_dir.cleanup()
+
     def test_customs_bad_rep_evidence_route_uses_valid_pmc_extract(self):
-        api = TTCWebAPI()
+        api = self._api
         plan = api.compute_optimal_route("customs", ["Bad Rep Evidence"], -1)
         self.assertTrue(plan["ok"])
         ext_name = plan["extract_name"]
@@ -300,7 +317,7 @@ class TestExtractDataAndRoutingRegression(unittest.TestCase):
         for expected in ("Dorm room 314 marked key", "Machinery key", "Portable bunkhouse key", "ZB-1013 key"):
             self.assertIn(expected, customs_keys)
 
-        detail = TTCWebAPI().get_map_detail("customs")
+        detail = self._api.get_map_detail("customs")
         poi_names = {p.get("name") for p in detail.get("pois_on_map") or []}
         self.assertIn("Dorm room 314 marked key", poi_names)
         self.assertNotIn("Puerta con Llave", poi_names)
@@ -318,7 +335,7 @@ class TestExtractDataAndRoutingRegression(unittest.TestCase):
         self.assertGreaterEqual(with_desc / tot, 0.95)
 
     def test_multi_map_quests_any_location_and_lightkeeper_maps(self):
-        api = TTCWebAPI()
+        api = self._api
         quests_by_title = {q["title"]: q for q in api._ds().get_quests(progression_mode="ALL")}
 
         delivery = api.get_quest_guide(quests_by_title["Delivery From the Past"]["id"])
@@ -365,9 +382,7 @@ class TestExtractDataAndRoutingRegression(unittest.TestCase):
                 self.assertTrue(os.path.isfile(os.path.join(repo_root, rel)), rf["url"])
         for sid in ("ttl_04", "ttl_05", "ttl_07"):
             refs = steps_by_id[sid]["references"]
-            self.assertEqual(len(refs), 1)
-            self.assertNotIn("LightkeeperMap", refs[0]["url"])
-            self.assertNotIn("customs", refs[0]["url"])
+            self.assertEqual(len(refs), 0)
 
         # Base route maps use crisp 2D SVGs for all 9 outdoor maps + HD illustrated map mode in Mapas 2D
         import json as _json

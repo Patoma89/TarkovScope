@@ -68,8 +68,10 @@ class TestPalette(unittest.TestCase):
             theme.apply_ui_skin("labs_nvg")
             self.assertEqual(tab_quests.C_BG_DEEP, config.THEME_SKINS["labs_nvg"]["bg_deep"])
             self.assertEqual(tab_quests.C_BG_DARKEST, config.THEME_SKINS["labs_nvg"]["bg_darkest"])
-            theme.apply_ui_skin("tarkov_classic")
-            self.assertEqual(tab_quests.C_BG_DEEP, config.THEME_SKINS["tarkov_classic"]["bg_deep"])
+            theme.apply_ui_skin("kord_breach")
+            self.assertEqual(tab_quests.C_BG_DEEP, config.THEME_SKINS["kord_breach"]["bg_deep"])
+            self.assertEqual(config.apply_skin_to_theme("modern_obsidian"), "tarkov_index_dark")
+            self.assertEqual(config.apply_skin_to_theme("terragroup_clean"), "tarkov_index_light")
         finally:
             theme.apply_ui_skin(orig_skin)
 

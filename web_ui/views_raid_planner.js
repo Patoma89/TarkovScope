@@ -211,7 +211,7 @@ window.TTCViews.renderRaidPlannerView = async function (container, initialSubtab
           <div style="border-top:1px solid var(--ti-divider);padding-top:12px">
             <div class="ti-eyebrow" style="margin-bottom:8px">METAS ACTIVAS</div>
             <div id="rp-goals-list" style="display:flex;flex-direction:column;gap:8px"></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px">
               <button class="ti-btn-dark" id="rp-add-goal" type="button" style="height:34px;justify-content:center">+ Agregar meta</button>
               <button class="ti-btn-gold" id="rp-calc-plan" type="button" style="height:34px;justify-content:center">Calcular plan</button>
             </div>
@@ -246,8 +246,8 @@ window.TTCViews.renderRaidPlannerView = async function (container, initialSubtab
         let detailHtml = "";
         if (kind === "trader") {
           detailHtml = `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
-              <select class="ti-select" data-g-trader="${idx}" style="flex:1;height:32px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+              <select class="ti-select" data-g-trader="${idx}" style="flex:1;min-width:0;height:32px">
                 ${traders.map(t => `<option value="${escapeHtml(t)}" ${t === (g.trader || "Prapor") ? "selected" : ""}>${escapeHtml(t)}</option>`).join("")}
               </select>
               <div class="ti-seg-tabs" style="padding:2px">
@@ -263,10 +263,10 @@ window.TTCViews.renderRaidPlannerView = async function (container, initialSubtab
         return `
           <div class="ti-subcard" style="padding:10px;gap:8px">
             <div style="display:flex;align-items:center;gap:6px">
-              <select class="ti-select" data-g-type="${idx}" style="flex:1;height:32px;font-weight:700">
+              <select class="ti-select" data-g-type="${idx}" style="flex:1;min-width:0;height:32px;font-weight:700">
                 ${goalTypes.map(gt => `<option value="${escapeHtml(gt.key)}" ${gt.key === kind ? "selected" : ""}>${escapeHtml(gt.label)}</option>`).join("")}
               </select>
-              <button class="ti-btn-dark" data-g-del="${idx}" type="button" style="width:32px;height:32px;padding:0;justify-content:center;color:var(--ti-red)">✕</button>
+              <button class="ti-btn-dark" data-g-del="${idx}" type="button" style="width:32px;height:32px;padding:0;justify-content:center;flex-shrink:0;color:var(--ti-red)">✕</button>
             </div>
             ${detailHtml}
           </div>

@@ -15,6 +15,7 @@ from core.config import (
     BUNDLE_DIR,
     CACHE_DIR,
     DB_PATH,
+    LEGACY_SKIN_FALLBACK,
     READONLY_CACHE_DIR,
     SOCIAL_LINKS,
     THEME_SKIN_META,
@@ -112,10 +113,16 @@ class TTCWebAPI(
         datastore: Optional[DataStore] = None,
         db_path: Optional[str] = None,
         on_toggle_topmost: Optional[Callable[[bool], None]] = None,
+        on_window_action: Optional[Callable[[str, Dict[str, Any]], Any]] = None,
+        frameless: bool = False,
     ) -> None:
         self._datastore = datastore
         self._db_path = db_path or (datastore.db_path if datastore is not None else DB_PATH)
         self._on_toggle_topmost = on_toggle_topmost
+        self._on_window_action = on_window_action
+        self._frameless = bool(frameless)
+        self._is_maximized = False
+        self._compact_hud = False
         self._always_on_top = False
 
     @property
@@ -131,6 +138,7 @@ class TTCWebAPI(
     def get_bootstrap(self) -> Dict[str, Any]:
         """Devuelve la configuración inicial completa y los datos del Centro de Mando."""
         skin_id = get_user_preference("ui_skin", "tarkov_index_dark", db_path=self._db_path)
+        skin_id = LEGACY_SKIN_FALLBACK.get(skin_id, skin_id)
         if skin_id not in THEME_SKINS:
             skin_id = "tarkov_index_dark"
         saved_lang = get_user_preference("ui_lang", "", db_path=self._db_path)
@@ -146,6 +154,7 @@ class TTCWebAPI(
         skins_meta = [
             {
                 "id": sid,
+                "icon": THEME_SKIN_META.get(sid, {}).get("icon", "🎨"),
                 "label": THEME_SKIN_META.get(sid, {}).get("label", sid),
                 "accent": THEME_SKINS[sid].get("accent_gold", "#D4B886"),
                 "bg": THEME_SKINS[sid].get("bg_dark", "#0B0B09"),
@@ -164,6 +173,9 @@ class TTCWebAPI(
             "sidebar_collapsed": collapsed,
             "pmc_level": pmc_level,
             "always_on_top": self._always_on_top,
+            "frameless": self._frameless,
+            "maximized": self._is_maximized,
+            "compact_hud": self._compact_hud,
             "global_hotkey": "Ctrl+Alt+T",
             "game_mode": get_active_game_mode(db_path=self._db_path),
             "game_modes": list(GAME_MODES),
@@ -444,6 +456,108 @@ class TTCWebAPI(
             except Exception:
                 pass
         return {"ok": True, "always_on_top": self._always_on_top}
+
+    def _invoke_window_action(self, action: str, payload: Optional[Dict[str, Any]] = None) -> Any:
+        if callable(self._on_window_action):
+            try:
+                return self._on_window_action(action, dict(payload or {}))
+            except Exception:
+                return None
+        return None
+
+    def window_minimize(self) -> Dict[str, Any]:
+        """Minimiza la ventana nativa frameless."""
+        self._invoke_window_action("minimize")
+        return {"ok": True}
+
+    def window_toggle_maximize(self) -> Dict[str, Any]:
+        """Alterna entre estado maximizado y restaurado en la ventana frameless."""
+        res = self._invoke_window_action("toggle_maximize")
+        if isinstance(res, dict) and "maximized" in res:
+            self._is_maximized = bool(res["maximized"])
+        else:
+            self._is_maximized = not self._is_maximized
+        return {"ok": True, "maximized": self._is_maximized}
+
+    def window_close(self) -> Dict[str, Any]:
+        """Cierra la ventana principal de la aplicación."""
+        self._invoke_window_action("close")
+        return {"ok": True}
+
+    def set_compact_hud(self, enabled: bool) -> Dict[str, Any]:
+        """Activa o desactiva el Modo In-Raid compacto (redimensionado de ventana)."""
+        self._compact_hud = bool(enabled)
+        self._invoke_window_action("set_compact_hud", {"enabled": self._compact_hud})
+        return {"ok": True, "compact_hud": self._compact_hud}
+
+    def get_raid_hud_data(self, map_key: str = "") -> Dict[str, Any]:
+        """Retorna el payload liviano del Modo In-Raid compacto desde RAM."""
+        from core.maps_data import normalize_map_key
+
+        ds = self._ds()
+        catalog = self.get_maps_catalog()
+        maps_short = [{"key": m["key"], "name": m["name"]} for m in catalog]
+        valid_keys = {m["key"] for m in maps_short}
+        req_key = normalize_map_key(map_key) if map_key else ""
+        if req_key and req_key in valid_keys:
+            active_key = req_key
+        elif "customs" in valid_keys:
+            active_key = "customs"
+        else:
+            active_key = maps_short[0]["key"] if maps_short else ""
+
+        detail = self.get_map_detail(active_key) if active_key else {"extractions": []}
+        extractions = [
+            {
+                "name": ex.get("name", ""),
+                "faction": ex.get("faction", "PMC"),
+                "is_pmc": bool(ex.get("is_pmc", not (str(ex.get("faction", "")).lower() == "scav"))),
+                "is_scav": bool(ex.get("is_scav", "scav" in str(ex.get("faction", "")).lower())),
+                "req": ex.get("req") or ex.get("notes") or "",
+            }
+            for ex in (detail.get("extractions") or [])
+        ]
+
+        correlative = ds.get_quests(progression_mode="CORRELATIVE", hide_completed=True)
+        filtered_quests = []
+        if active_key:
+            for q in correlative:
+                pm = normalize_map_key(q.get("primary_map", ""))
+                msum = str(q.get("maps_summary", "")).lower()
+                if pm == active_key or active_key in msum.replace(" ", ""):
+                    filtered_quests.append(q)
+        selected_quests = filtered_quests[:16] if filtered_quests else correlative[:12]
+        quests_out = [
+            {
+                "id": int(q.get("id", 0)),
+                "title": q.get("title", ""),
+                "trader_name": q.get("trader_name", ""),
+                "primary_map": q.get("primary_map", "Any Location"),
+                "is_completed": bool(q.get("is_completed")),
+                "is_kappa": bool(q.get("is_kappa")),
+                "objectives_lines": list(q.get("objectives_lines") or [])[:3],
+            }
+            for q in selected_quests
+        ]
+
+        try:
+            pmc_level = max(1, min(79, int(get_user_preference("pmc_level", "1", db_path=self._db_path) or 1)))
+        except (TypeError, ValueError):
+            pmc_level = 1
+
+        return {
+            "active_map": active_key,
+            "active_map_name": detail.get("name", active_key.title()),
+            "active_map_image": detail.get("image_url", ""),
+            "maps": maps_short,
+            "quests": quests_out,
+            "quests_filtered_by_map": bool(filtered_quests),
+            "extractions": extractions,
+            "preraid_checklist": get_preraid_checklist(db_path=self._db_path),
+            "raid_clock": get_tarkov_raid_times(),
+            "game_mode": get_active_game_mode(db_path=self._db_path),
+            "pmc_level": pmc_level,
+        }
 
     def global_search(self, query: str) -> List[Dict[str, Any]]:
         """Ejecuta la búsqueda global táctica (Ctrl+K) sobre todo el DataStore."""

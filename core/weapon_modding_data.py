@@ -336,6 +336,104 @@ MODDABLE_WEAPONS: Dict[str, Dict[str, Any]] = {
             }
         }
     },
+    "famas_g2": {
+        "id": "famas_g2",
+        "name": "GIAT FAMAS G2 5.56x45",
+        "caliber": "5.56x45mm NATO",
+        "category": "Rifles de Asalto",
+        "base_ergo": 48,
+        "base_recoil_v": 98,
+        "base_recoil_h": 265,
+        "base_weight_kg": 3.80,
+        "base_velocity_ms": 925,
+        "fire_rate": 1050,
+        "effective_dist_m": 450,
+        "supported_slots": ["muzzle", "foregrip", "optic", "magazine", "tactical"],
+        "default_slots": {
+            "muzzle": "muzzle_m4_birdcage",
+            "foregrip": "none",
+            "optic": "optic_eotech_exps3",
+            "magazine": "mag_stanag_30",
+            "tactical": "none",
+        },
+        "presets": {
+            "CQB Laser 1050 RPM": {
+                "muzzle": "muzzle_surefire_rc2",
+                "foregrip": "fg_fortis_shift",
+                "optic": "optic_eotech_exps3",
+                "magazine": "mag_pmag_30",
+                "tactical": "tac_an_peq15",
+            }
+        }
+    },
+    "hk_g3_sef": {
+        "id": "hk_g3_sef",
+        "name": "HK G3 SEF 7.62x51",
+        "caliber": "7.62x51mm NATO",
+        "category": "Rifles de Batalla",
+        "base_ergo": 61,
+        "base_recoil_v": 108,
+        "base_recoil_h": 250,
+        "base_weight_kg": 4.10,
+        "base_velocity_ms": 800,
+        "fire_rate": 600,
+        "effective_dist_m": 650,
+        "supported_slots": ["muzzle", "foregrip", "pistol_grip", "stock", "optic", "magazine", "tactical"],
+        "default_slots": {
+            "muzzle": "muzzle_sa58_prs",
+            "foregrip": "none",
+            "pistol_grip": "pg_std_ar",
+            "stock": "stock_magpul_ctr",
+            "optic": "optic_eotech_exps3",
+            "magazine": "mag_sa58_20",
+            "tactical": "none",
+        },
+        "presets": {
+            "SPUHR Battle Rifle": {
+                "muzzle": "muzzle_kac_qdc_762",
+                "foregrip": "fg_magpul_rvg",
+                "pistol_grip": "pg_magpul_moe_ar",
+                "stock": "stock_moe_pad",
+                "optic": "optic_vortex_razor",
+                "magazine": "mag_sa58_30",
+                "tactical": "tac_steiner_lastac",
+            }
+        }
+    },
+    "hk_417a2": {
+        "id": "hk_417a2",
+        "name": "HK 417A2 7.62x51",
+        "caliber": "7.62x51mm NATO",
+        "category": "Rifles de Batalla",
+        "base_ergo": 63,
+        "base_recoil_v": 81,
+        "base_recoil_h": 215,
+        "base_weight_kg": 4.35,
+        "base_velocity_ms": 810,
+        "fire_rate": 600,
+        "effective_dist_m": 700,
+        "supported_slots": ["muzzle", "foregrip", "pistol_grip", "stock", "optic", "magazine", "tactical"],
+        "default_slots": {
+            "muzzle": "muzzle_kac_qdc_762",
+            "foregrip": "none",
+            "pistol_grip": "pg_magpul_moe_ar",
+            "stock": "stock_magpul_ctr",
+            "optic": "optic_vortex_razor",
+            "magazine": "mag_spear_20",
+            "tactical": "none",
+        },
+        "presets": {
+            "Meta Low Recoil 7.62": {
+                "muzzle": "muzzle_kac_qdc_762",
+                "foregrip": "fg_fortis_shift",
+                "pistol_grip": "pg_magpul_moe_ar",
+                "stock": "stock_moe_pad",
+                "optic": "optic_vortex_razor",
+                "magazine": "mag_spear_20",
+                "tactical": "tac_an_peq15",
+            }
+        }
+    },
     "mk47": {
         "id": "mk47",
         "name": "CMMG Mk47 Mutant 7.62x39",
@@ -3100,9 +3198,13 @@ def _is_part_compatible(slot_name: str, part_id: str, weapon: Dict[str, Any]) ->
             return part_id.startswith("mag_spear")
         if wid == "sa58":
             return part_id in {"mag_sa58_20", "mag_sa58_30"}
+        if wid == "hk_g3_sef":
+            return part_id in {"mag_sa58_20", "mag_sa58_30"}
+        if wid == "hk_417a2":
+            return part_id in {"mag_spear_20", "mag_sa58_20"}
         if is_ak and cal_tag == "5.45":
             return part_id.startswith("mag_ak")
-        if is_556 and wid in {"m4a1", "hk416", "tx15", "adar", "scar_l", "mdr_556"}:
+        if is_556 and wid in {"m4a1", "hk416", "tx15", "adar", "scar_l", "mdr_556", "famas_g2"}:
             return part_id in {"mag_stanag_30", "mag_pmag_30", "mag_pmag_d60"}
         return False
 

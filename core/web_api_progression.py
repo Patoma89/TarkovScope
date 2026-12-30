@@ -10,6 +10,15 @@ import re
 from typing import Any, Dict, List, Optional, Tuple
 
 from core.config import CACHE_DIR, resolve_cache_read_path
+from core.end_of_the_line_data import (
+    END_OF_THE_LINE_BUNKER_QUESTS,
+    END_OF_THE_LINE_EXTRACTS,
+    END_OF_THE_LINE_META,
+    END_OF_THE_LINE_PREREQS,
+    END_OF_THE_LINE_WARNINGS,
+    GUIDING_HAND_QUESTLINE,
+    TUNNEL_MAP_SPAWNS,
+)
 from core.game_mode import get_active_game_mode
 from core.icebreaker_data import (
     ICEBREAKER_ACCESS_STEPS,
@@ -986,6 +995,33 @@ class WebAPIProgressionMixin:
             "endings_total": len(TERMINAL_ENDINGS_META),
         }
 
+    # --- EXPEDICIÓN END OF THE LINE (PATCH 1.4.0.1) ---
+
+    def get_end_of_the_line_data(self) -> Dict[str, Any]:
+        from core.bosses_data import get_boss_by_id
+
+        ds = self._ds()
+        done_by_id = {
+            int(q.get("id", 0)): bool(q.get("is_completed"))
+            for q in ds.get_quests()
+            if int(q.get("id", 0)) >= 1600
+        }
+        bunker_quests = [
+            {**bq, "is_completed": done_by_id.get(int(bq["quest_id"]), False)}
+            for bq in END_OF_THE_LINE_BUNKER_QUESTS
+        ]
+        povodyr = get_boss_by_id("povodyr")
+        return {
+            "meta": dict(END_OF_THE_LINE_META),
+            "prereqs": list(END_OF_THE_LINE_PREREQS),
+            "questline": list(GUIDING_HAND_QUESTLINE),
+            "bunker_quests": bunker_quests,
+            "tunnel_map_spawns": list(TUNNEL_MAP_SPAWNS),
+            "extracts": list(END_OF_THE_LINE_EXTRACTS),
+            "warnings": list(END_OF_THE_LINE_WARNINGS),
+            "boss": povodyr if povodyr.get("id") == "povodyr" else None,
+        }
+
     def toggle_story_quest(self, quest_id: str) -> Dict[str, Any]:
         ds = self._ds()
         new_state = ds.toggle_story_quest(str(quest_id))
@@ -1206,18 +1242,12 @@ class WebAPIProgressionMixin:
                 {"kind": "3 / 3 · Shoreline (Marked)", "kind_es": "3 / 3 · Shoreline (Marcado)", "caption": "Shoreline — Health Resort Admin 2F marked", "url": "/cache/lightkeeper/Clip_Their_Wings_Shoreline_Map.png"},
                 {"kind": "3a · Resort Admin 2F", "kind_es": "3a · Resort Admin 2F", "caption": "Shoreline — Signal jammer in Admin 2F archives", "url": "/cache/lightkeeper/Clip_Their_Wings_Shoreline_Plant.png"},
             ],
-            "ttl_04": [
-                {"kind": "Hideout / Menu", "kind_es": "Hideout / Menú", "caption": "Return to Hideout / menu and talk to Mechanic", "url": "/cache/trader_stocks/Mechanic3Stock.png"},
-            ],
-            "ttl_05": [
-                {"kind": "Trader handover", "kind_es": "Entrega Comerciante", "caption": "Hand over Amulet from Lightkeeper to Peacekeeper", "url": "/cache/trader_stocks/Peacekeeper3Stock.png"},
-            ],
+            "ttl_04": [],
+            "ttl_05": [],
             "ttl_06": [
                 {"kind": "Combat map · The Lab", "kind_es": "Mapa combate · The Lab", "caption": "The Lab — Eliminate 2 PMCs in one raid", "url": "/cache/route_maps/lab.jpg"},
             ],
-            "ttl_07": [
-                {"kind": "Trader handover", "kind_es": "Entrega Comerciante", "caption": "Hand over 2 FiR PMC dogtags (Lv.30+) to Mechanic", "url": "/cache/trader_stocks/Mechanic3Stock.png"},
-            ],
+            "ttl_07": [],
             "ttl_08": [
                 {"kind": "1 / 3 · Reserve (RB-BK)", "kind_es": "1 / 3 · Reserve (RB-BK)", "caption": "Reserve — RB-BK marked room marked on map", "url": "/cache/lightkeeper/Other_Side_Reserve_RBBK_Map.png"},
                 {"kind": "1b · Reserve (RB-PKPM)", "kind_es": "1b · Reserve (RB-PKPM)", "caption": "Reserve — RB-PKPM underground bunker marked", "url": "/cache/lightkeeper/Other_Side_Reserve_RBPKPM_Map.png"},

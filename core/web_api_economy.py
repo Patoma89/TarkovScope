@@ -39,7 +39,13 @@ from core.pmc_systems_data import (
     TRANSITS_CATALOG,
 )
 from core.provisions_health_data import HEALTH_EFFECTS_CATALOG, PROVISIONS_CATALOG
+from core.battle_pass_data import (
+    BATTLE_PASS_SEASONS,
+    compute_battle_pass_summary,
+    normalize_season_id,
+)
 from core.season_pass_docs_data import (
+    SEASON_2_UNTAR_DATA,
     SEASON_PASS_DOC_TYPES,
     SEASON_PASS_MAP_SUMMARY,
     SEASON_PASS_META,
@@ -66,7 +72,7 @@ class WebAPIEconomyMixin:
         lookup: Dict[str, str] = {}
         for it in KAPPA_COLLECTOR_ITEMS:
             nk = cls._norm_key(it.get("name", ""))
-            img_k = str(it.get("image_key", "")).lower()
+            img_k = str(it.get("icon_key") or it.get("image_key") or "").lower()
             if nk and img_k:
                 lookup[nk] = f"/cache/gear/{img_k}.png"
         for b in BARTERS_CATALOG:
@@ -359,6 +365,16 @@ class WebAPIEconomyMixin:
             d["collected"] = cnt
             total_collected += cnt
             docs.append(d)
+        done_by_id = {
+            int(q.get("id", 0)): bool(q.get("is_completed"))
+            for q in ds.get_quests()
+            if int(q.get("id", 0)) >= 1600
+        }
+        s2_copy = dict(SEASON_2_UNTAR_DATA)
+        s2_copy["seasonal_quests"] = [
+            {**sq, "is_completed": done_by_id.get(int(sq["quest_id"]), False)}
+            for sq in SEASON_2_UNTAR_DATA.get("seasonal_quests", [])
+        ]
         return {
             "meta": SEASON_PASS_META,
             "mode": mode,
@@ -366,6 +382,7 @@ class WebAPIEconomyMixin:
             "total_collected": total_collected,
             "docs": docs,
             "map_guides": SEASON_PASS_MAP_SUMMARY,
+            "season_2": s2_copy,
         }
 
     def set_season_pass_doc_count(self, doc_id: str, count: int) -> Dict[str, Any]:
@@ -382,10 +399,196 @@ class WebAPIEconomyMixin:
 
     def set_season_pass_mode(self, mode: str) -> Dict[str, Any]:
         clean = str(mode or "pvp").strip().lower()
-        if clean not in SEASON_PASS_META["daily_limits"]:
+        if clean not in ("seasonal", "pvp", "pve"):
             clean = "pvp"
         set_user_preference("bp_docs_mode", clean, db_path=self._db_path)
         return {"ok": True, "mode": clean}
+
+    # --- BATTLE PASS TRACKER NATIVO (SEASON 2 & SEASON 1) ---
+
+    def _load_bp_int_set(self, sid: str, suffix: str) -> set:
+        raw = get_user_preference(f"bp_{sid}_{suffix}", "[]", db_path=self._db_path) or "[]"
+        try:
+            arr = json.loads(raw)
+            return {int(x) for x in arr if isinstance(x, (int, str)) and str(x).isdigit()}
+        except Exception:
+            return set()
+
+    def _save_bp_int_set(self, sid: str, suffix: str, levels: set) -> None:
+        set_user_preference(
+            f"bp_{sid}_{suffix}",
+            json.dumps(sorted(int(x) for x in levels)),
+            db_path=self._db_path,
+        )
+
+    def _load_bp_claimed(self, sid: str) -> set:
+        return self._load_bp_int_set(sid, "claimed")
+
+    def _save_bp_claimed(self, sid: str, levels: set) -> None:
+        self._save_bp_int_set(sid, "claimed", levels)
+
+    def _load_bp_reqs(self, sid: str) -> Dict[str, Dict[str, int]]:
+        raw = get_user_preference(f"bp_{sid}_reqs", "{}", db_path=self._db_path) or "{}"
+        try:
+            data = json.loads(raw)
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+
+    def _save_bp_reqs(self, sid: str, reqs: Dict[str, Dict[str, int]]) -> None:
+        set_user_preference(f"bp_{sid}_reqs", json.dumps(reqs), db_path=self._db_path)
+
+    def get_battle_pass_tracker_data(self, season_id: str = "s2") -> Dict[str, Any]:
+        sid = normalize_season_id(season_id)
+        ds = self._ds()
+        doc_counts: Dict[str, int] = {}
+        for doc in SEASON_PASS_DOC_TYPES:
+            did = doc["id"]
+            cnt = ds.get_stash_count(f"bp_{sid}_doc:{did}")
+            if cnt == 0 and sid == "s1":
+                cnt = ds.get_stash_count(f"bpdoc:{did}")
+            doc_counts[did] = cnt
+
+        daily_found = ds.get_stash_count(f"bp_{sid}_daily")
+        if daily_found == 0 and sid == "s1":
+            daily_found = ds.get_stash_count("bpdoc_daily_today")
+
+        mode = get_user_preference("bp_docs_mode", "seasonal", db_path=self._db_path) or "seasonal"
+        if mode not in ("seasonal", "pvp", "pve"):
+            mode = "seasonal"
+
+        claimed = self._load_bp_claimed(sid)
+        tracked = self._load_bp_int_set(sid, "tracked")
+        ignored = self._load_bp_int_set(sid, "ignored")
+        custom_reqs = self._load_bp_reqs(sid)
+        payload = compute_battle_pass_summary(
+            sid,
+            doc_counts,
+            claimed,
+            daily_found,
+            mode,
+            tracked_levels=tracked,
+            ignored_levels=ignored,
+            custom_reqs=custom_reqs,
+        )
+        payload["ok"] = True
+        return payload
+
+    def toggle_battle_pass_reward(self, season_id: str, level: int) -> Dict[str, Any]:
+        sid = normalize_season_id(season_id)
+        lv = int(level)
+        claimed = self._load_bp_claimed(sid)
+        if lv in claimed:
+            claimed.remove(lv)
+        else:
+            claimed.add(lv)
+        self._save_bp_claimed(sid, claimed)
+        return self.get_battle_pass_tracker_data(sid)
+
+    def toggle_battle_pass_tracked(self, season_id: str, level: int) -> Dict[str, Any]:
+        sid = normalize_season_id(season_id)
+        lv = int(level)
+        tracked = self._load_bp_int_set(sid, "tracked")
+        if lv in tracked:
+            tracked.remove(lv)
+        else:
+            tracked.add(lv)
+        self._save_bp_int_set(sid, "tracked", tracked)
+        return self.get_battle_pass_tracker_data(sid)
+
+    def toggle_battle_pass_ignored(self, season_id: str, level: int) -> Dict[str, Any]:
+        sid = normalize_season_id(season_id)
+        lv = int(level)
+        ignored = self._load_bp_int_set(sid, "ignored")
+        if lv in ignored:
+            ignored.remove(lv)
+        else:
+            ignored.add(lv)
+        self._save_bp_int_set(sid, "ignored", ignored)
+        return self.get_battle_pass_tracker_data(sid)
+
+    def set_battle_pass_reward_req(
+        self,
+        season_id: str,
+        level: int,
+        doc_id: str,
+        count: int,
+    ) -> Dict[str, Any]:
+        sid = normalize_season_id(season_id)
+        lv_key = str(int(level))
+        did = str(doc_id or "").strip()
+        valid_ids = {d["id"] for d in SEASON_PASS_DOC_TYPES}
+        if did not in valid_ids:
+            return self.get_battle_pass_tracker_data(sid)
+
+        custom_reqs = self._load_bp_reqs(sid)
+        if lv_key not in custom_reqs or not isinstance(custom_reqs[lv_key], dict):
+            # Copiar default_reqs actuales como base editable para no perder los existentes
+            base: Dict[str, int] = {}
+            for rw in BATTLE_PASS_SEASONS[sid]["rewards"]:
+                if str(rw["level"]) == lv_key:
+                    for r in rw.get("default_reqs") or []:
+                        base[r["doc_id"]] = int(r["count"])
+                    break
+            custom_reqs[lv_key] = base
+
+        safe_cnt = max(0, min(99, int(count)))
+        if safe_cnt <= 0:
+            custom_reqs[lv_key].pop(did, None)
+        else:
+            custom_reqs[lv_key][did] = safe_cnt
+        self._save_bp_reqs(sid, custom_reqs)
+        return self.get_battle_pass_tracker_data(sid)
+
+    def set_battle_pass_page_claimed(self, season_id: str, page: int, claimed_flag: bool) -> Dict[str, Any]:
+        sid = normalize_season_id(season_id)
+        pg = int(page)
+        claimed = self._load_bp_claimed(sid)
+        for rw in BATTLE_PASS_SEASONS[sid]["rewards"]:
+            if int(rw["page"]) == pg:
+                lv = int(rw["level"])
+                if claimed_flag:
+                    claimed.add(lv)
+                else:
+                    claimed.discard(lv)
+        self._save_bp_claimed(sid, claimed)
+        return self.get_battle_pass_tracker_data(sid)
+
+    def set_battle_pass_doc_count(
+        self,
+        season_id: str,
+        doc_id: str,
+        count: int,
+        track_daily_delta: bool = False,
+    ) -> Dict[str, Any]:
+        sid = normalize_season_id(season_id)
+        did = str(doc_id or "").strip()
+        ds = self._ds()
+        old_cnt = ds.get_stash_count(f"bp_{sid}_doc:{did}")
+        if old_cnt == 0 and sid == "s1":
+            old_cnt = ds.get_stash_count(f"bpdoc:{did}")
+        new_cnt = max(0, min(999, int(count)))
+        ds.set_stash_count(f"bp_{sid}_doc:{did}", new_cnt)
+        if sid == "s1":
+            ds.set_stash_count(f"bpdoc:{did}", new_cnt)
+        if track_daily_delta and did != "classified_docs" and new_cnt > old_cnt:
+            cur_daily = ds.get_stash_count(f"bp_{sid}_daily")
+            if cur_daily == 0 and sid == "s1":
+                cur_daily = ds.get_stash_count("bpdoc_daily_today")
+            next_daily = min(99, cur_daily + (new_cnt - old_cnt))
+            ds.set_stash_count(f"bp_{sid}_daily", next_daily)
+            if sid == "s1":
+                ds.set_stash_count("bpdoc_daily_today", next_daily)
+        return self.get_battle_pass_tracker_data(sid)
+
+    def set_battle_pass_daily_count(self, season_id: str, count: int) -> Dict[str, Any]:
+        sid = normalize_season_id(season_id)
+        safe = max(0, min(99, int(count)))
+        ds = self._ds()
+        ds.set_stash_count(f"bp_{sid}_daily", safe)
+        if sid == "s1":
+            ds.set_stash_count("bpdoc_daily_today", safe)
+        return self.get_battle_pass_tracker_data(sid)
 
     # --- EXPORTAR / IMPORTAR PERFIL JSON ---
 

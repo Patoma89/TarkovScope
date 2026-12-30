@@ -212,9 +212,10 @@ window.TTCViews.renderMapsView = async function (container) {
       <div class="ti-panel" style="padding:12px;margin-bottom:16px">
         <div class="map-stage" id="map-stage">
           <div class="map-controls">
-            <button class="ti-btn-dark" id="map-zoom-in" type="button" style="height:32px">+</button>
-            <button class="ti-btn-dark" id="map-zoom-out" type="button" style="height:32px">−</button>
-            <button class="ti-btn-dark" id="map-zoom-reset" type="button" style="height:32px">100%</button>
+            <button class="ti-btn-dark" id="map-zoom-in" type="button" style="height:32px" title="Acercar (+)">+</button>
+            <button class="ti-btn-dark" id="map-zoom-out" type="button" style="height:32px" title="Alejar (-)">−</button>
+            <span class="map-zoom-readout" id="map-zoom-readout">${Math.round(zoom * 100)}%</span>
+            <button class="ti-btn-dark" id="map-zoom-reset" type="button" style="height:32px" title="Restablecer (0)">Reset</button>
             <button class="ti-btn-dark" id="map-lightbox-open" type="button" style="height:32px">Expandir</button>
           </div>
           <div class="map-transform" id="map-transform" style="position:relative;display:inline-block">
@@ -274,16 +275,35 @@ window.TTCViews.renderMapsView = async function (container) {
 
     const stage = container.querySelector("#map-stage");
     const tf = container.querySelector("#map-transform");
-    const applyTransform = () => { tf.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`; };
-    applyTransform();
-
+    const readout = container.querySelector("#map-zoom-readout");
     stageAbort = new AbortController();
     const sig = stageAbort.signal;
-    stage.addEventListener("wheel", (e) => { e.preventDefault(); zoom = Math.max(0.25, Math.min(3.5, zoom * (e.deltaY < 0 ? 1.14 : 0.88))); applyTransform(); }, { passive: false, signal: sig });
-    let dragging = false, sx = 0, sy = 0;
-    stage.addEventListener("mousedown", (e) => { if (e.button !== 0 || e.target.closest(".map-pin") || e.target.closest("#map-pin-dialog") || e.target.closest(".map-controls")) return; dragging = true; sx = e.clientX - panX; sy = e.clientY - panY; }, { signal: sig });
-    window.addEventListener("mousemove", (e) => { if (!dragging) return; panX = e.clientX - sx; panY = e.clientY - sy; applyTransform(); }, { signal: sig });
-    window.addEventListener("mouseup", () => { dragging = false; }, { signal: sig });
+
+    const pz = window.TTCKit?.attachSmartPanZoom
+      ? window.TTCKit.attachSmartPanZoom(stage, tf, {
+          initialZoom: zoom,
+          initialPanX: panX,
+          initialPanY: panY,
+          minZoom: 0.25,
+          maxZoom: 3.8,
+          signal: sig,
+          onZoomChange: (nz) => {
+            zoom = nz;
+            if (readout) readout.textContent = `${Math.round(nz * 100)}%`;
+          },
+        })
+      : null;
+    if (!pz) {
+      tf.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target.closest("input,textarea,select")) return;
+      if (document.querySelector(".modal-backdrop.open")) return;
+      if (e.key === "+" || e.key === "=") pz?.zoomIn?.();
+      else if (e.key === "-") pz?.zoomOut?.();
+      else if (e.key === "0") pz?.reset?.(viewMode === "illustrated" ? 0.45 : 0.78, true);
+    }, { signal: sig });
 
     let pendingPin = null;
     const pinDlg = container.querySelector("#map-pin-dialog");
@@ -323,9 +343,9 @@ window.TTCViews.renderMapsView = async function (container) {
       });
     });
 
-    container.querySelector("#map-zoom-in").addEventListener("click", () => { zoom = Math.min(3.5, zoom * 1.2); applyTransform(); });
-    container.querySelector("#map-zoom-out").addEventListener("click", () => { zoom = Math.max(0.25, zoom * 0.82); applyTransform(); });
-    container.querySelector("#map-zoom-reset").addEventListener("click", () => { zoom = 0.78; panX = 0; panY = 0; applyTransform(); });
+    container.querySelector("#map-zoom-in").addEventListener("click", () => pz?.zoomIn?.());
+    container.querySelector("#map-zoom-out").addEventListener("click", () => pz?.zoomOut?.());
+    container.querySelector("#map-zoom-reset").addEventListener("click", () => { panX = 0; panY = 0; pz?.reset?.(viewMode === "illustrated" ? 0.45 : 0.78, true); });
     container.querySelector("#map-lightbox-open").addEventListener("click", () => window.openImageLightbox?.(activeImageUrl, d.name, `${d.raid_duration} · ${d.players}`, buildPins()));
     container.querySelector("#map-mode-tactical")?.addEventListener("click", () => { if (viewMode !== "tactical") { viewMode = "tactical"; zoom = 0.78; panX = 0; panY = 0; renderViewer(); } });
     container.querySelector("#map-mode-illustrated")?.addEventListener("click", () => { if (viewMode !== "illustrated") { viewMode = "illustrated"; zoom = 0.45; panX = 0; panY = 0; renderViewer(); } });

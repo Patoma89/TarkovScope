@@ -8,7 +8,7 @@ window.TTCViews = window.TTCViews || {};
 
 const QUEST_MAPS = [
   "TODOS", "Ground Zero", "Customs", "Woods", "Factory",
-  "Interchange", "Shoreline", "Reserve", "Lighthouse", "Streets of Tarkov", "The Lab",
+  "Interchange", "Shoreline", "Reserve", "Lighthouse", "Streets of Tarkov", "The Lab", "End of the Line",
 ];
 
 function _normalizeRouteMapKey(mapName) {
@@ -27,6 +27,8 @@ function _normalizeRouteMapKey(mapName) {
     "ground zero": "groundzero",
     "streets of tarkov": "streetsoftarkov",
     "streets": "streetsoftarkov",
+    "end of the line": "endoftheline",
+    "endoftheline": "endoftheline",
   };
   return mapDict[clean] || clean.replace(/\s+/g, "");
 }
@@ -298,7 +300,7 @@ window.TTCViews.renderQuestsView = async function (container) {
                   </div>
                   <div style="flex:1;min-width:0">
                     <div style="font-size:12px;color:var(--ti-text-muted)">${escapeHtml(q.trader_name)} · Nv.${q.level_req}</div>
-                    <button type="button" data-open-q="${q.id}" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;font-size:15.5px;font-weight:700;color:var(--ti-text);line-height:1.25;margin-top:2px">${escapeHtml(q.title)}</button>
+                    <button type="button" data-open-q="${q.id}" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;font-family:var(--font-sans);font-size:15.5px;font-weight:700;color:var(--ti-text);line-height:1.25;margin-top:2px;max-width:100%;overflow-wrap:break-word">${escapeHtml(q.title)}</button>
                     <div style="font-size:12px;color:var(--ti-green);margin-top:4px">Dossier y guía disponible</div>
                   </div>
                   <button class="ti-check-btn ${q.is_completed ? "checked" : ""}" data-toggle-q="${q.id}" type="button" title="${q.is_completed ? "Completada" : "Marcar completada"}">${window.TI.check}</button>
@@ -311,9 +313,10 @@ window.TTCViews.renderQuestsView = async function (container) {
                 </div>
 
                 <div style="margin-top:auto;display:flex;flex-direction:column;gap:6px">
-                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:8px;flex-wrap:wrap;row-gap:6px">
                     <span style="color:var(--ti-text-dim)">${objCount} objetivo(s)</span>
-                    <span style="color:var(--ti-gold);font-weight:700;font-family:var(--font-mono)">${q.exp ? `+${q.exp.toLocaleString("es-AR")} XP` : ""}</span>
+                    <button class="wb-slot-explore-btn" data-quick-q="${q.id}" type="button" title="Vista rápida en panel lateral">Dossier rápido</button>
+                    <span style="color:var(--ti-gold);font-weight:700;font-family:var(--font-mono);margin-left:auto;white-space:nowrap">${q.exp ? `+${q.exp.toLocaleString("es-AR")} XP` : ""}</span>
                   </div>
                   <div class="ti-progress-track"><div class="ti-progress-fill" style="width:${q.is_completed ? 100 : 0}%"></div></div>
                 </div>
@@ -359,6 +362,53 @@ window.TTCViews.renderQuestsView = async function (container) {
     });
     container.querySelectorAll("[data-open-q]").forEach(btn => {
       btn.addEventListener("click", () => { selectedQuestId = Number(btn.dataset.openQ); renderDetail(selectedQuestId); });
+    });
+    container.querySelectorAll("[data-quick-q]").forEach(btn => {
+      btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (!window.TTCKit?.openDrawer) return;
+        const qid = Number(btn.dataset.quickQ);
+        window.TTCKit.openDrawer({
+          eyebrow: "QUEST DOSSIER",
+          title: "Cargando…",
+          html: `<div class="ttc-skeleton" style="height:120px"></div><div class="ttc-skeleton" style="height:90px"></div>`,
+        });
+        const res = await window.pywebview.api.get_quest_guide(qid);
+        if (!res?.ok) { window.TTCKit.closeDrawer(); return; }
+        const q = res.quest;
+        const g = res.guide || {};
+        const steps = g.walkthrough_steps || [];
+        window.TTCKit.openDrawer({
+          eyebrow: `${q.trader_name || ""} · Nv.${q.level_req || 1} · ${q.primary_map || ""}`,
+          title: q.title,
+          subtitle: q.exp ? `+${q.exp.toLocaleString("es-AR")} XP` : "",
+          badge: q.is_kappa ? `<span class="ti-badge gold">Kappa</span>` : (q.is_completed ? `<span class="ti-badge green">Hecha</span>` : ""),
+          html: `
+            <div class="ti-subcard">
+              <div class="ti-eyebrow" style="margin:0">OBJETIVOS</div>
+              <ul style="margin:0 0 0 18px;font-size:12.8px;color:var(--ti-text-soft);line-height:1.6">${(q.objectives_lines || []).map(l => `<li>${escapeHtml(l)}</li>`).join("") || "<li>Revisar en el juego.</li>"}</ul>
+            </div>
+            ${steps.length ? `<div class="ti-subcard"><div class="ti-eyebrow" style="margin:0;color:var(--ti-green)">WALKTHROUGH</div><ol style="margin:0 0 0 18px;font-size:12.5px;color:var(--ti-text-soft);line-height:1.6">${steps.map(s => `<li style="margin-bottom:4px">${escapeHtml(typeof s === "string" ? s : (s.detail || s.title || ""))}</li>`).join("")}</ol></div>` : ""}
+            ${(q.rewards_lines || []).length ? `<div class="ti-subcard"><div class="ti-eyebrow" style="margin:0;color:var(--ti-blue)">RECOMPENSAS</div><div style="font-size:12.5px;color:var(--ti-text-soft)">${escapeHtml(q.rewards_lines.join(" · "))}</div></div>` : ""}
+          `,
+          actionsHtml: `
+            <button class="${q.is_completed ? "ti-btn-dark" : "ti-btn-gold"}" id="dr-q-toggle" type="button">${q.is_completed ? "Desmarcar" : "✓ Marcar completada"}</button>
+            <button class="ti-btn-dark" id="dr-q-full" type="button">Abrir ficha completa →</button>
+          `,
+          onMount: (panel, close) => {
+            panel.querySelector("#dr-q-toggle")?.addEventListener("click", async () => {
+              const t = await window.pywebview.api.toggle_quest_synced(qid);
+              if (t?.ok) {
+                if (t.command_center) window.renderCommandCenter?.(t.command_center);
+                close();
+                renderList();
+                showToast(t.is_completed ? "✓ Misión completada" : "↩ Misión desmarcada");
+              }
+            });
+            panel.querySelector("#dr-q-full")?.addEventListener("click", () => { close(); selectedQuestId = qid; renderDetail(qid); });
+          },
+        });
+      });
     });
   }
 
@@ -605,7 +655,7 @@ window.TTCViews.renderStoryView = async function (container) {
           <div style="width:128px;height:128px;border-radius:10px;overflow:hidden;border:1px solid var(--ti-border-strong);background:var(--ti-inset);flex-shrink:0">
             <img src="/cache/avatars/lightkeeper.png" alt="Lightkeeper" style="width:100%;height:100%;object-fit:cover" />
           </div>
-          <div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:8px">
+          <div style="flex:1;min-width:min(260px,100%);display:flex;flex-direction:column;gap:8px">
             <div class="ti-eyebrow" style="color:var(--ti-gold);margin:0">PROGRESSION GUIDE / LIGHTHOUSE</div>
             <h2 style="font-size:22px;font-weight:800;margin:0;color:var(--ti-text)">Unlock Lightkeeper — To the Light</h2>
             <p style="margin:0;font-size:13px;color:var(--ti-text-muted);line-height:1.5">${isEn
@@ -934,7 +984,7 @@ window.TTCViews.renderLightkeeperView = async function (container) {
 
         <!-- Unlock Lightkeeper editorial hero + reference portrait right (Screenshot #2) -->
         <div class="ti-card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
-          <div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:8px">
+          <div style="flex:1;min-width:min(260px,100%);display:flex;flex-direction:column;gap:8px">
             <div class="ti-eyebrow" style="color:var(--ti-gold);margin:0">LIGHTKEEPER ACCESS / TO THE LIGHT</div>
             <h1 class="ti-page-title" style="margin:0">Unlock Lightkeeper</h1>
             <p class="ti-page-sub" style="margin:0">${escapeHtml(isEn ? (meta.patch_note || "The reworked access chain introduced in patch 1.1.5.0.") : (meta.patch_note_es || "Cadena de acceso rediseñada introducida en el parche 1.1.5.0."))}</p>
@@ -944,7 +994,7 @@ window.TTCViews.renderLightkeeperView = async function (container) {
               <span class="ti-badge gold">To the Light: ${doneSteps} / ${steps.length}</span>
             </div>
           </div>
-          <div class="ti-subcard" style="align-items:center;width:220px;padding:14px">
+          <div class="ti-subcard" style="align-items:center;width:min(220px,100%);flex-shrink:0;padding:14px">
             <div style="width:92px;height:92px;border-radius:10px;overflow:hidden;border:1px solid var(--ti-border-strong)">
               <img src="${escapeHtml(meta.avatar_url || "/cache/avatars/lightkeeper.png")}" alt="Lightkeeper" style="width:100%;height:100%;object-fit:cover" />
             </div>
@@ -967,8 +1017,51 @@ window.TTCViews.renderLightkeeperView = async function (container) {
           </div>
         </div>
 
-        <!-- Location screenshots and maps (Screenshot #3) -->
+        <!-- Lightkeeper questline 3-col route grid (elegir quest primero) -->
+        <div class="ti-card" id="lk-ttl-section">
+          <div class="ti-section-head">
+            <div>
+              <h2 class="ti-section-title">📖 ${isEn ? "Lightkeeper questline" : "Cadena de misiones de Lightkeeper"}</h2>
+              <p class="ti-section-sub">${isEn ? "Select a quest to inspect its walkthrough, objectives and reference gallery below." : "Elegí una misión para ver su guía, objetivos y capturas de ubicación abajo."}</p>
+            </div>
+            <span class="ti-badge">${doneSteps} / ${steps.length}</span>
+          </div>
+          <div class="ti-lk-route-grid">
+            ${steps.map((st, idx) => {
+              const isCur = st.id === currentStep.id;
+              return `
+                <div class="ti-lk-route-card ${isCur ? "is-current" : ""} ${st.completed ? "is-done" : ""}" data-lk-open="${escapeHtml(st.id)}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+                    <span style="font-size:11.5px;color:${isCur ? "var(--ti-gold)" : "var(--ti-text-muted)"};font-weight:700">
+                      ${isCur ? (isEn ? "Current quest" : "Misión seleccionada") : `Main route · ${idx + 1}`}
+                    </span>
+                    <button class="ti-check-btn ${st.completed ? "checked" : ""}" data-lk-chk="${escapeHtml(st.id)}" type="button" style="width:24px;height:24px" title="Toggle">${window.TI.check}</button>
+                  </div>
+                  <strong style="font-size:14px;color:var(--ti-text)">To the Light — ${escapeHtml(st.title)}</strong>
+                  <div style="font-size:12px;color:var(--ti-text-muted)">${escapeHtml(st.trader)} · ${escapeHtml(st.location_label)}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <!-- Active quest details first, then reference screenshots and maps -->
         <div class="ti-card" id="lk-refs-card">
+          <div class="ti-subcard" id="lk-active-step-card" style="border-color:var(--ti-gold)">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+              <div>
+                <strong style="font-size:16px;color:var(--ti-gold)">To the Light — ${escapeHtml(currentStep.title || "")}</strong>
+                <div style="font-size:12px;color:var(--ti-text-muted)">${escapeHtml(currentStep.trader || "")} · ${escapeHtml(currentStep.location_label || "")}</div>
+              </div>
+              <button class="filter-pill ${currentStep.completed ? "active" : ""}" data-lk-chk="${escapeHtml(currentStep.id || "")}" type="button">
+                ${currentStep.completed ? (isEn ? "✓ Step Completed" : "✓ Paso Completado") : (isEn ? "Mark Step Completed" : "Marcar Paso Completado")}
+              </button>
+            </div>
+            ${curWalk ? `<div style="font-size:13px;color:var(--ti-text-soft);line-height:1.55">${escapeHtml(curWalk)}</div>` : ""}
+            ${curObjs.length ? `<ul style="margin:2px 0 0 18px;font-size:12.5px;color:var(--ti-text-muted);line-height:1.55">${curObjs.map(o => `<li>${escapeHtml(o)}</li>`).join("")}</ul>` : ""}
+            ${(currentStep.items_required || []).length ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${currentStep.items_required.map(it => `<span class="ti-badge">${escapeHtml(it)}</span>`).join("")}</div>` : ""}
+          </div>
+
           <div class="ti-section-head">
             <div>
               <div class="ti-eyebrow" style="margin:0">🗺 ${isEn ? "Location screenshots and maps" : "Capturas de ubicación y mapas"} — <span style="color:var(--ti-gold)">${escapeHtml(currentStep.title || "")}</span></div>
@@ -996,49 +1089,6 @@ window.TTCViews.renderLightkeeperView = async function (container) {
               ${isEn ? "This step takes place in Hideout or Traders — no raid map required." : "Este paso se completa en tu Hideout o con Comerciantes — no requiere mapa de incursión."}
             </div>
           `}
-          <!-- Active step detailed walkthrough & checklist -->
-          <div class="ti-subcard" id="lk-active-step-card" style="border-color:var(--ti-gold)">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-              <div>
-                <strong style="font-size:16px;color:var(--ti-gold)">To the Light — ${escapeHtml(currentStep.title || "")}</strong>
-                <div style="font-size:12px;color:var(--ti-text-muted)">${escapeHtml(currentStep.trader || "")} · ${escapeHtml(currentStep.location_label || "")}</div>
-              </div>
-              <button class="filter-pill ${currentStep.completed ? "active" : ""}" data-lk-chk="${escapeHtml(currentStep.id || "")}" type="button">
-                ${currentStep.completed ? (isEn ? "✓ Step Completed" : "✓ Paso Completado") : (isEn ? "Mark Step Completed" : "Marcar Paso Completado")}
-              </button>
-            </div>
-            ${curWalk ? `<div style="font-size:13px;color:var(--ti-text-soft);line-height:1.55">${escapeHtml(curWalk)}</div>` : ""}
-            ${curObjs.length ? `<ul style="margin:2px 0 0 18px;font-size:12.5px;color:var(--ti-text-muted);line-height:1.55">${curObjs.map(o => `<li>${escapeHtml(o)}</li>`).join("")}</ul>` : ""}
-            ${(currentStep.items_required || []).length ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${currentStep.items_required.map(it => `<span class="ti-badge">${escapeHtml(it)}</span>`).join("")}</div>` : ""}
-          </div>
-        </div>
-
-        <!-- Lightkeeper questline 3-col route grid (Screenshot #3) -->
-        <div class="ti-card" id="lk-ttl-section">
-          <div class="ti-section-head">
-            <div>
-              <h2 class="ti-section-title">📖 ${isEn ? "Lightkeeper questline" : "Cadena de misiones de Lightkeeper"}</h2>
-              <p class="ti-section-sub">${isEn ? "Open any quest directly. Click a card to inspect its reference gallery and objectives above." : "Hacé clic en cualquier misión para ver su galería de mapas, fotos y guía arriba."}</p>
-            </div>
-            <span class="ti-badge">${doneSteps} / ${steps.length}</span>
-          </div>
-          <div class="ti-lk-route-grid">
-            ${steps.map((st, idx) => {
-              const isCur = st.id === currentStep.id;
-              return `
-                <div class="ti-lk-route-card ${isCur ? "is-current" : ""} ${st.completed ? "is-done" : ""}" data-lk-open="${escapeHtml(st.id)}">
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
-                    <span style="font-size:11.5px;color:${isCur ? "var(--ti-gold)" : "var(--ti-text-muted)"};font-weight:700">
-                      ${isCur ? (isEn ? "Current quest" : "Misión seleccionada") : `Main route · ${idx + 1}`}
-                    </span>
-                    <button class="ti-check-btn ${st.completed ? "checked" : ""}" data-lk-chk="${escapeHtml(st.id)}" type="button" style="width:24px;height:24px" title="Toggle">${window.TI.check}</button>
-                  </div>
-                  <strong style="font-size:14px;color:var(--ti-text)">To the Light — ${escapeHtml(st.title)}</strong>
-                  <div style="font-size:12px;color:var(--ti-text-muted)">${escapeHtml(st.trader)} · ${escapeHtml(st.location_label)}</div>
-                </div>
-              `;
-            }).join("")}
-          </div>
         </div>
 
         <!-- Lightkeeper Island Questline (17 post-unlock quests) -->

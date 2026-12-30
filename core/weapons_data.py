@@ -281,6 +281,69 @@ WEAPONS_ARSENAL_DATA: List[Dict[str, Any]] = [
             "Mosin Infantry / SV-98 con bala 7.62x54R LPS gzh o SNB / M700 con M80"
         ],
         "notes": "El rifle de cerrojo más silencioso de Tarkov. Perfecto para completar 'A Shooter Born in Heaven' y 'Tarkov Shooter' sin revelar tu posición."
+    },
+    {
+        "id": "famas_g2",
+        "name": "GIAT FAMAS G2 5.56x45",
+        "category": "Rifles de Asalto",
+        "caliber": "5.56x45mm NATO",
+        "rpm": 1050,
+        "fire_modes": "Semi / Ráfaga 3 / Full-Auto",
+        "tier": "A+ Meta CQB",
+        "best_ammo": "SSA AP (Pen: 57) / M995 (Pen: 53) / M855A1 (Pen: 44)",
+        "stats": {"ergo": "48 (Stock)", "recoil_v": "85 (Mod)", "range": "450m"},
+        "meta_build": [
+            "Kit de modernización PGMP para carry handle",
+            "Supresor SureFire RC2 o SilencerCo Saker ASR 556",
+            "Cargador STANAG / PMAG 30 o tambor D-60 (compatible AR-15)",
+            "Mira holográfica EOTech EXPS3 / Aimpoint CompM5"
+        ],
+        "budget_build": [
+            "Configuración bullpup de serie + cargador STANAG 30 tiros y mira 1x"
+        ],
+        "notes": "Añadido en Patch 1.4.0.0. Bullpup francés de cadencia altísima (1050 RPM) que acepta cargadores STANAG AR-15."
+    },
+    {
+        "id": "hk_g3_sef",
+        "name": "HK G3 SEF 7.62x51",
+        "category": "Rifles de Batalla",
+        "caliber": "7.62x51mm NATO",
+        "rpm": 600,
+        "fire_modes": "Semi / Full-Auto",
+        "tier": "A Meta",
+        "best_ammo": "M61 (Pen: 64) / M80A1 (Pen: 54) / M62 (Pen: 44) / M80 (Pen: 43)",
+        "stats": {"ergo": "61 (Stock)", "recoil_v": "76 (Mod)", "range": "650m"},
+        "meta_build": [
+            "Kit de modernización SPUHR + muebles tácticos",
+            "Supresor KAC QDC 7.62 o freno PRS",
+            "Cargador extendido 7.62x51 de 20 o 30 tiros",
+            "Óptica LPVO Vortex Razor HD 1-6x o Trijicon VCOG 1-8x"
+        ],
+        "budget_build": [
+            "Muebles clásicos de fábrica + mira holográfica y munición M80"
+        ],
+        "notes": "Añadido en Patch 1.4.0.0. Rifle de batalla clásico 7.62x51mm con retroceso sorprendentemente plano respecto al SA-58."
+    },
+    {
+        "id": "hk_417a2",
+        "name": "HK 417A2 7.62x51",
+        "category": "Rifles de Batalla",
+        "caliber": "7.62x51mm NATO",
+        "rpm": 600,
+        "fire_modes": "Semi / Full-Auto",
+        "tier": "S Meta",
+        "best_ammo": "M61 (Pen: 64) / M80A1 (Pen: 54) / M993 (Pen: 70)",
+        "stats": {"ergo": "63 (Stock)", "recoil_v": "65 (Mod)", "range": "700m"},
+        "meta_build": [
+            "Accesorios cruzados compatibles con plataforma HK G28",
+            "Supresor KAC QDC 7.62 / BlackHawk",
+            "Empuñadura Fortis Shift + culata Magpul MOE con pad",
+            "Óptica EOTech Vudu 3-9x32 + reflex EFLX o Razor HD 1-6x"
+        ],
+        "budget_build": [
+            "Configuración base 7.62x51 con cargadores de 20 tiros y mira 1x-6x"
+        ],
+        "notes": "Añadido en Patch 1.4.0.0. Uno de los rifles 7.62x51mm automáticos más controlables del juego; comparte piezas con el HK G28."
     }
 ]
 
@@ -790,6 +853,12 @@ KAPPA_COLLECTOR_ITEMS: List[Dict[str, str]] = [
         "icon_url": "https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/f/f2/Golden_egg_icon.png/revision/latest?cb=20250109195802",
     },
     {
+        "name": "Grenade girl poster",
+        "boss_or_spot": "Paredes de mapas por todo Tarkov (Streets, Customs, Interchange, Reserve) · Parche 1.4",
+        "icon_key": "kappa_grenade_girl_poster",
+        "icon_url": "https://assets.tarkov.dev/67f924adb45d94a2600a8cc8-grid-image.webp",
+    },
+    {
         "name": "Inseq gas pipe wrench",
         "boss_or_spot": "Cajas de herramientas (Toolboxes) y Almacenes técnicos",
         "icon_key": "kappa_inseq_gas_pipe_wrench",
@@ -800,6 +869,12 @@ KAPPA_COLLECTOR_ITEMS: List[Dict[str, str]] = [
         "boss_or_spot": "Scavs, Chaquetas y Cajas de suministros",
         "icon_key": "kappa_johnb_liquid_dnb_glasses",
         "icon_url": "https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/e/e6/JohnB_icon.png/revision/latest?cb=20230711185232",
+    },
+    {
+        "name": "Killa fangirl poster",
+        "boss_or_spot": "Paredes de mapas por todo Tarkov (Interchange, Streets, Customs, Reserve) · Parche 1.4",
+        "icon_key": "kappa_killa_fangirl_poster",
+        "icon_url": "https://assets.tarkov.dev/67f924a9154a04c33b0a3c57-grid-image.webp",
     },
     {
         "name": "LM KC-130 model aircraft",
@@ -892,6 +967,18 @@ KAPPA_COLLECTOR_ITEMS: List[Dict[str, str]] = [
         "icon_url": "https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/0/0e/Tigzresq_splint_icon.png/revision/latest?cb=20261103152533",
     },
     {
+        "name": "Unusual leather rig poster",
+        "boss_or_spot": "Paredes de mapas por todo Tarkov (Streets, Customs, Shoreline, Reserve) · Parche 1.4",
+        "icon_key": "kappa_unusual_leather_rig_poster",
+        "icon_url": "https://assets.tarkov.dev/67f924b1b07831a6ef0ce317-grid-image.webp",
+    },
+    {
+        "name": "Valkyrie poster",
+        "boss_or_spot": "Paredes de mapas por todo Tarkov (Streets, Customs, Interchange, Woods) · Parche 1.4",
+        "icon_key": "kappa_valkyrie_poster",
+        "icon_url": "https://assets.tarkov.dev/6ad9cdece1f879d17605ca4c-grid-image.webp",
+    },
+    {
         "name": "Veritas guitar pick",
         "boss_or_spot": "Cajas Fuertes, Chaquetas y Habitaciones de lujo",
         "icon_key": "kappa_veritas_guitar_pick",
@@ -908,6 +995,12 @@ KAPPA_COLLECTOR_ITEMS: List[Dict[str, str]] = [
         "boss_or_spot": "Bolsas de deporte, Tiendas de Interchange y Streets",
         "icon_key": "kappa_viibiin_sneaker",
         "icon_url": "https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/b/b3/ViibiinSneaker_Icon.png/revision/latest?cb=20250827234545",
+    },
+    {
+        "name": "Vvedenskaya poster",
+        "boss_or_spot": "Paredes de mapas por todo Tarkov (Streets, Customs, Reserve, Shoreline) · Parche 1.4",
+        "icon_key": "kappa_vvedenskaya_poster",
+        "icon_url": "https://assets.tarkov.dev/6b224d374527311f79d8a0b5-grid-image.webp",
     },
     {
         "name": "WZ Wallet",

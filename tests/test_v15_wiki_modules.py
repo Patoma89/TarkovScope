@@ -85,10 +85,18 @@ class TestV15DataCatalogs(unittest.TestCase):
             self.assertIsNotNone(get_gear_icon_path(c["icon_key"]), f"Falta ícono ropa: {c['id']}")
 
     def test_kappa_collector_44_wiki_items_and_icons(self):
-        self.assertEqual(len(KAPPA_COLLECTOR_ITEMS), 44)
+        self.assertEqual(len(KAPPA_COLLECTOR_ITEMS), 49)
         names = {it["name"] for it in KAPPA_COLLECTOR_ITEMS}
         for retired in ("Old Firesteel", "Kotton Beanie", "Can of Sprats", "Evasion Armband", "Golden Rooster Figurine"):
             self.assertNotIn(retired, names, f"Ítem discontinuado presente en Collector: {retired}")
+        for added_14 in (
+            "Grenade girl poster",
+            "Killa fangirl poster",
+            "Unusual leather rig poster",
+            "Valkyrie poster",
+            "Vvedenskaya poster",
+        ):
+            self.assertIn(added_14, names, f"Falta ítem Collector 1.4: {added_14}")
         for it in KAPPA_COLLECTOR_ITEMS:
             self.assertIn("icon_key", it)
             self.assertIsNotNone(get_gear_icon_path(it["icon_key"]), f"Falta ícono Kappa: {it['name']}")
@@ -143,13 +151,14 @@ class TestV15DataCatalogs(unittest.TestCase):
         self.assertGreaterEqual(len(fir_items), 10)
 
     def test_ai_factions_and_malfunctions(self):
-        self.assertEqual(len(AI_FACTIONS_CATALOG), 6)
+        self.assertEqual(len(AI_FACTIONS_CATALOG), 7)
         ids = {f["id"] for f in AI_FACTIONS_CATALOG}
         self.assertIn("faction_rogues", ids)
         self.assertIn("faction_raiders", ids)
         self.assertIn("faction_cultists", ids)
         self.assertIn("faction_black_division", ids)
         self.assertIn("faction_ruaf_pmc", ids)
+        self.assertIn("faction_untar", ids)
         self.assertNotIn("faction_bloodhounds", ids)
 
         self.assertEqual(len(WEAPON_MALFUNCTIONS_CATALOG), 5)
@@ -252,14 +261,16 @@ class TestModernUIAndTarkovTime(unittest.TestCase):
             {
                 "tarkov_index_dark",
                 "tarkov_index_light",
-                "tarkov_classic",
                 "labs_nvg",
-                "tactical_slate",
-                "modern_obsidian",
-                "terragroup_clean",
+                "kord_breach",
+                "untar_peacekeeper",
                 "halloween_cultist",
             },
         )
+        for sid, meta in config.THEME_SKIN_META.items():
+            icon = meta.get("icon", "")
+            self.assertTrue(icon, f"Falta icono en skin {sid}")
+            self.assertTrue(meta["label"].startswith(icon), f"Label sin icono inicial en {sid}: {meta['label']}")
         hex_re = re.compile(r"^#[0-9A-Fa-f]{6}$")
         orig = theme.get_active_skin_id()
         try:

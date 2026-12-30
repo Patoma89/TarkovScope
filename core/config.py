@@ -8,7 +8,7 @@ from typing import Callable, Dict, List, Optional
 
 APP_NAME = "TTC (Tactical Tarkov Companion)"
 APP_FULL_NAME = "TTC (Tactical Tarkov Companion)"
-APP_VERSION = "3.0.2"
+APP_VERSION = "3.2.0"
 APP_AUTHOR = "Patoma89"
 GITHUB_REPO = "Patoma89/TarkovScope"
 SOCIAL_LINKS = {
@@ -163,18 +163,23 @@ DATA_FILES = {
 
 TARKOV_DEV_GRAPHQL_URL = "https://api.tarkov.dev/graphql"
 
-THEME_SKIN_META = {
-    "tarkov_index_dark": {"label": "TarkovIndex Dark", "use_tarkov_font": False},
-    "tarkov_index_light": {"label": "TarkovIndex Light", "use_tarkov_font": False},
-    "tarkov_classic": {"label": "EFT Hideout", "use_tarkov_font": True},
-    "labs_nvg": {"label": "Labs NVG", "use_tarkov_font": True},
-    "tactical_slate": {"label": "Tactical Slate", "use_tarkov_font": False},
-    "modern_obsidian": {"label": "🌌 Modern Obsidian", "use_tarkov_font": True},
-    "terragroup_clean": {"label": "🧬 TerraGroup Clean", "use_tarkov_font": True},
-    "halloween_cultist": {"label": "🎃 Halloween", "use_tarkov_font": True},
+LEGACY_SKIN_FALLBACK = {
+    "terragroup_clean": "tarkov_index_light",
+    "tarkov_classic": "tarkov_index_dark",
+    "tactical_slate": "tarkov_index_dark",
+    "modern_obsidian": "tarkov_index_dark",
 }
 
-# Paletas tácticas (8 Skins seleccionables, solo valores hex #RRGGBB)
+THEME_SKIN_META = {
+    "tarkov_index_dark": {"icon": "🌙", "label": "🌙 TTC Dark", "use_tarkov_font": False},
+    "tarkov_index_light": {"icon": "☀️", "label": "☀️ TTC Light", "use_tarkov_font": False},
+    "labs_nvg": {"icon": "🧪", "label": "🧪 Labs NVG", "use_tarkov_font": True},
+    "kord_breach": {"icon": "🔥", "label": "🔥 Kord Breach", "use_tarkov_font": True},
+    "untar_peacekeeper": {"icon": "🛡️", "label": "🛡️ UNTAR Control", "use_tarkov_font": False},
+    "halloween_cultist": {"icon": "🎃", "label": "🎃 Halloween", "use_tarkov_font": True},
+}
+
+# Paletas tácticas (6 Skins seleccionables, solo valores hex #RRGGBB únicos)
 THEME_SKINS = {
     "tarkov_index_dark": {
         "bg_dark": "#101210",          # Canvas principal oliva-carbón
@@ -246,41 +251,6 @@ THEME_SKINS = {
         "green_light": "#649257",
         "emerald": "#3F6E4A",
     },
-    "tarkov_classic": {
-        "bg_dark": "#0B0B09",          # Negro carbón menú EFT
-        "bg_darkest": "#070706",
-        "bg_inset": "#090907",
-        "bg_deep": "#0E0E0B",
-        "bg_card": "#161714",          # Acero/oliva oscuro inventario
-        "bg_panel_alt": "#131411",
-        "bg_panel_alt2": "#181915",
-        "bg_card_hover": "#21221D",
-        "bg_row": "#1A1B17",
-        "bg_row_alt": "#22241E",
-        "bg_row_done": "#111D13",
-        "active_tab_bg": "#25261F",
-        "btn_surface": "#191A16",
-        "btn_hover": "#272922",
-        "slate_800": "#23251E",
-        "slate_700": "#36382E",
-        "border": "#33352D",
-        "border_soft": "#282A23",
-        "border_alt": "#3E4036",
-        "text_main": "#F5F3EC",
-        "text_soft": "#E3DFD3",
-        "text_muted": "#C7C3B6",
-        "text_dim": "#949084",
-        "accent_gold": "#C8B07E",      # Dorado arena oficial EFT
-        "accent_orange": "#D96B27",
-        "accent_olive": "#556B45",
-        "accent_blue": "#5AA9D6",
-        "accent_red": "#E04F5F",
-        "red_dark": "#B83B4A",
-        "accent_yellow": "#EAB308",
-        "accent_green": "#4A9E5B",
-        "green_light": "#6FD083",
-        "emerald": "#389E68",
-    },
     "labs_nvg": {
         "bg_dark": "#070B0E",          # Negro laboratorio nocturno
         "bg_darkest": "#04070A",
@@ -316,40 +286,40 @@ THEME_SKINS = {
         "green_light": "#6EE7A0",
         "emerald": "#10B981",
     },
-    "tactical_slate": {
-        "bg_dark": "#0A0C10",          # Fondo principal negro obsidiana profundo
-        "bg_darkest": "#090B0E",
-        "bg_inset": "#0B0D11",
-        "bg_deep": "#0D1016",
-        "bg_card": "#12161E",          # Fondo de paneles con contraste nítido
-        "bg_panel_alt": "#131721",
-        "bg_panel_alt2": "#161B26",
-        "bg_card_hover": "#1C222E",    # Estado hover elevado
-        "bg_row": "#1A202C",
-        "bg_row_alt": "#222938",
-        "bg_row_done": "#0E1C16",
-        "active_tab_bg": "#1E2536",
-        "btn_surface": "#151A25",
-        "btn_hover": "#232B3D",
-        "slate_800": "#1E293B",
-        "slate_700": "#334155",
-        "border": "#2D3545",           # Bordes estructurales definidos
-        "border_soft": "#262C38",
-        "border_alt": "#384152",
-        "text_main": "#F8FAFC",        # Blanco puro de máximo contraste para lectura
-        "text_soft": "#E2E8F0",
-        "text_muted": "#CBD5E1",       # Gris plata brillante
-        "text_dim": "#94A3B8",
-        "accent_gold": "#D4B886",      # Dorado arena oficial de Tarkov / Wiki
-        "accent_orange": "#E86C25",    # Naranja táctico de alto contraste
-        "accent_olive": "#4D6B43",     # Verde militar táctico
-        "accent_blue": "#38BDF8",      # Azul cian táctico de alta visibilidad
-        "accent_red": "#EF4444",       # Rojo carmesí nítido
-        "red_dark": "#DC2626",
-        "accent_yellow": "#F59E0B",    # Ámbar brillante de alto contraste
-        "accent_green": "#22C55E",     # Verde esmeralda brillante
-        "green_light": "#4ADE80",
-        "emerald": "#10B981",
+    "kord_breach": {
+        "bg_dark": "#121110",          # Carbón industrial Season 1 Kord Breach
+        "bg_darkest": "#0A0908",
+        "bg_inset": "#161412",
+        "bg_deep": "#191614",          # Shell metalizado oscuro
+        "bg_card": "#1F1B18",          # Placa de blindaje / panel
+        "bg_panel_alt": "#231E1A",
+        "bg_panel_alt2": "#27221D",
+        "bg_card_hover": "#2E261F",    # Hover brasa sutil
+        "bg_row": "#25201C",
+        "bg_row_alt": "#312921",
+        "bg_row_done": "#1A251B",
+        "active_tab_bg": "#33251A",
+        "btn_surface": "#221D19",
+        "btn_hover": "#362B22",
+        "slate_800": "#2C2621",
+        "slate_700": "#43382F",
+        "border": "#3B3128",
+        "border_soft": "#2E2721",
+        "border_alt": "#4E4034",
+        "text_main": "#F5F1EB",
+        "text_soft": "#DFD7CC",
+        "text_muted": "#B5AA9C",
+        "text_dim": "#8E8275",
+        "accent_gold": "#E68C3A",      # Naranja cobre Kord Breach (kordmap.wiki)
+        "accent_orange": "#CF7D34",    # Cobre quemado secundario
+        "accent_olive": "#6B4E35",
+        "accent_blue": "#7FA8C4",
+        "accent_red": "#DF5A4F",       # Rojo alerta breach
+        "red_dark": "#A83B32",
+        "accent_yellow": "#F2B65A",    # Ámbar chispa
+        "accent_green": "#6CB378",
+        "green_light": "#8ED199",
+        "emerald": "#4D945C",
     },
     "halloween_cultist": {
         "bg_dark": "#0B0710",          # Obsidiana nocturna evento Halloween
@@ -386,75 +356,40 @@ THEME_SKINS = {
         "green_light": "#4ADE80",
         "emerald": "#10B981",
     },
-    "modern_obsidian": {
-        "bg_dark": "#060911",          # Azul noche OLED ultra-profundo
-        "bg_darkest": "#04060C",
-        "bg_inset": "#080C16",
-        "bg_deep": "#0A0F1C",
-        "bg_card": "#101726",          # Tarjeta elevada estilo Linear/Vercel
-        "bg_panel_alt": "#121A2B",
-        "bg_panel_alt2": "#151E31",
-        "bg_card_hover": "#1B263D",
-        "bg_row": "#141D2F",
-        "bg_row_alt": "#19243A",
-        "bg_row_done": "#0D241B",
-        "active_tab_bg": "#1E2B45",
-        "btn_surface": "#131C2E",
-        "btn_hover": "#212F4B",
-        "slate_800": "#1E293B",
-        "slate_700": "#334155",
-        "border": "#26354D",
-        "border_soft": "#1C283B",
-        "border_alt": "#344868",
-        "text_main": "#F8FAFC",
-        "text_soft": "#E2E8F0",
-        "text_muted": "#CBD5E1",
-        "text_dim": "#94A3B8",
-        "accent_gold": "#F5B041",      # Ámbar dorado moderno de alto contraste
-        "accent_orange": "#FB923C",
-        "accent_olive": "#3B7A57",
-        "accent_blue": "#38BDF8",
-        "accent_red": "#F43F5E",
-        "red_dark": "#E11D48",
-        "accent_yellow": "#FACC15",
-        "accent_green": "#22C55E",
-        "green_light": "#4ADE80",
-        "emerald": "#10B981",
-    },
-    "terragroup_clean": {
-        "bg_dark": "#070C12",          # Pizarra cristalina TerraGroup Labs
-        "bg_darkest": "#05080D",
-        "bg_inset": "#080E15",
-        "bg_deep": "#0A121B",
-        "bg_card": "#0F1A27",          # Panel clínico limpio
-        "bg_panel_alt": "#111E2D",
-        "bg_panel_alt2": "#142334",
-        "bg_card_hover": "#1A2D42",
-        "bg_row": "#132030",
-        "bg_row_alt": "#18283B",
-        "bg_row_done": "#0C2520",
-        "active_tab_bg": "#173047",
-        "btn_surface": "#122132",
-        "btn_hover": "#1E354F",
-        "slate_800": "#1B2E44",
-        "slate_700": "#2B4666",
-        "border": "#233D58",
-        "border_soft": "#192D42",
-        "border_alt": "#2F5174",
-        "text_main": "#F1F8FF",
-        "text_soft": "#DCEBFA",
-        "text_muted": "#B8CFE6",
-        "text_dim": "#7FA0C2",
-        "accent_gold": "#22D3EE",      # Cian laboratorio TerraGroup
-        "accent_orange": "#38BDF8",
-        "accent_olive": "#0D9488",
-        "accent_blue": "#60A5FA",
-        "accent_red": "#FB7185",
-        "red_dark": "#E11D48",
-        "accent_yellow": "#FBBF24",
-        "accent_green": "#34D399",
-        "green_light": "#6EE7B7",
-        "emerald": "#10B981",
+    "untar_peacekeeper": {
+        "bg_dark": "#0B121B",          # Azul noche UNTAR
+        "bg_darkest": "#070C13",
+        "bg_inset": "#0E1622",
+        "bg_deep": "#101A28",          # Shell lateral / header ONU
+        "bg_card": "#142132",          # Tarjetas elevadas
+        "bg_panel_alt": "#17263A",
+        "bg_panel_alt2": "#1B2C42",
+        "bg_card_hover": "#1E324B",    # Hover táctico azul acero
+        "bg_row": "#18273B",
+        "bg_row_alt": "#213652",
+        "bg_row_done": "#142D2E",
+        "active_tab_bg": "#1D3350",
+        "btn_surface": "#162538",
+        "btn_hover": "#243B59",
+        "slate_800": "#1F3047",
+        "slate_700": "#2F4A6D",
+        "border": "#263B57",
+        "border_soft": "#1C2D44",
+        "border_alt": "#35547A",
+        "text_main": "#EFF6FC",        # Blanco glaciar ONU
+        "text_soft": "#D0E2F2",
+        "text_muted": "#97B4CF",
+        "text_dim": "#7594B3",
+        "accent_gold": "#4DA6E8",      # Azul casco UNTAR principal
+        "accent_orange": "#74BEF5",    # Azul cielo secundario
+        "accent_olive": "#2C5E8A",
+        "accent_blue": "#8ED0FF",      # Celeste informativo
+        "accent_red": "#E86B6B",
+        "red_dark": "#A93F48",
+        "accent_yellow": "#E5C478",    # Dorado insignia ONU
+        "accent_green": "#57C496",
+        "green_light": "#7CD9B1",
+        "emerald": "#3AA379",
     },
 }
 
@@ -464,7 +399,8 @@ THEME = dict(THEME_SKINS["tarkov_index_dark"])
 
 def apply_skin_to_theme(skin_id: str) -> str:
     """Actualiza THEME in-place con la skin seleccionada y retorna el skin_id válido."""
-    valid_id = skin_id if skin_id in THEME_SKINS else "tarkov_index_dark"
+    mapped = LEGACY_SKIN_FALLBACK.get(skin_id, skin_id)
+    valid_id = mapped if mapped in THEME_SKINS else "tarkov_index_dark"
     THEME.clear()
     THEME.update(THEME_SKINS[valid_id])
     return valid_id

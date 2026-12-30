@@ -127,7 +127,8 @@ MAPS_TACTICAL_DATA: Dict[str, Dict[str, Any]] = {
         "transits": [
             "Transit a Factory (Portón Factory Gate al sureste)",
             "Transit a Reserve (Camino sureste hacia la base militar)",
-            "Transit a Lighthouse (Sendero suroeste pasando Outskirts)"
+            "Transit a Lighthouse (Sendero suroeste pasando Outskirts)",
+            "Transit a End of the Line (Búnker de hormigón en la base de Sniper Rock — requiere cadena 'The Guiding Hand')"
         ],
         "keys": [
             "Shturman's Stash Key (Abre el cofre común del jefe en el centro del Aserradero)",
@@ -514,6 +515,42 @@ MAPS_TACTICAL_DATA: Dict[str, Dict[str, Any]] = {
             "Chamber 5: Toxic Puddle (Soplete de gas y compuerta metálica)",
             "Torture Room & Observation Room (Habitaciones selladas de alta seguridad)"
         ]
+    },
+    "endoftheline": {
+        "key": "endoftheline",
+        "name": "End of the Line",
+        "aliases": ["endoftheline", "end of the line", "peak likhapallo", "likhapallo", "povodyr", "bunker woods", "node-3"],
+        "raid_duration": "40 min",
+        "players": "4 - 8 PMCs (Máx. 4 por escuadra)",
+        "level_note": "Búnker subterráneo NODE-3 bajo Peak Likhapallo (Patch 1.4.0.1) — Sin seguro (No Insurance) — Desbloqueo vía 'The Guiding Hand' de Jaeger",
+        "description": (
+            "Complejo subterráneo soviético NODE-3 de varios niveles bajo Peak Likhapallo (estación ferroviaria, "
+            "laboratorio TerraGroup, sala de control, bloques residenciales/médicos y sótano inundado). "
+            "Botín aumentado en todos los modos en hotfix 1.4.0.1. Acceso inicial por 2 tránsitos desde Woods "
+            "tras 'In Beast's Skin' y cola directa con Tunnel Map (1 por jugador) tras completar 'Invitation'."
+        ),
+        "bosses": [
+            "Povodyr (990 HP, 120 cabeza, Benelli M3) y Seguidores Reales (665 HP) + hasta 5 Fantasmas (100% en todos los modos)"
+        ],
+        "extractions": [
+            {"name": "Povodyr's Path", "faction": "PMC", "req": "Escalera superior del hueco central junto a la escalera de mano; requiere Povodyr's Map"},
+            {"name": "Flooded Basement", "faction": "PMC", "req": "Drenar agua desde Train Station Control Room + sin mochila; túnel desde esquina de zona de camiones"},
+            {"name": "Transit to Woods", "faction": "All", "req": "Piso superior de la instalación, disponible 1 minuto después del inicio de la raid"}
+        ],
+        "transits": [
+            "2 Tránsitos desde Woods (búnker y montaña en Sniper Rock tras 'In Beast's Skin') · Regreso vía Transit to Woods (piso superior)"
+        ],
+        "keys": [
+            "Tunnel Map (Cola directa tras 'Invitation' — spawns en Povodyr, Train Station Control Room y zona de pallets/camión azul)",
+            "Povodyr's Map (Habilita la extracción exclusiva Povodyr's Path)",
+            "Interruptor Train Station Control Room (Drena el agua de Flooded Basement)"
+        ],
+        "hotspots": [
+            "Niveles superiores / Bloques Residenciales (Povodyr y seguidores)",
+            "Train Station & Control Room (Spawns de Tunnel Map, interruptor de drenaje y facturas NODE-3)",
+            "TerraGroup Lab (Lobby, Checkpoint & Operating Room — 'Price of Scientific Discovery')",
+            "Ala Médica / Servidores NODE-3 & Sótano Inundado (Extracción sin mochila)"
+        ]
     }
 }
 
@@ -537,6 +574,8 @@ def normalize_map_key(name: str) -> str:
         return "icebreaker"
     if "labyrinth" in compact or "laberinto" in compact:
         return "labyrinth"
+    if "endoftheline" in compact or "likhapallo" in compact:
+        return "endoftheline"
     if "lab" in compact:
         return "lab"
     if "factory" in compact:
@@ -799,6 +838,11 @@ MAP_TACTICAL_POIS: Dict[str, List[Dict[str, Any]]] = {
     "labyrinth": [
         {"name": "Cámara Central de Experimentos (Keycard)", "type": "key", "x": 0.50, "y": 0.48},
         {"name": "Archivos Clasificados Knossos (Loot)", "type": "loot", "x": 0.55, "y": 0.54},
+    ],
+    "endoftheline": [
+        {"name": "Floor 03 Residencial & Servidores (Povodyr)", "type": "loot", "x": 0.52, "y": 0.38},
+        {"name": "Sala de Control (Drenaje + Intel TerraGroup)", "type": "key", "x": 0.46, "y": 0.52},
+        {"name": "Sótano Inundado (Extracción Sin Mochila)", "type": "loot", "x": 0.58, "y": 0.68},
     ],
 }
 

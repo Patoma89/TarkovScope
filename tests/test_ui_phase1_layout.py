@@ -2,14 +2,16 @@
 Pruebas de tema TarkovIndex, componentes anti-solapamiento y layout de Fase 1.
 """
 import os
+import shutil
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 import customtkinter as ctk
 
-from core import config
+from core import config, database, datastore
 from ui import theme
 from ui.components import IndexCard, KpiTile, ResponsiveGrid, SectionHeroCard, SegmentedBar
 from ui.views.view_overview import ViewOverview
@@ -41,7 +43,52 @@ def assert_no_sibling_overlap(testcase: unittest.TestCase, container, tol: int =
             )
 
 
+def _cleanup_tk_root(root) -> None:
+    """Cancela callbacks 'after' pendientes antes de destruir la ventana para evitar warnings de Tcl/Tk."""
+    try:
+        pending = root.tk.call("after", "info")
+        for aid in pending:
+            try:
+                root.after_cancel(aid)
+            except Exception:
+                pass
+    except Exception:
+        pass
+    try:
+        root.destroy()
+    except Exception:
+        pass
+
+
 class TestPhase1ThemeAndLayout(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._tmpdir = tempfile.mkdtemp(prefix="ttc_ui_phase1_")
+        cls._tmp_db = os.path.join(cls._tmpdir, "tarkov_data.db")
+        if os.path.exists(config.DB_PATH):
+            shutil.copy2(config.DB_PATH, cls._tmp_db)
+        cls._orig_cfg_db = config.DB_PATH
+        cls._orig_db_db = database.DB_PATH
+        cls._orig_ds_db = getattr(datastore, "DB_PATH", config.DB_PATH)
+        cls._orig_default_ds = getattr(datastore, "_DEFAULT_DATASTORE", None)
+        config.DB_PATH = cls._tmp_db
+        database.DB_PATH = cls._tmp_db
+        if hasattr(datastore, "DB_PATH"):
+            datastore.DB_PATH = cls._tmp_db
+        if hasattr(datastore, "_DEFAULT_DATASTORE"):
+            datastore._DEFAULT_DATASTORE = None
+        database.init_db(cls._tmp_db)
+
+    @classmethod
+    def tearDownClass(cls):
+        config.DB_PATH = cls._orig_cfg_db
+        database.DB_PATH = cls._orig_db_db
+        if hasattr(datastore, "DB_PATH"):
+            datastore.DB_PATH = cls._orig_ds_db
+        if hasattr(datastore, "_DEFAULT_DATASTORE"):
+            datastore._DEFAULT_DATASTORE = cls._orig_default_ds
+        shutil.rmtree(cls._tmpdir, ignore_errors=True)
+
     def test_tarkov_index_skins_registered_and_default(self):
         self.assertIn("tarkov_index_dark", config.THEME_SKINS)
         self.assertIn("tarkov_index_light", config.THEME_SKINS)
@@ -142,10 +189,7 @@ class TestPhase1ThemeAndLayout(unittest.TestCase):
             assert_no_sibling_overlap(self, rp.route_container)
             rp.destroy()
         finally:
-            try:
-                root.destroy()
-            except Exception:
-                pass
+            _cleanup_tk_root(root)
 
     def test_app_mainloop_starts_navigates_and_exits_without_hang(self):
         import time
@@ -176,10 +220,7 @@ class TestPhase1ThemeAndLayout(unittest.TestCase):
             assert_no_sibling_overlap(self, app)
             assert_no_sibling_overlap(self, app.header_wrap)
         finally:
-            try:
-                app.destroy()
-            except Exception:
-                pass
+            _cleanup_tk_root(app)
 
 
 if __name__ == "__main__":
